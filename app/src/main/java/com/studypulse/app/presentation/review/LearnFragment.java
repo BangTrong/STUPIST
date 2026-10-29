@@ -11,6 +11,6 @@ import com.studypulse.app.R;
 public class LearnFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_placeholder, container, false);
+        return inflater.inflate(R.layout.fragment_learn, container, false);
     }
 }
