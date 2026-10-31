@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/bg_dialog">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Create Deck"
+        android:textColor="#172033"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Deck name label -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Deck name"
+        android:textColor="#61708A"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <!-- Deck name -->
+    <EditText
+        android:id="@+id/edtDeckName"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:hint="e.g. English Vocabulary"
+        android:textSize="14sp"
+        android:singleLine="true"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:background="@drawable/bg_dialog_input"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Visibility label -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Visibility"
+        android:textColor="#61708A"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="6dp" />
+
+    <!-- Private / Public -->
+    <RadioGroup
+        android:id="@+id/rgVisibility"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
+
+        <RadioButton
+            android:id="@+id/rbPrivate"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Private"
+            android:textColor="#2563EB"
+            android:textSize="14sp"
+            android:buttonTint="#2563EB"
+            android:background="@drawable/bg_private"
+            android:paddingStart="10dp"
+            android:checked="true" />
+
+        <RadioButton
+            android:id="@+id/rbPublic"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Public"
+            android:textColor="#172033"
+            android:textSize="14sp"
+            android:buttonTint="#172033"
+            android:paddingStart="10dp" />
+
+    </RadioGroup>
+
+    <!-- Buttons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="80dp"
+            android:layout_height="match_parent"
+            android:text="Cancel"
+            android:textColor="#61708A"
+            android:textSize="14sp"
+            android:backgroundTint="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/btnCreate"
+            android:layout_width="80dp"
+            android:layout_height="match_parent"
+            android:text="Create"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:backgroundTint="#2563EB" />
+
+    </LinearLayout>
+
+</LinearLayout>

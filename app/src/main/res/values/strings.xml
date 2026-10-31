@@ -38,4 +38,15 @@
     <string name="more_description">VINH - Auth, Profile va Settings</string>
     <string name="community_description">THAI - Friends va Community Decks</string>
     <string name="battle_description">THAI - Practice va Ranked sau</string>
+    <!-- Add Card UI -->
+    <string name="add_card_title">Add Card</string>
+    <string name="add_card_back_symbol">‹</string>
+    <string name="add_card_back_desc">Go back</string>
+    <string name="add_card_front">FRONT</string>
+    <string name="add_card_back">BACK</string>
+    <string name="add_card_front_hint">Word or question</string>
+    <string name="add_card_back_hint">Meaning or answer</string>
+    <string name="add_card_example_hint">Example</string>
+    <string name="add_card_save_another">Save and Add Another</string>
+    <string name="add_card_save_finish">Save and finish</string>
 </resources>
