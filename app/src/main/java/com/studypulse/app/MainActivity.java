@@ -7,13 +7,23 @@ import android.widget.Button;
 import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.room.Room;
 
 public class MainActivity extends AppCompatActivity {
+
+    private AppDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        // Kết nối Room Database
+        db = Room.databaseBuilder(
+                getApplicationContext(),
+                AppDatabase.class,
+                "studypulse_database"
+        ).build();
 
         // Nút Create Deck
         Button btnCreateDeck = findViewById(R.id.btnCreateDeck);
@@ -25,7 +35,10 @@ public class MainActivity extends AppCompatActivity {
 
     private void showCreateDeckDialog() {
 
-        View view = getLayoutInflater().inflate(R.layout.dialog_create_deck, null);
+        View view = getLayoutInflater().inflate(
+                R.layout.dialog_create_deck,
+                null
+        );
 
         EditText edtDeckName = view.findViewById(R.id.edtDeckName);
         Button btnCancel = view.findViewById(R.id.btnCancel);
@@ -41,14 +54,22 @@ public class MainActivity extends AppCompatActivity {
 
         btnCreate.setOnClickListener(v -> {
 
-            String deckName = edtDeckName.getText().toString().trim();
+            String deckName = edtDeckName.getText()
+                    .toString()
+                    .trim();
 
             if (deckName.isEmpty()) {
                 edtDeckName.setError("Please enter deck name");
                 return;
             }
 
-            // Sau này mình xử lý tạo Deck ở đây
+            // Tạo Deck mới
+            Deck deck = new Deck(deckName, "private");
+
+            // Lưu Deck vào Room
+            new Thread(() -> {
+                db.deckDao().insert(deck);
+            }).start();
 
             dialog.dismiss();
         });

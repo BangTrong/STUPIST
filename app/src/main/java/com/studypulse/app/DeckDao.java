@@ -1,0 +1,25 @@
+package com.studypulse.app;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface DeckDao {
+
+    @Insert
+    void insert(Deck deck);
+
+    @Query("SELECT * FROM decks")
+    List<Deck> getAllDecks();
+
+    @Update
+    void update(Deck deck);
+
+    @Delete
+    void delete(Deck deck);
+}

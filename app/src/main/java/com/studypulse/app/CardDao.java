@@ -1,0 +1,25 @@
+package com.studypulse.app;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface CardDao {
+
+    @Insert
+    void insert(Card card);
+
+    @Query("SELECT * FROM cards")
+    List<Card> getAllCards();
+
+    @Update
+    void update(Card card);
+
+    @Delete
+    void delete(Card card);
+}
