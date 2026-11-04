@@ -7,11 +7,6 @@
         android:title="@string/home" />
 
     <item
-        android:id="@+id/nav_battle"
-        android:icon="@drawable/ic_battle"
-        android:title="@string/battle" />
-
-    <item
         android:id="@+id/nav_community"
         android:icon="@drawable/ic_community"
         android:title="@string/community" />

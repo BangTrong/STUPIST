@@ -8,6 +8,7 @@
     android:background="@color/background">
 
     <include
+        android:id="@+id/shared_header"
         layout="@layout/view_shared_header" />
 
     <FrameLayout

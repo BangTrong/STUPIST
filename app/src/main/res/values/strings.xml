@@ -38,15 +38,41 @@
     <string name="more_description">VINH - Auth, Profile va Settings</string>
     <string name="community_description">THAI - Friends va Community Decks</string>
     <string name="battle_description">THAI - Practice va Ranked sau</string>
-    <!-- Add Card UI -->
-    <string name="add_card_title">Add Card</string>
+
+
+    <string name="header_sign_in">Đăng nhập</string>
+    <string name="row_chevron">›</string>
+    <string name="community_subtitle">Khám phá Deck công khai từ cộng đồng</string>
+    <string name="search_public_decks_hint">Tìm tên Deck</string>
+    <string name="community_ui_pending">Deck công khai sẽ xuất hiện ở đây khi kết nối Firestore.</string>
+    <string name="community_connect">Connect</string>
+    <string name="community_friends_desc">Study and grow with friends</string>
+    <string name="clubs">Clubs</string>
+    <string name="community_clubs_desc">Join a learning community</string>
+    <string name="decks">Decks</string>
+    <string name="community_decks_desc">Discover public flashcard decks</string>
+    <!-- Add Card  -->
+    <string name="add_card_back">Back</string>
     <string name="add_card_back_symbol">‹</string>
-    <string name="add_card_back_desc">Go back</string>
+    <string name="add_card_title">Add Card</string>
     <string name="add_card_front">FRONT</string>
-    <string name="add_card_back">BACK</string>
     <string name="add_card_front_hint">Word or question</string>
+    <string name="add_card_back_label">BACK</string>
     <string name="add_card_back_hint">Meaning or answer</string>
     <string name="add_card_example_hint">Example</string>
     <string name="add_card_save_another">Save and Add Another</string>
     <string name="add_card_save_finish">Save and finish</string>
+    <!-- share deck-->
+    <string name="share_deck_back">Back</string>
+    <string name="share_deck_back_symbol">‹</string>
+    <string name="share_deck_title">Share Deck</string>
+    <string name="share_deck_description">Select a deck to share</string>
+    <string name="share_deck_empty">No decks yet.\nCreate a deck to start sharing.</string>
+    <string name="share_deck_options">Sharing options</string>
+    <string name="share_deck_export">↓  Export CSV</string>
+    <string name="share_deck_export_desc">Share a file offline</string>
+    <string name="share_deck_publish">↗  Publish to Community</string>
+    <string name="share_deck_publish_desc">Requires sign in and online sync</string>
+
+
 </resources>

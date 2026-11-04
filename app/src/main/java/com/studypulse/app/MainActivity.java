@@ -7,49 +7,45 @@ import androidx.fragment.app.Fragment;
 
 import com.studypulse.app.databinding.ActivityMainBinding;
 import com.studypulse.app.presentation.home.HomeFragment;
-import com.studypulse.app.presentation.challenge.BattleFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
+import com.studypulse.app.presentation.review.LearnFragment;
 
 public class MainActivity extends AppCompatActivity {
+
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Khởi tạo ViewBinding
-        ActivityMainBinding binding =
-                ActivityMainBinding.inflate(getLayoutInflater());
-
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Xử lý khi người dùng chọn tab
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
+            Fragment fragment;
 
             int id = item.getItemId();
-
             if (id == R.id.nav_home) {
-                openFragment(new HomeFragment());
-
-            } else if (id == R.id.nav_battle) {
-                openFragment(new BattleFragment());
+                fragment = new HomeFragment();
 
             } else if (id == R.id.nav_community) {
-                openFragment(new CommunityFragment());
+                fragment = new CommunityFragment();
 
             } else if (id == R.id.nav_more) {
-                openFragment(new MoreFragment());
+                fragment = new MoreFragment();
 
             } else {
                 return false;
             }
-
+            openFragment(fragment);
             return true;
         });
 
         // Lần đầu mở ứng dụng: hiển thị Home
         if (savedInstanceState == null) {
             binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
+
         }
     }
 

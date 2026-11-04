@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_forgot_back">‹ Back</string>
+    <string name="vt_forgot_lock_description">Password reset</string>
+    <string name="vt_forgot_title">Reset Password</string>
+    <string name="vt_forgot_description">Enter your email and we\'ll send you instructions to reset your password.</string>
+    <string name="vt_forgot_email_label">Email Address</string>
+    <string name="vt_forgot_email_hint">you@example.com</string>
+    <string name="vt_forgot_send">Send Reset Link</string>
+    <string name="vt_forgot_back_to_login">Back to Login</string>
+</resources>
