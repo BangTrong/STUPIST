@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_dialog_title">Create Deck</string>
+    <string name="mt_dialog_name_label">Deck name</string>
+    <string name="mt_dialog_name_hint">e.g. English Vocabulary</string>
+    <string name="mt_dialog_visibility">Visibility</string>
+    <string name="mt_dialog_private">Private</string>
+    <string name="mt_dialog_public">Public</string>
+    <string name="mt_dialog_cancel">Cancel</string>
+    <string name="mt_dialog_create">Create</string>
+</resources>
