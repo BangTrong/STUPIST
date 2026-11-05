@@ -1,5 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="background">#FFFFFF</color>
+    <color name="navigation">#F7F9FC</color>
+    <color name="surface">#F7F9FC</color>
+    <color name="input">#F1F5F9</color>
+    <color name="border">#D4DFEE</color>
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#7588A6</color>
+    <color name="primary_button">#2563EB</color>
+    <color name="accent_link">#2563EB</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="success">#009B8E</color>
+    <color name="warning">#F59E0B</color>
+    <color name="danger">#DC2626</color>
+    <color name="shortcut">#E7EEF9</color>
+    <color name="soft_blue">#EAF2FF</color>
+    <color name="again_bg">#FEE2E2</color>
+    <color name="hard_bg">#FFEDD5</color>
+    <color name="good_bg">#DBEAFE</color>
+    <color name="easy_bg">#D1FAE5</color>
+    <bool name="light_system_bars">true</bool>
+    <color name="shortcut_border">#000000</color>
 </resources>

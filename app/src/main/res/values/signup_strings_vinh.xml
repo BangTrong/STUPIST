@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_signup_back">‹ Back</string>
+    <string name="vt_signup_title">Create your account</string>
+    <string name="vt_signup_subtitle">Join millions of learners worldwide</string>
+    <string name="vt_signup_full_name">Full Name</string>
+    <string name="vt_signup_full_name_hint">Your full name</string>
+    <string name="vt_signup_email">Email Address</string>
+    <string name="vt_signup_email_hint">you@example.com</string>
+    <string name="vt_signup_password">Password</string>
+    <string name="vt_signup_password_hint">Enter your password</string>
+    <string name="vt_signup_confirm_password">Confirm Password</string>
+    <string name="vt_signup_confirm_password_hint">Confirm your password</string>
+    <string name="vt_signup_terms">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="vt_signup_submit">Sign up</string>
+    <string name="vt_signup_or">Or continue with</string>
+    <string name="vt_signup_google">G   Google</string>
+    <string name="vt_signup_has_account">Already have an account?</string>
+    <string name="vt_signup_login">Log in</string>
+</resources>

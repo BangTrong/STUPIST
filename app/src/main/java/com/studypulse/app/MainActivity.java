@@ -1,79 +1,59 @@
 package com.studypulse.app;
 
-import android.app.AlertDialog;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
+import androidx.fragment.app.Fragment;
+
+import com.studypulse.app.databinding.ActivityMainBinding;
+import com.studypulse.app.presentation.home.HomeFragment;
+import com.studypulse.app.presentation.challenge.CommunityFragment;
+import com.studypulse.app.presentation.auth.MoreFragment;
+import com.studypulse.app.presentation.review.LearnFragment;
 
 public class MainActivity extends AppCompatActivity {
 
-    private AppDatabase db;
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
 
-        // Kết nối Room Database
-        db = Room.databaseBuilder(
-                getApplicationContext(),
-                AppDatabase.class,
-                "studypulse_database"
-        ).build();
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        // Nút Create Deck
-        Button btnCreateDeck = findViewById(R.id.btnCreateDeck);
+        binding.bottomNavigation.setOnItemSelectedListener(item -> {
+            Fragment fragment;
 
-        btnCreateDeck.setOnClickListener(v -> {
-            showCreateDeckDialog();
+            int id = item.getItemId();
+            if (id == R.id.nav_home) {
+                fragment = new HomeFragment();
+
+            } else if (id == R.id.nav_community) {
+                fragment = new CommunityFragment();
+
+            } else if (id == R.id.nav_more) {
+                fragment = new MoreFragment();
+
+            } else {
+                return false;
+            }
+            openFragment(fragment);
+            return true;
         });
+
+        // Lần đầu mở ứng dụng: hiển thị Home
+        if (savedInstanceState == null) {
+            binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
+
+        }
     }
 
-    private void showCreateDeckDialog() {
-
-        View view = getLayoutInflater().inflate(
-                R.layout.dialog_create_deck,
-                null
-        );
-
-        EditText edtDeckName = view.findViewById(R.id.edtDeckName);
-        Button btnCancel = view.findViewById(R.id.btnCancel);
-        Button btnCreate = view.findViewById(R.id.btnCreate);
-
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(view)
-                .create();
-
-        btnCancel.setOnClickListener(v -> {
-            dialog.dismiss();
-        });
-
-        btnCreate.setOnClickListener(v -> {
-
-            String deckName = edtDeckName.getText()
-                    .toString()
-                    .trim();
-
-            if (deckName.isEmpty()) {
-                edtDeckName.setError("Please enter deck name");
-                return;
-            }
-
-            // Tạo Deck mới
-            Deck deck = new Deck(deckName, "private");
-
-            // Lưu Deck vào Room
-            new Thread(() -> {
-                db.deckDao().insert(deck);
-            }).start();
-
-            dialog.dismiss();
-        });
-
-        dialog.show();
+    // Thay Fragment trong vùng nội dung chính
+    private void openFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
     }
 }

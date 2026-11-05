@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <string name="vt_login_back">‹ Back</string>
+    <string name="vt_login_title">Welcome back!</string>
+    <string name="vt_login_subtitle">Log in to continue your learning journey.</string>
+    <string name="vt_login_email_label">Email Address</string>
+    <string name="vt_login_email_hint">you@example.com</string>
+    <string name="vt_login_password_label">Password</string>
+    <string name="vt_login_password_hint">Enter your password</string>
+    <string name="vt_login_remember">Remember me</string>
+    <string name="vt_login_forgot">Forgot password?</string>
+    <string name="vt_login_submit">Log In  →</string>
+    <string name="vt_login_or">Or continue with</string>
+    <string name="vt_login_google">G   Google</string>
+    <string name="vt_login_no_account">Don\'t have an account?</string>
+    <string name="vt_login_create_account">Create Account</string>
+</resources>
