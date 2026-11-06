@@ -12,15 +12,12 @@ import java.util.List;
 public class CardRepositoryImpl implements CardRepository {
     private final CardDao cardDao;
     private final ReviewLogDao reviewLogDao;
-
     public CardRepositoryImpl(CardDao cardDao, ReviewLogDao reviewLogDao) {
         this.cardDao = cardDao;
         this.reviewLogDao = reviewLogDao;
     }
-
     @Override
     public List<CardEntity> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay) {
-        // Auto-populate default cards if deck is completely empty on first launch
         if (cardDao.getCardCountByDeck(deckId) == 0) {
             List<CardEntity> sampleCards = new ArrayList<>();
             sampleCards.add(new CardEntity(deckId, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
@@ -30,16 +27,11 @@ public class CardRepositoryImpl implements CardRepository {
             sampleCards.add(new CardEntity(deckId, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
             cardDao.insertAll(sampleCards);
         }
-
         List<CardEntity> result = new ArrayList<>();
-
-        // 1. Get DUE review cards (no daily limit on review cards)
         List<CardEntity> dueReviewCards = cardDao.getDueReviewCardsByDeck(deckId, nowTimestamp);
         if (dueReviewCards != null && !dueReviewCards.isEmpty()) {
             result.addAll(dueReviewCards);
         }
-
-        // 2. Get NEW cards up to daily limit (TT-05)
         long startOfDay = getStartOfDayTimestamp(nowTimestamp);
         int newReviewedToday = reviewLogDao.getNewCardsReviewedToday(deckId, startOfDay);
         int remainingNewAllowed = Math.max(0, maxNewCardsPerDay - newReviewedToday);
@@ -56,26 +48,22 @@ public class CardRepositoryImpl implements CardRepository {
 
         return result;
     }
-
     @Override
     public void updateCard(CardEntity card) {
         if (card != null) {
             cardDao.update(card);
         }
     }
-
     @Override
     public void logReview(ReviewLogEntity log) {
         if (log != null) {
             reviewLogDao.insert(log);
         }
     }
-
     @Override
     public int getNewCardsReviewedToday(int deckId, long startOfDayTimestamp) {
         return reviewLogDao.getNewCardsReviewedToday(deckId, startOfDayTimestamp);
     }
-
     private long getStartOfDayTimestamp(long timestamp) {
         Calendar cal = Calendar.getInstance();
         cal.setTimeInMillis(timestamp);
