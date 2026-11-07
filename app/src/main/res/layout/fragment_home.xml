@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="36dp"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- 3 nút thao tác nhanh -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:layout_marginTop="15dp"
+        android:orientation="horizontal">
+
+        <!-- Create Deck -->
+        <LinearLayout
+            android:id="@+id/create_deck"
+            style="@style/Reference.Shortcut">
+
+            <TextView
+                style="@style/Reference.ShortcutSymbol"
+                android:text="@string/shortcut_create" />
+
+            <TextView
+                style="@style/Reference.ShortcutLabel"
+                android:text="@string/create_deck" />
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="11dp"
+            android:layout_height="1dp" />
+
+        <!-- Import Deck -->
+        <LinearLayout
+            android:id="@+id/import_deck"
+            style="@style/Reference.Shortcut">
+
+            <TextView
+                style="@style/Reference.ShortcutSymbol"
+                android:text="@string/shortcut_import" />
+
+            <TextView
+                style="@style/Reference.ShortcutLabel"
+                android:text="@string/import_deck" />
+
+        </LinearLayout>
+
+        <Space
+            android:layout_width="11dp"
+            android:layout_height="1dp" />
+
+        <!-- Share Deck -->
+        <LinearLayout
+            android:id="@+id/share_deck"
+            style="@style/Reference.Shortcut">
+
+            <TextView
+                style="@style/Reference.ShortcutSymbol"
+                android:text="@string/shortcut_share" />
+
+            <TextView
+                style="@style/Reference.ShortcutLabel"
+                android:text="@string/share" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Tiêu đề Deck -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="40dp"
+        android:text="@string/deck"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <!-- Đường phân cách -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginHorizontal="6dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/border" />
+
+    <!-- Hiển thị khi chưa có Deck -->
+    <TextView
+        android:id="@+id/empty_decks"
+        style="@style/Reference.Text"
+        android:text="@string/empty_decks"
+        android:visibility="gone"
+        android:padding="16dp" />
+
+    <!-- Danh sách Deck -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/deck_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="13dp"
+        android:paddingBottom="16dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>

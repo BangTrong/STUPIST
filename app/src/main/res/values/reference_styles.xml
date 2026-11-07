@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Style cha của nhóm Reference -->
+    <style name="Reference" parent="" />
+
+    <!-- Chữ thông thường -->
+    <style name="Reference.Text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Nút thao tác nhanh trên Home -->
+    <style name="Reference.Shortcut">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_shortcut</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Ký hiệu +, ↓, ↗ -->
+    <style name="Reference.ShortcutSymbol"
+        parent="Reference.Text">
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- Chữ Create Deck, Import, Share -->
+    <style name="Reference.ShortcutLabel"
+        parent="Reference.Text">
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">8sp</item>
+    </style>
+
+    <string name="shortcut_create">+</string>
+    <string name="shortcut_import">↓</string>
+    <string name="shortcut_share">↗</string>
+
+    <!-- Tiêu đề hộp thoại -->
+    <style name="Reference.DialogTitle"
+        parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <!-- Bo góc hộp thoại -->
+    <style name="ShapeAppearance.ReferenceDialog"
+        parent="ShapeAppearance.MaterialComponents.MediumComponent">
+
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+
+    </style>
+
+    <!-- Theme dùng cho hộp thoại -->
+    <style name="ThemeOverlay.ReferenceDialog"
+        parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+
+        <item name="shapeAppearanceOverlay">
+            @style/ShapeAppearance.ReferenceDialog
+        </item>
+
+        <item name="materialAlertDialogTitleTextStyle">
+            @style/Reference.DialogTitle
+        </item>
+    </style>
+
+
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tt_back">Back</string>
+    <string name="tt_english_vocabulary">English Vocabulary</string>
+    <string name="tt_3_20">3 / 20</string>
+    <string name="tt_battery">battery</string>
+    <string name="tt_think_of_this_answer">Think of the answer</string>
+    <string name="tt_show_answer">Show Answer</string>
+    <string name="tt_meaning">Meaning</string>
+    <string name="tt_meaning_sample">A device that supplies electrical energy.</string>
+    <string name="tt_example">Example</string>
+    <string name="tt_example_sample">My brother needs a battery for his clock.</string>
+    <string name="tt_rate_your_recall">Rate your recall</string>
+    <string name="tt_1m">&lt;1m</string>
+    <string name="tt_again">Again</string>
+    <string name="tt_10m">&lt;10m</string>
+    <string name="tt_hard">Hard</string>
+    <string name="tt_1d">1d</string>
+    <string name="tt_good">Good</string>
+    <string name="tt_4d">4d</string>
+    <string name="tt_easy">Easy</string>
+    <string name="tt_back_arrow">‹</string>
+</resources>

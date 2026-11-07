@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_welcome_logo">StudyPulse logo</string>
+    <string name="vt_welcome_name">Stupist</string>
+    <string name="vt_welcome_tagline">Study smarter. Remember longer.</string>
+    <string name="vt_welcome_description">Adaptive spaced-repetition flashcards powered by AI. Build real language fluency with a system that learns how you learn.</string>
+    <string name="vt_welcome_login">Log in</string>
+    <string name="vt_welcome_create_account">Create Account</string>
+    <string name="vt_welcome_guest">Continue as Guest</string>
+</resources>

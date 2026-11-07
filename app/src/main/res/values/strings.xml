@@ -1,3 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">STUPIST</string>
+    <string name="app_name">Stupist</string>
+    <string name="home">Home</string>
+    <string name="battle">Battle</string>
+    <string name="community">Community</string>
+    <string name="more">More</string>
+    <string name="avatar">Avatar</string>
+    <string name="profile">Profile</string>
+    <string name="streak_mock">0 ngày</string>
+    <string name="streak_description">Streak mẫu 0 ngày</string>
+    <string name="ai_short">AI</string>
+    <string name="ai_assistant">AI Assistant</string>
+    <string name="notifications">Notifications</string>
+    <string name="notifications_short">Alerts</string>
+    <string name="friends">Friends</string>
+    <string name="create_deck">Create Deck</string>
+    <string name="import_deck">Import</string>
+    <string name="share">Share</string>
+    <string name="deck">Deck</string>
+    <string name="empty_decks">Chưa có deck.</string>
+    <string name="mock_notice">Bản nền tảng • Dữ liệu mẫu trong bộ nhớ • Giao diện chưa đối chiếu Figma</string>
+    <string name="design_pending">Chưa dựng giao diện màn này vì chưa lấy được thiết kế chi tiết từ Figma. Đây là điểm tích hợp Phase 1; chưa có chức năng online.</string>
+    <string name="phase_one_unavailable">%1$s chưa được triển khai trong bản nền tảng này.</string>
+    <string name="open_review">Mở Review cho %1$s</string>
+    <string name="deck_name">Deck name</string>
+    <string name="private_deck">Private</string>
+    <string name="public_deck">Public</string>
+    <string name="cancel">Cancel</string>
+    <string name="create">Create</string>
+    <string name="invalid_deck_name">Nhập tên deck từ 1 đến 100 ký tự.</string>
+    <string name="mock_created">Đã thêm deck mẫu. Dữ liệu chưa được lưu và sẽ mất khi tiến trình ứng dụng bị đóng.</string>
+    <string name="review">Review</string>
+    <string name="review_pending">Đã mở trực tiếp tuyến Review với deckId. Giao diện flashcard, dữ liệu card và lịch SM-2 chưa triển khai ở Phase 1.</string>
+    <string name="back">Back</string>
+    <string name="ai_share_aggregate_counts">Share study counts (no card text)</string>
+    <string name="ai_save_drafts">Review and save draft cards</string>
+    <string name="more_description">VINH - Auth, Profile va Settings</string>
+    <string name="community_description">THAI - Friends va Community Decks</string>
+    <string name="battle_description">THAI - Practice va Ranked sau</string>
+
+
+    <string name="header_sign_in">Đăng nhập</string>
+    <string name="row_chevron">›</string>
+    <string name="community_subtitle">Khám phá Deck công khai từ cộng đồng</string>
+    <string name="search_public_decks_hint">Tìm tên Deck</string>
+    <string name="community_ui_pending">Deck công khai sẽ xuất hiện ở đây khi kết nối Firestore.</string>
+    <string name="community_connect">Connect</string>
+    <string name="community_friends_desc">Study and grow with friends</string>
+    <string name="clubs">Clubs</string>
+    <string name="community_clubs_desc">Join a learning community</string>
+    <string name="decks">Decks</string>
+    <string name="community_decks_desc">Discover public flashcard decks</string>
+    <!-- Add Card  -->
+    <string name="add_card_back">Back</string>
+    <string name="add_card_back_symbol">‹</string>
+    <string name="add_card_title">Add Card</string>
+    <string name="add_card_front">FRONT</string>
+    <string name="add_card_front_hint">Word or question</string>
+    <string name="add_card_back_label">BACK</string>
+    <string name="add_card_back_hint">Meaning or answer</string>
+    <string name="add_card_example_hint">Example</string>
+    <string name="add_card_save_another">Save and Add Another</string>
+    <string name="add_card_save_finish">Save and finish</string>
+    <!-- share deck-->
+    <string name="share_deck_back">Back</string>
+    <string name="share_deck_back_symbol">‹</string>
+    <string name="share_deck_title">Share Deck</string>
+    <string name="share_deck_description">Select a deck to share</string>
+    <string name="share_deck_empty">No decks yet.\nCreate a deck to start sharing.</string>
+    <string name="share_deck_options">Sharing options</string>
+    <string name="share_deck_export">↓  Export CSV</string>
+    <string name="share_deck_export_desc">Share a file offline</string>
+    <string name="share_deck_publish">↗  Publish to Community</string>
+    <string name="share_deck_publish_desc">Requires sign in and online sync</string>
+
+
 </resources>
