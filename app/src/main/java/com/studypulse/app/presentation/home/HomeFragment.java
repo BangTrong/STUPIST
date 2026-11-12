@@ -1,6 +1,7 @@
 
 package com.studypulse.app.presentation.home;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,9 +18,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.room.Room;
 
-import com.studypulse.app.AppDatabase;
-import com.studypulse.app.Deck;
+import com.studypulse.app.data.local.AppDatabase;
+import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.R;
+import com.studypulse.app.presentation.deck.AddCardActivity;
+import com.studypulse.app.presentation.deck.ManageCardsActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -112,6 +115,12 @@ public class HomeFragment extends Fragment {
         TextView txtMenuDeckName =
                 menuView.findViewById(R.id.txtMenuDeckName);
 
+        View btnAddCard =
+                menuView.findViewById(R.id.btnMenuAddCard);
+
+        View btnManageCards =
+                menuView.findViewById(R.id.btnMenuManageCards);
+
         View btnEditDeck =
                 menuView.findViewById(R.id.btnMenuEditDeck);
 
@@ -124,6 +133,38 @@ public class HomeFragment extends Fragment {
                 .setView(menuView)
                 .create();
 
+        // Nút Add Card
+        btnAddCard.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    AddCardActivity.class
+            );
+
+            intent.putExtra("deck_id", deck.getId());
+            intent.putExtra("deck_name", deck.getName());
+
+            startActivity(intent);
+
+            menuDialog.dismiss();
+        });
+
+        // Nút Manage Cards
+        btnManageCards.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ManageCardsActivity.class
+            );
+
+            intent.putExtra("deck_id", deck.getId());
+            intent.putExtra("deck_name", deck.getName());
+
+            startActivity(intent);
+
+            menuDialog.dismiss();
+        });
+
         // Nút Edit Deck
         btnEditDeck.setOnClickListener(v -> {
             showEditDeckDialog(deck, menuDialog);
@@ -132,18 +173,16 @@ public class HomeFragment extends Fragment {
         // Nút Delete Deck
         btnDeleteDeck.setOnClickListener(v -> {
 
-            // Xóa Deck khỏi Room
             executor.execute(() -> {
 
+                database.cardDao().deleteCardsByDeckId(deck.getId());
                 database.deckDao().delete(deck);
 
                 if (isAdded()) {
                     requireActivity().runOnUiThread(() -> {
 
-                        // Đóng menu
                         menuDialog.dismiss();
 
-                        // Tải lại danh sách Deck
                         loadDecks();
 
                         Toast.makeText(
@@ -200,13 +239,11 @@ public class HomeFragment extends Fragment {
 
             String name = edtDeckName.getText().toString().trim();
 
-            // Kiểm tra tên Deck
             if (name.isEmpty()) {
                 edtDeckName.setError("Please enter deck name");
                 return;
             }
 
-            // Lấy Visibility mới
             String visibility;
 
             if (rgVisibility.getCheckedRadioButtonId() == R.id.rbPublic) {
@@ -215,11 +252,9 @@ public class HomeFragment extends Fragment {
                 visibility = "Private";
             }
 
-            // Cập nhật Deck đang chọn
             deck.setName(name);
             deck.setVisibility(visibility);
 
-            // Lưu thay đổi vào Room
             executor.execute(() -> {
 
                 database.deckDao().update(deck);
@@ -275,13 +310,11 @@ public class HomeFragment extends Fragment {
 
             String name = edtDeckName.getText().toString().trim();
 
-            // Kiểm tra tên Deck
             if (name.isEmpty()) {
                 edtDeckName.setError("Please enter deck name");
                 return;
             }
 
-            // Lấy Visibility
             String visibility;
 
             if (rgVisibility.getCheckedRadioButtonId() == R.id.rbPublic) {
@@ -290,10 +323,8 @@ public class HomeFragment extends Fragment {
                 visibility = "Private";
             }
 
-            // Tạo Deck mới
             Deck deck = new Deck(name, visibility);
 
-            // Lưu Deck vào Room
             executor.execute(() -> {
 
                 database.deckDao().insert(deck);
