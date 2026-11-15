@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_menu_add_card">Add Card</string>
+    <string name="mt_menu_manage_cards">Manage Cards</string>
+    <string name="mt_menu_edit_deck">Edit Deck</string>
+    <string name="mt_menu_delete_deck">Delete</string>
+    <string name="mt_edit_deck_title">Edit Deck</string>
+    <string name="mt_action_back">Back</string>
+    <string name="mt_action_edit">Edit</string>
+    <string name="mt_action_delete">Delete</string>
+    <string name="mt_action_save">Save</string>
+</resources>
