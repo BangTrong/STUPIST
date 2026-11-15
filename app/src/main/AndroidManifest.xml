@@ -13,6 +13,10 @@
         android:theme="@style/Theme.StudyPulse">
 
         <activity
+            android:name=".presentation.deck.ShareDeckActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".presentation.deck.AddCardActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

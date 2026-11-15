@@ -23,6 +23,7 @@ import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.R;
 import com.studypulse.app.presentation.deck.AddCardActivity;
 import com.studypulse.app.presentation.deck.ManageCardsActivity;
+import com.studypulse.app.presentation.deck.ShareDeckActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,18 +51,15 @@ public class HomeFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
-        // Khởi tạo Room Database
         database = Room.databaseBuilder(
                 requireContext().getApplicationContext(),
                 AppDatabase.class,
                 "studypulse_database"
         ).build();
 
-        // Ánh xạ RecyclerView và thông báo rỗng
         deckRecyclerView = view.findViewById(R.id.deck_list);
         emptyDecks = view.findViewById(R.id.empty_decks);
 
-        // Khởi tạo Adapter
         deckAdapter = new DeckAdapter(deckList, deck -> {
             showDeckMenu(deck);
         });
@@ -71,15 +69,51 @@ public class HomeFragment extends Fragment {
         );
         deckRecyclerView.setAdapter(deckAdapter);
 
-        // Nút Create Deck trên Home
+        // Create Deck
         View createDeck = view.findViewById(R.id.create_deck);
 
         createDeck.setOnClickListener(v -> {
             showCreateDeckDialog();
         });
 
-        // Tải danh sách Deck
+        // Import Deck
+        View importDeck = view.findViewById(R.id.import_deck);
+
+        importDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            intent.putExtra("open_import", true);
+
+            startActivity(intent);
+        });
+
+        // Share Deck
+        View shareDeck = view.findViewById(R.id.share_deck);
+
+        shareDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            startActivity(intent);
+        });
+
         loadDecks();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (database != null) {
+            loadDecks();
+        }
     }
 
     // Lấy danh sách Deck từ Room
@@ -91,6 +125,10 @@ public class HomeFragment extends Fragment {
 
             if (isAdded()) {
                 requireActivity().runOnUiThread(() -> {
+
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
 
                     deckAdapter.updateData(decks);
 
@@ -133,7 +171,7 @@ public class HomeFragment extends Fragment {
                 .setView(menuView)
                 .create();
 
-        // Nút Add Card
+        // Add Card
         btnAddCard.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -149,7 +187,7 @@ public class HomeFragment extends Fragment {
             menuDialog.dismiss();
         });
 
-        // Nút Manage Cards
+        // Manage Cards
         btnManageCards.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -165,12 +203,12 @@ public class HomeFragment extends Fragment {
             menuDialog.dismiss();
         });
 
-        // Nút Edit Deck
+        // Edit Deck
         btnEditDeck.setOnClickListener(v -> {
             showEditDeckDialog(deck, menuDialog);
         });
 
-        // Nút Delete Deck
+        // Delete Deck
         btnDeleteDeck.setOnClickListener(v -> {
 
             executor.execute(() -> {
@@ -198,7 +236,7 @@ public class HomeFragment extends Fragment {
         menuDialog.show();
     }
 
-    // Hiển thị giao diện Edit Deck
+    // Edit Deck
     private void showEditDeckDialog(Deck deck, AlertDialog menuDialog) {
 
         View dialogView = LayoutInflater.from(requireContext())
@@ -220,7 +258,6 @@ public class HomeFragment extends Fragment {
         View btnSave =
                 dialogView.findViewById(R.id.btnSave);
 
-        // Điền thông tin hiện tại của Deck
         edtDeckName.setText(deck.getName());
 
         if ("Public".equals(deck.getVisibility())) {
@@ -229,12 +266,10 @@ public class HomeFragment extends Fragment {
             rgVisibility.check(R.id.rbPrivate);
         }
 
-        // Nút Cancel
         btnCancel.setOnClickListener(v -> {
             editDialog.dismiss();
         });
 
-        // Nút Save
         btnSave.setOnClickListener(v -> {
 
             String name = edtDeckName.getText().toString().trim();
@@ -280,7 +315,7 @@ public class HomeFragment extends Fragment {
         editDialog.show();
     }
 
-    // Hiển thị giao diện Create Deck
+    // Create Deck
     private void showCreateDeckDialog() {
 
         View dialogView = LayoutInflater.from(requireContext())
@@ -302,10 +337,8 @@ public class HomeFragment extends Fragment {
         View btnCreate =
                 dialogView.findViewById(R.id.btnCreate);
 
-        // Nút Cancel
         btnCancel.setOnClickListener(v -> dialog.dismiss());
 
-        // Nút Create
         btnCreate.setOnClickListener(v -> {
 
             String name = edtDeckName.getText().toString().trim();
