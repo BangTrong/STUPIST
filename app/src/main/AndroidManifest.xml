@@ -12,16 +12,22 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyPulse">
 
-        <activity
-            android:name=".presentation.deck.AddCardActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".presentation.deck.ManageCardsActivity"
-            android:exported="false" />
+<!--        <activity-->
+<!--            android:name=".presentation.deck.AddCardActivity"-->
+<!--            android:exported="false"-->
+<!--            android:windowSoftInputMode="adjustResize" />-->
+<!--        <activity-->
+<!--            android:name=".presentation.deck.ManageCardsActivity"-->
+<!--            android:exported="false" />-->
 
         <activity
             android:name=".MainActivity"
+            android:exported="false" />
+
+
+
+        <activity
+            android:name=".presentation.auth.singupFragment"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
