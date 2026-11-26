@@ -1,56 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/surface"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#F8F9FC">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/txtMenuDeckName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text=""
-        android:textColor="#172033"
+        android:paddingBottom="8dp"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
-        android:textStyle="bold"
-        android:paddingBottom="8dp"/>
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/btnMenuAddCard"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:text="Add Card"
-        android:textColor="#7B8494"
-        android:textSize="12sp"
-        android:gravity="center_vertical"/>
+        android:gravity="center_vertical"
+        android:text="@string/mt_menu_add_card"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/btnMenuManageCards"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:text="Manage Cards"
-        android:textColor="#7B8494"
-        android:textSize="12sp"
-        android:gravity="center_vertical"/>
+        android:gravity="center_vertical"
+        android:text="@string/mt_menu_manage_cards"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/btnMenuEditDeck"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:text="Edit Deck"
-        android:textColor="#7B8494"
-        android:textSize="12sp"
-        android:gravity="center_vertical"/>
+        android:gravity="center_vertical"
+        android:text="@string/mt_menu_edit_deck"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/btnMenuDeleteDeck"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:text="Delete"
-        android:textColor="#7B8494"
-        android:textSize="12sp"
-        android:gravity="center_vertical"/>
+        android:gravity="center_vertical"
+        android:text="@string/mt_menu_delete_deck"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
 
 </LinearLayout>

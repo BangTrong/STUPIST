@@ -8,7 +8,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
 
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
@@ -52,11 +51,7 @@ public class AddCardActivity extends AppCompatActivity {
         }
 
         // Khởi tạo Database
-        database = Room.databaseBuilder(
-                getApplicationContext(),
-                AppDatabase.class,
-                "studypulse_database"
-        ).build();
+        database = AppDatabase.getInstance(this);
 
         // Ánh xạ giao diện
         TextView txtDeckName = findViewById(R.id.txtDeckName);

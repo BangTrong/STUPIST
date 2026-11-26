@@ -14,7 +14,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.room.Room;
 
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
@@ -58,11 +57,7 @@ public class ManageCardsActivity extends AppCompatActivity {
         }
 
         // Khởi tạo Database
-        database = Room.databaseBuilder(
-                getApplicationContext(),
-                AppDatabase.class,
-                "studypulse_database"
-        ).build();
+        database = AppDatabase.getInstance(this);
 
         // Ánh xạ giao diện
         TextView btnBack = findViewById(R.id.btnBack);
