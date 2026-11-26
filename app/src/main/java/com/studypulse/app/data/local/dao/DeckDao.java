@@ -13,7 +13,7 @@ import java.util.List;
 public interface DeckDao {
 
     @Insert
-    void insert(Deck deck);
+    long insert(Deck deck);
 
     @Query("SELECT * FROM decks")
     List<Deck> getAllDecks();

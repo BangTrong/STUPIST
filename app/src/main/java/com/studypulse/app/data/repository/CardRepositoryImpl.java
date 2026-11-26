@@ -58,12 +58,13 @@ public class CardRepositoryImpl implements CardRepository {
 
         // Seed initial cards into Room DB if database has no cards at all
         if ((deckCards == null || deckCards.isEmpty()) && cardDao.getAllCards().isEmpty()) {
-            cardDao.insert(new Card(deckId, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
-            cardDao.insert(new Card(deckId, "apple", "A round fruit with red or green skin and a firm, white interior.", "She ate a red apple for snack."));
-            cardDao.insert(new Card(deckId, "mountain", "A large natural elevation rising abruptly from the surrounding level.", "They climbed up the steep mountain."));
-            cardDao.insert(new Card(deckId, "ocean", "A very large expanse of sea divided geographically.", "Ships sail across the blue ocean."));
-            cardDao.insert(new Card(deckId, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
-            deckCards = cardDao.getCardsByDeckId(deckId);
+            int targetDeckId = Math.max(1, deckId);
+            cardDao.insert(new Card(targetDeckId, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
+            cardDao.insert(new Card(targetDeckId, "apple", "A round fruit with red or green skin and a firm, white interior.", "She ate a red apple for snack."));
+            cardDao.insert(new Card(targetDeckId, "mountain", "A large natural elevation rising abruptly from the surrounding level.", "They climbed up the steep mountain."));
+            cardDao.insert(new Card(targetDeckId, "ocean", "A very large expanse of sea divided geographically.", "Ships sail across the blue ocean."));
+            cardDao.insert(new Card(targetDeckId, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
+            deckCards = cardDao.getCardsByDeckId(targetDeckId);
         }
 
         if (deckCards == null || deckCards.isEmpty()) {
