@@ -1,34 +1,33 @@
 package com.studypulse.app.data.local.dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
-import com.studypulse.app.data.local.entity.CardEntity;
+import com.studypulse.app.data.local.entity.Card;
 
 import java.util.List;
 
 @Dao
 public interface CardDao {
+
+    @Insert
+    void insert(Card card);
+
+    @Query("SELECT * FROM cards")
+    List<Card> getAllCards();
+
     @Query("SELECT * FROM cards WHERE deckId = :deckId")
-    List<CardEntity> getAllCardsByDeck(int deckId);
-
-    @Query("SELECT * FROM cards WHERE deckId = :deckId AND state = 'NEW' ORDER BY id ASC")
-    List<CardEntity> getNewCardsByDeck(int deckId);
-
-    @Query("SELECT * FROM cards WHERE deckId = :deckId AND state != 'NEW' AND nextReviewDate <= :now ORDER BY nextReviewDate ASC")
-    List<CardEntity> getDueReviewCardsByDeck(int deckId, long now);
-
-    @Insert
-    void insertAll(List<CardEntity> cards);
-
-    @Insert
-    long insert(CardEntity card);
+    List<Card> getCardsByDeckId(int deckId);
 
     @Update
-    void update(CardEntity card);
+    void update(Card card);
 
-    @Query("SELECT COUNT(*) FROM cards WHERE deckId = :deckId")
-    int getCardCountByDeck(int deckId);
+    @Delete
+    void delete(Card card);
+
+    @Query("DELETE FROM cards WHERE deckId = :deckId")
+    void deleteCardsByDeckId(int deckId);
 }

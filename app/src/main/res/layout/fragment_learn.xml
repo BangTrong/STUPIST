@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC"
+    android:background="@color/background"
     android:padding="16dp">
 
-    <!-- Top Header (Shared) -->
-    <ImageButton
+    <!-- Thanh trên của màn Review -->
+    <TextView
         android:id="@+id/btnBack"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:src="@drawable/ic_launcher_foreground"
-        app:tint="#1E293B"
-        android:contentDescription="Back"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/tt_back"
+        android:gravity="center"
+        android:text="@string/tt_back_arrow"
+        android:textColor="@color/text_secondary"
+        android:textSize="28sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -24,43 +29,44 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:text="English Vocabulary"
-        android:textColor="#1E293B"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="@string/tt_english_vocabulary"
+        android:textColor="@color/text_primary"
         android:textSize="18sp"
         android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
-        app:layout_constraintEnd_toStartOf="@id/tvCounter"
         app:layout_constraintStart_toEndOf="@id/btnBack"
-        app:layout_constraintTop_toTopOf="@id/btnBack" />
+        app:layout_constraintEnd_toStartOf="@id/tvCounter" />
 
     <TextView
         android:id="@+id/tvCounter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="3 / 20"
-        android:textColor="#64748B"
+        android:text="@string/tt_3_20"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBack" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Progress Bar (Shared) -->
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="0dp"
         android:layout_height="6dp"
         android:layout_marginTop="12dp"
+        android:indeterminate="false"
         android:max="20"
         android:progress="3"
-        android:progressTint="#2563EB"
-        android:backgroundTint="#E2E8F0"
-        android:indeterminate="false"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:progressTint="@color/primary_button"
+        android:progressBackgroundTint="@color/border"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnBack" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- ==================== FRONT VIEW (REVIEW) ==================== -->
+    <!-- MẶT TRƯỚC: CÂU HỎI -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutFrontView"
         android:layout_width="0dp"
@@ -72,54 +78,43 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardFront"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginTop="40dp"
+            android:layout_marginBottom="60dp"
+            app:cardBackgroundColor="@color/background"
             app:cardCornerRadius="20dp"
-            app:cardElevation="2dp"
-            app:strokeColor="#E2E8F0"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/border"
             app:strokeWidth="1dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
+            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/btnShowAnswer"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintEnd_toEndOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp"
-                android:clickable="false"
-                android:focusable="false">
+                android:padding="24dp">
 
                 <TextView
                     android:id="@+id/tvFrontWord"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="battery"
-                    android:textColor="#1E293B"
+                    android:text="@string/tt_battery"
+                    android:textColor="@color/text_primary"
                     android:textSize="32sp"
-                    android:textStyle="bold"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Think of this answer"
-                    android:textColor="#94A3B8"
-                    android:textSize="14sp"
-                    android:clickable="false"
-                    android:focusable="false" />
-
+                    android:text="@string/tt_think_of_this_answer"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -127,21 +122,21 @@
             android:id="@+id/btnShowAnswer"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:text="Show Answer"
+            android:layout_marginBottom="80dp"
+            android:text="@string/tt_show_answer"
             android:textAllCaps="false"
+            android:textColor="@color/on_primary"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:backgroundTint="#2563EB"
-            app:cornerRadius="16dp"
+            app:backgroundTint="@color/primary_button"
+            app:cornerRadius="12dp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-    <!-- ==================== BACK VIEW (REVIEW BACK) ==================== -->
+    <!-- MẶT SAU: ĐÁP ÁN -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutBackView"
         android:layout_width="0dp"
@@ -152,105 +147,86 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Vocabulary Card (Back) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardVocabulary"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@android:color/white"
+            app:cardBackgroundColor="@color/background"
             app:cardCornerRadius="20dp"
-            app:cardElevation="2dp"
-            app:strokeColor="#E2E8F0"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/border"
             app:strokeWidth="1dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
+            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/tvRatePrompt"
-            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintEnd_toEndOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="24dp"
-                android:clickable="false"
-                android:focusable="false">
+                android:padding="24dp">
 
-                <!-- Word -->
                 <TextView
                     android:id="@+id/tvWord"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:text="battery"
-                    android:textColor="#2563EB"
-                    android:textSize="32sp"
-                    android:textStyle="bold"
                     android:layout_marginTop="12dp"
                     android:layout_marginBottom="24dp"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:gravity="center"
+                    android:text="@string/tt_battery"
+                    android:textColor="@color/primary_button"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#E2E8F0"
-                    android:layout_marginBottom="24dp" />
+                    android:layout_marginBottom="24dp"
+                    android:background="@color/border" />
 
-                <!-- Meaning Section -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Meaning"
-                    android:textColor="#64748B"
+                    android:text="@string/tt_meaning"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvMeaningContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="A device that supplies electrical energy."
-                    android:textColor="#1E293B"
-                    android:textSize="16sp"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:text="@string/tt_meaning_sample"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="#E2E8F0"
-                    android:layout_marginTop="24dp"
-                    android:layout_marginBottom="24dp" />
+                    android:layout_marginTop="42dp"
+                    android:layout_marginBottom="24dp"
+                    android:background="@color/border" />
 
-                <!-- Example Section -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Example"
-                    android:textColor="#64748B"
+                    android:text="@string/tt_example"
+                    android:textColor="@color/text_secondary"
                     android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvExampleContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="My brother needs a battery for his clock."
-                    android:textColor="#1E293B"
-                    android:textSize="16sp"
-                    android:clickable="false"
-                    android:focusable="false" />
+                    android:text="@string/tt_example_sample"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -260,340 +236,181 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:text="Rate your recall"
-            android:textColor="#64748B"
+            android:text="@string/tt_rate_your_recall"
+            android:textColor="@color/text_secondary"
             android:textSize="14sp"
             app:layout_constraintBottom_toTopOf="@id/layoutActions"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Action Buttons Row -->
         <LinearLayout
             android:id="@+id/layoutActions"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_height="70dp"
+            android:layout_marginBottom="64dp"
             android:orientation="horizontal"
-            android:weightSum="4"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
-
-            <!-- Again -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnAgain"
-                android:layout_width="0dp"
-                android:layout_height="70dp"
-                android:layout_weight="1"
-                android:layout_marginEnd="6dp"
-                app:cardBackgroundColor="#FEE2E2"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="false"
-                    android:focusable="false">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&lt;1m"
-                        android:textColor="#DC2626"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Again"
-                        android:textColor="#DC2626"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Hard -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnHard"
-                android:layout_width="0dp"
-                android:layout_height="70dp"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
-                app:cardBackgroundColor="#FFEDD5"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="false"
-                    android:focusable="false">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="&lt;10m"
-                        android:textColor="#D97706"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Hard"
-                        android:textColor="#D97706"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Good -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnGood"
-                android:layout_width="0dp"
-                android:layout_height="70dp"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:layout_marginEnd="3dp"
-                app:cardBackgroundColor="#DBEAFE"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="false"
-                    android:focusable="false">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1d"
-                        android:textColor="#2563EB"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Good"
-                        android:textColor="#2563EB"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- Easy -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnEasy"
-                android:layout_width="0dp"
-                android:layout_height="70dp"
-                android:layout_weight="1"
-                android:layout_marginStart="6dp"
-                app:cardBackgroundColor="#D1FAE5"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="0dp"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:clickable="false"
-                    android:focusable="false">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="4d"
-                        android:textColor="#059669"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="Easy"
-                        android:textColor="#059669"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:clickable="false"
-                        android:focusable="false" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-        </LinearLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- ==================== SUMMARY VIEW (TT-06) ==================== -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/layoutSummaryView"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/progressBar"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            app:cardBackgroundColor="@android:color/white"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="2dp"
-            app:strokeColor="#E2E8F0"
-            app:strokeWidth="1dp"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="24dp"
-                android:gravity="center">
-
-                <TextView
-                    android:id="@+id/tvSummaryTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Phiên học hoàn tất!"
-                    android:textColor="#1E293B"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvSummarySubtitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Kết quả ôn tập của phiên học hôm nay:"
-                    android:textColor="#64748B"
-                    android:textSize="14sp"
-                    android:gravity="center" />
-
-                <TextView
-                    android:id="@+id/tvTotalReviewed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="Tổng số thẻ đã học: 5"
-                    android:textColor="#2563EB"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnAgain"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/again_bg"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/tvAgainSummary"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tvAgainInterval"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Again (&lt;1m): 0 thẻ"
-                        android:textColor="#DC2626"
-                        android:textSize="15sp"
+                        android:text="@string/tt_1m"
+                        android:textColor="@color/danger"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/tvHardSummary"
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Hard (&lt;10m): 0 thẻ"
-                        android:textColor="#D97706"
-                        android:textSize="15sp"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tt_again"
+                        android:textColor="@color/danger"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvGoodSummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Good (1d): 0 thẻ"
-                        android:textColor="#2563EB"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvEasySummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Easy (4d): 0 thẻ"
-                        android:textColor="#059669"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnHard"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/hard_bg"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnRestartSession"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:text="Học lại phiên này"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#2563EB"
-            app:cornerRadius="16dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvHardInterval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tt_10m"
+                        android:textColor="@color/warning"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tt_hard"
+                        android:textColor="@color/warning"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnGood"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/good_bg"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGoodInterval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tt_1d"
+                        android:textColor="@color/primary_button"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tt_good"
+                        android:textColor="@color/primary_button"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btnEasy"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/easy_bg"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvEasyInterval"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tt_4d"
+                        android:textColor="@color/success"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/tt_easy"
+                        android:textColor="@color/success"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
