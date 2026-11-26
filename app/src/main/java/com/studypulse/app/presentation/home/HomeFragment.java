@@ -22,6 +22,7 @@ import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.R;
 import com.studypulse.app.presentation.deck.AddCardActivity;
 import com.studypulse.app.presentation.deck.ManageCardsActivity;
+import com.studypulse.app.presentation.deck.ShareDeckActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,6 +74,34 @@ public class HomeFragment extends Fragment {
             showCreateDeckDialog();
         });
 
+        // Import Deck
+        View importDeck = view.findViewById(R.id.import_deck);
+
+        importDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            intent.putExtra("open_import", true);
+
+            startActivity(intent);
+        });
+
+        // Share Deck
+        View shareDeck = view.findViewById(R.id.share_deck);
+
+        shareDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            startActivity(intent);
+        });
+
         // Tải danh sách Deck
         loadDecks();
     }
@@ -86,6 +115,10 @@ public class HomeFragment extends Fragment {
 
             if (isAdded()) {
                 requireActivity().runOnUiThread(() -> {
+
+                    if (!isAdded() || getView() == null) {
+                        return;
+                    }
 
                     deckAdapter.updateData(decks);
 
