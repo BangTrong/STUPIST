@@ -12,24 +12,31 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StudyPulse">
 
-<!--        <activity-->
-<!--            android:name=".presentation.deck.AddCardActivity"-->
-<!--            android:exported="false"-->
-<!--            android:windowSoftInputMode="adjustResize" />-->
-<!--        <activity-->
-<!--            android:name=".presentation.deck.ManageCardsActivity"-->
-<!--            android:exported="false" />-->
+        <activity
+            android:name=".presentation.deck.AddCardActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".presentation.deck.ManageCardsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
-
+        <activity
+            android:name=".presentation.auth.loginFragment"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".presentation.auth.singupFragment"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".presentation.auth.welcome"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
