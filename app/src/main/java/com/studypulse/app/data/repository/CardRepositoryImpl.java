@@ -3,92 +3,156 @@ package com.studypulse.app.data.repository;
 import com.studypulse.app.data.local.dao.CardDao;
 import com.studypulse.app.data.local.dao.DeckDao;
 import com.studypulse.app.data.local.dao.ReviewLogDao;
-import com.studypulse.app.data.local.entity.CardEntity;
-import com.studypulse.app.data.local.entity.DeckEntity;
+import com.studypulse.app.data.local.dao.ReviewStateDao;
+import com.studypulse.app.data.local.entity.Card;
+import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.data.local.entity.ReviewLogEntity;
+import com.studypulse.app.data.local.entity.ReviewStateEntity;
+import com.studypulse.app.data.model.CardItem;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CardRepositoryImpl implements CardRepository {
     private final CardDao cardDao;
     private final ReviewLogDao reviewLogDao;
     private final DeckDao deckDao;
+    private final ReviewStateDao reviewStateDao;
 
-    public CardRepositoryImpl(CardDao cardDao, ReviewLogDao reviewLogDao, DeckDao deckDao) {
+    public CardRepositoryImpl(CardDao cardDao, ReviewLogDao reviewLogDao, DeckDao deckDao, ReviewStateDao reviewStateDao) {
         this.cardDao = cardDao;
         this.reviewLogDao = reviewLogDao;
         this.deckDao = deckDao;
+        this.reviewStateDao = reviewStateDao;
     }
 
     @Override
-    public List<DeckEntity> getAllDecks() {
-        if (deckDao.getDeckCount() == 0) {
-            List<DeckEntity> defaultDecks = new ArrayList<>();
-            defaultDecks.add(new DeckEntity(1, "English Vocabulary", "Bộ từ vựng tiếng Anh giao tiếp thông dụng"));
-            defaultDecks.add(new DeckEntity(2, "IT & Programming Terms", "Bộ thuật ngữ Lập trình & Công nghệ thông tin"));
-            deckDao.insertAll(defaultDecks);
+    public List<Deck> getAllDecks() {
+        if (deckDao.getAllDecks().isEmpty()) {
+            Deck d1 = new Deck("English Vocabulary", "public");
+            Deck d2 = new Deck("IT & Programming Terms", "public");
+            deckDao.insert(d1);
+            deckDao.insert(d2);
         }
         return deckDao.getAllDecks();
     }
 
     @Override
-    public DeckEntity getDeckById(int deckId) {
-        return deckDao.getDeckById(deckId);
+    public Deck getDeckById(int deckId) {
+        List<Deck> decks = deckDao.getAllDecks();
+        for (Deck d : decks) {
+            if (d.getId() == deckId) {
+                return d;
+            }
+        }
+        return null;
     }
 
     @Override
-    public List<CardEntity> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay) {
-        // Auto-populate default cards if deck is completely empty on first launch
-        if (cardDao.getCardCountByDeck(deckId) == 0) {
-            List<CardEntity> sampleCards = new ArrayList<>();
-            if (deckId == 1) {
-                sampleCards.add(new CardEntity(1, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
-                sampleCards.add(new CardEntity(1, "apple", "A round fruit with red or green skin and a firm, white interior.", "She ate a red apple for snack."));
-                sampleCards.add(new CardEntity(1, "mountain", "A large natural elevation rising abruptly from the surrounding level.", "They climbed up the steep mountain."));
-                sampleCards.add(new CardEntity(1, "ocean", "A very large expanse of sea divided geographically.", "Ships sail across the blue ocean."));
-                sampleCards.add(new CardEntity(1, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
-            } else {
-                sampleCards.add(new CardEntity(deckId, "algorithm", "A process or set of rules to be followed in calculations.", "The search algorithm runs quickly."));
-                sampleCards.add(new CardEntity(deckId, "database", "An organized collection of structured information or data.", "User data is stored in the Room database."));
-                sampleCards.add(new CardEntity(deckId, "variable", "A data item whose value can change during execution.", "Define a local variable in Kotlin."));
-                sampleCards.add(new CardEntity(deckId, "inheritance", "Mechanism of basing an object or class upon another object.", "Java supports single class inheritance."));
-                sampleCards.add(new CardEntity(deckId, "polymorphism", "The ability of an object to take on many forms.", "Polymorphism allows interface flexibility."));
+    public List<CardItem> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay) {
+        // Fetch existing cards for this deck from Room DB
+        List<Card> deckCards = cardDao.getCardsByDeckId(deckId);
+
+        // Seed initial cards into Room DB if database has no cards at all
+        if ((deckCards == null || deckCards.isEmpty()) && cardDao.getAllCards().isEmpty()) {
+            cardDao.insert(new Card(deckId, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
+            cardDao.insert(new Card(deckId, "apple", "A round fruit with red or green skin and a firm, white interior.", "She ate a red apple for snack."));
+            cardDao.insert(new Card(deckId, "mountain", "A large natural elevation rising abruptly from the surrounding level.", "They climbed up the steep mountain."));
+            cardDao.insert(new Card(deckId, "ocean", "A very large expanse of sea divided geographically.", "Ships sail across the blue ocean."));
+            cardDao.insert(new Card(deckId, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
+            deckCards = cardDao.getCardsByDeckId(deckId);
+        }
+
+        if (deckCards == null || deckCards.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        // Map existing review states from ReviewStateDao
+        List<ReviewStateEntity> existingStates = reviewStateDao.getByDeckId(deckId);
+        Map<Integer, ReviewStateEntity> stateMap = new HashMap<>();
+        if (existingStates != null) {
+            for (ReviewStateEntity s : existingStates) {
+                stateMap.put(s.cardId, s);
             }
-            cardDao.insertAll(sampleCards);
         }
 
-        List<CardEntity> result = new ArrayList<>();
+        List<CardItem> dueReviewItems = new ArrayList<>();
+        List<CardItem> newItems = new ArrayList<>();
 
-        // 1. Get DUE review cards (no daily limit on review cards)
-        List<CardEntity> dueReviewCards = cardDao.getDueReviewCardsByDeck(deckId, nowTimestamp);
-        if (dueReviewCards != null && !dueReviewCards.isEmpty()) {
-            result.addAll(dueReviewCards);
+        for (Card c : deckCards) {
+            ReviewStateEntity state = stateMap.get(c.getId());
+            if (state == null) {
+                state = reviewStateDao.getByCardId(c.getId());
+            }
+            if (state == null) {
+                state = new ReviewStateEntity(c.getId());
+                state.state = "NEW";
+                reviewStateDao.save(state);
+            }
+
+            if ("NEW".equals(state.state)) {
+                newItems.add(new CardItem(c, state));
+            } else if (state.nextReviewDate <= nowTimestamp) {
+                dueReviewItems.add(new CardItem(c, state));
+            }
         }
 
-        // 2. Get NEW cards up to daily limit (TT-05)
+        List<CardItem> sessionResult = new ArrayList<>(dueReviewItems);
+
+        // Limit NEW cards to max 20 per day per deck
         long startOfDay = getStartOfDayTimestamp(nowTimestamp);
         int newReviewedToday = reviewLogDao.getNewCardsReviewedToday(deckId, startOfDay);
         int remainingNewAllowed = Math.max(0, maxNewCardsPerDay - newReviewedToday);
 
-        if (remainingNewAllowed > 0) {
-            List<CardEntity> newCards = cardDao.getNewCardsByDeck(deckId);
-            if (newCards != null && !newCards.isEmpty()) {
-                int countToAdd = Math.min(remainingNewAllowed, newCards.size());
-                for (int i = 0; i < countToAdd; i++) {
-                    result.add(newCards.get(i));
-                }
+        if (remainingNewAllowed > 0 && !newItems.isEmpty()) {
+            int countToAdd = Math.min(remainingNewAllowed, newItems.size());
+            for (int i = 0; i < countToAdd; i++) {
+                sessionResult.add(newItems.get(i));
             }
+        }
+
+        return sessionResult;
+    }
+
+    @Override
+    public List<CardItem> getAllCardsForDeckSession(int deckId) {
+        List<Card> deckCards = cardDao.getCardsByDeckId(deckId);
+        if (deckCards == null || deckCards.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<ReviewStateEntity> existingStates = reviewStateDao.getByDeckId(deckId);
+        Map<Integer, ReviewStateEntity> stateMap = new HashMap<>();
+        if (existingStates != null) {
+            for (ReviewStateEntity s : existingStates) {
+                stateMap.put(s.cardId, s);
+            }
+        }
+
+        List<CardItem> result = new ArrayList<>();
+        for (Card c : deckCards) {
+            ReviewStateEntity state = stateMap.get(c.getId());
+            if (state == null) {
+                state = reviewStateDao.getByCardId(c.getId());
+            }
+            if (state == null) {
+                state = new ReviewStateEntity(c.getId());
+                state.state = "NEW";
+                reviewStateDao.save(state);
+            }
+            result.add(new CardItem(c, state));
         }
 
         return result;
     }
 
     @Override
-    public void updateCard(CardEntity card) {
-        if (card != null) {
-            cardDao.update(card);
+    public void saveReviewState(ReviewStateEntity reviewState) {
+        if (reviewState != null) {
+            reviewStateDao.save(reviewState);
         }
     }
 

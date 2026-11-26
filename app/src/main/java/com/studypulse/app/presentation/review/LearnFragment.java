@@ -1,53 +1,416 @@
 package com.studypulse.app.presentation.review;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.studypulse.app.R;
+import com.studypulse.app.data.local.AppDatabase;
+import com.studypulse.app.data.local.entity.Deck;
+import com.studypulse.app.data.local.entity.ReviewLogEntity;
+import com.studypulse.app.data.local.entity.ReviewStateEntity;
+import com.studypulse.app.data.model.CardItem;
+import com.studypulse.app.data.repository.CardRepository;
+import com.studypulse.app.data.repository.CardRepositoryImpl;
+import com.studypulse.app.domain.spacedrepetition.SM2Algorithm;
+import com.studypulse.app.presentation.deck.AddCardActivity;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.concurrent.Executors;
 
 public class LearnFragment extends Fragment {
 
+    private static final int MAX_NEW_CARDS_PER_DAY = 20;
+
+    public static LearnFragment newInstance(int deckId) {
+        LearnFragment fragment = new LearnFragment();
+        Bundle args = new Bundle();
+        args.putInt("deck_id", deckId);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    private CardRepository cardRepository;
+    private final List<Deck> availableDecks = new ArrayList<>();
+    private final List<CardItem> sessionCards = new ArrayList<>();
+
+    private int selectedDeckId = 1;
+    private String selectedDeckName = "English Vocabulary";
+    private int currentCardIndex = 0;
+
+    // Session stats (TT-06)
+    private int totalReviewedInSession = 0;
+    private int againCount = 0;
+    private int hardCount = 0;
+    private int goodCount = 0;
+    private int easyCount = 0;
+
+    // Views
+    private TextView tvTitle;
+    private TextView tvCounter;
+    private ProgressBar progressBar;
+
     private View layoutFrontView;
     private View layoutBackView;
+    private View layoutSummaryView;
+
+    private TextView tvFrontWord;
+    private TextView tvWord;
+    private TextView tvMeaningContent;
+    private TextView tvExampleContent;
+
+    // Summary Views
+    private TextView tvSummaryTitle;
+    private TextView tvSummarySubtitle;
+    private TextView tvTotalReviewed;
+    private TextView tvAgainSummary;
+    private TextView tvHardSummary;
+    private TextView tvGoodSummary;
+    private TextView tvEasySummary;
+    private Button btnRestartSession;
+
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     @Nullable
     @Override
-    public View onCreateView(
-            @NonNull LayoutInflater inflater,
-            ViewGroup container,
-            Bundle savedInstanceState
-    ) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_learn, container, false);
 
-        layoutFrontView = view.findViewById(R.id.layoutFrontView);
-        layoutBackView = view.findViewById(R.id.layoutBackView);
+        initRepository();
+        initViews(view);
+        setupListeners(view);
 
-        view.findViewById(R.id.btnShowAnswer)
-                .setOnClickListener(v -> showBackView());
-
-        View.OnClickListener ratingClickListener = v -> showFrontView();
-
-        view.findViewById(R.id.btnAgain).setOnClickListener(ratingClickListener);
-        view.findViewById(R.id.btnHard).setOnClickListener(ratingClickListener);
-        view.findViewById(R.id.btnGood).setOnClickListener(ratingClickListener);
-        view.findViewById(R.id.btnEasy).setOnClickListener(ratingClickListener);
+        loadDecksAndStartSession();
 
         return view;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (cardRepository != null) {
+            loadReviewSession();
+        }
+    }
+
+    private void initRepository() {
+        AppDatabase db = AppDatabase.getInstance(requireContext());
+        cardRepository = new CardRepositoryImpl(db.cardDao(), db.reviewLogDao(), db.deckDao(), db.reviewStateDao());
+    }
+
+    private void initViews(View view) {
+        tvTitle = view.findViewById(R.id.tvTitle);
+        tvCounter = view.findViewById(R.id.tvCounter);
+        progressBar = view.findViewById(R.id.progressBar);
+
+        layoutFrontView = view.findViewById(R.id.layoutFrontView);
+        layoutBackView = view.findViewById(R.id.layoutBackView);
+        layoutSummaryView = view.findViewById(R.id.layoutSummaryView);
+
+        tvFrontWord = view.findViewById(R.id.tvFrontWord);
+        tvWord = view.findViewById(R.id.tvWord);
+        tvMeaningContent = view.findViewById(R.id.tvMeaningContent);
+        tvExampleContent = view.findViewById(R.id.tvExampleContent);
+
+        tvSummaryTitle = view.findViewById(R.id.tvSummaryTitle);
+        tvSummarySubtitle = view.findViewById(R.id.tvSummarySubtitle);
+        tvTotalReviewed = view.findViewById(R.id.tvTotalReviewed);
+        tvAgainSummary = view.findViewById(R.id.tvAgainSummary);
+        tvHardSummary = view.findViewById(R.id.tvHardSummary);
+        tvGoodSummary = view.findViewById(R.id.tvGoodSummary);
+        tvEasySummary = view.findViewById(R.id.tvEasySummary);
+        btnRestartSession = view.findViewById(R.id.btnRestartSession);
+    }
+
+    private void setupListeners(View view) {
+        view.findViewById(R.id.btnBack).setOnClickListener(v -> {
+            if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                getParentFragmentManager().popBackStack();
+            }
+        });
+
+        // Click title to select Deck
+        tvTitle.setOnClickListener(v -> showDeckSelectionDialog());
+
+        // Clicking front card OR "Show Answer" button shows back view
+        View.OnClickListener showAnswerListener = v -> showBackView();
+        view.findViewById(R.id.btnShowAnswer).setOnClickListener(showAnswerListener);
+        view.findViewById(R.id.cardFront).setOnClickListener(showAnswerListener);
+
+        // Clicking back card flips back to front view
+        view.findViewById(R.id.cardVocabulary).setOnClickListener(v -> showFrontView());
+
+        // Rating buttons
+        view.findViewById(R.id.btnAgain).setOnClickListener(v -> handleRating(SM2Algorithm.AGAIN));
+        view.findViewById(R.id.btnHard).setOnClickListener(v -> handleRating(SM2Algorithm.HARD));
+        view.findViewById(R.id.btnGood).setOnClickListener(v -> handleRating(SM2Algorithm.GOOD));
+        view.findViewById(R.id.btnEasy).setOnClickListener(v -> handleRating(SM2Algorithm.EASY));
+
+        btnRestartSession.setOnClickListener(v -> {
+            Executors.newSingleThreadExecutor().execute(() -> {
+                List<CardItem> allCards = cardRepository.getAllCardsForDeckSession(selectedDeckId);
+                mainHandler.post(() -> {
+                    if (allCards != null && !allCards.isEmpty()) {
+                        resetSessionStats();
+                        sessionCards.clear();
+                        sessionCards.addAll(allCards);
+                        currentCardIndex = 0;
+                        displayCurrentCard();
+                    } else {
+                        // Open AddCardActivity for this deck!
+                        Intent intent = new Intent(requireContext(), AddCardActivity.class);
+                        intent.putExtra("deck_id", selectedDeckId);
+                        intent.putExtra("deck_name", selectedDeckName);
+                        startActivity(intent);
+                    }
+                });
+            });
+        });
+    }
+
+    private void loadDecksAndStartSession() {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            List<Deck> decks = cardRepository.getAllDecks();
+            mainHandler.post(() -> {
+                availableDecks.clear();
+                if (decks != null && !decks.isEmpty()) {
+                    availableDecks.addAll(decks);
+
+                    int passedDeckId = getArguments() != null ? getArguments().getInt("deck_id", -1) : -1;
+                    Deck matchedDeck = null;
+                    if (passedDeckId != -1) {
+                        for (Deck d : availableDecks) {
+                            if (d.getId() == passedDeckId) {
+                                matchedDeck = d;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (matchedDeck != null) {
+                        selectedDeckId = matchedDeck.getId();
+                        selectedDeckName = matchedDeck.getName();
+                        tvTitle.setText(selectedDeckName);
+                        loadReviewSession();
+                    } else {
+                        showDeckSelectionDialog();
+                    }
+                } else {
+                    showEmptySummaryView();
+                }
+            });
+        });
+    }
+
+    private void showDeckSelectionDialog() {
+        if (availableDecks.isEmpty()) return;
+
+        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_select_deck, null);
+        RecyclerView rvDeckList = dialogView.findViewById(R.id.rvDeckList);
+        rvDeckList.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setView(dialogView)
+                .create();
+
+        DeckDialogAdapter adapter = new DeckDialogAdapter(availableDecks, selectedDeck -> {
+            selectedDeckId = selectedDeck.getId();
+            selectedDeckName = selectedDeck.getName();
+            tvTitle.setText(selectedDeckName);
+            loadReviewSession();
+            dialog.dismiss();
+        });
+
+        rvDeckList.setAdapter(adapter);
+        dialog.show();
+    }
+
+    private void loadReviewSession() {
+        resetSessionStats();
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            long now = System.currentTimeMillis();
+            List<CardItem> cards = cardRepository.getCardsForReviewSession(
+                    selectedDeckId, now, MAX_NEW_CARDS_PER_DAY);
+
+            mainHandler.post(() -> {
+                sessionCards.clear();
+                if (cards != null && !cards.isEmpty()) {
+                    sessionCards.addAll(cards);
+                    currentCardIndex = 0;
+                    displayCurrentCard();
+                } else {
+                    showEmptySummaryView();
+                }
+            });
+        });
+    }
+
+    private void displayCurrentCard() {
+        if (sessionCards.isEmpty() || currentCardIndex >= sessionCards.size()) {
+            showCompletedSummaryView();
+            return;
+        }
+
+        CardItem currentItem = sessionCards.get(currentCardIndex);
+
+        tvFrontWord.setText(currentItem.card.getFront());
+        tvWord.setText(currentItem.card.getFront());
+        tvMeaningContent.setText(Objects.requireNonNullElse(currentItem.card.getBack(), ""));
+        tvExampleContent.setText(Objects.requireNonNullElse(currentItem.card.getExample(), ""));
+
+        int total = sessionCards.size();
+        int currentNumber = currentCardIndex + 1;
+        tvCounter.setText(String.format(Locale.US, "%d / %d", currentNumber, total));
+
+        progressBar.setMax(total);
+        progressBar.setProgress(currentNumber);
+
+        showFrontView();
+    }
+
+    private void handleRating(int rating) {
+        if (sessionCards.isEmpty() || currentCardIndex >= sessionCards.size()) return;
+
+        CardItem currentItem = sessionCards.get(currentCardIndex);
+        long now = System.currentTimeMillis();
+
+        // 1. Calculate next review using SM-2 (TT-03)
+        ReviewStateEntity updatedState = SM2Algorithm.calculateNextReview(currentItem.reviewState, rating, now);
+
+        // 2. Log review and update Room DB (TT-04)
+        ReviewLogEntity log = new ReviewLogEntity(
+                currentItem.card.getId(), currentItem.card.getDeckId(), rating, updatedState.state, now);
+
+        Executors.newSingleThreadExecutor().execute(() -> {
+            cardRepository.saveReviewState(updatedState);
+            cardRepository.logReview(log);
+        });
+
+        // 3. Track session statistics
+        totalReviewedInSession++;
+        switch (rating) {
+            case SM2Algorithm.AGAIN: againCount++; break;
+            case SM2Algorithm.HARD: hardCount++; break;
+            case SM2Algorithm.GOOD: goodCount++; break;
+            case SM2Algorithm.EASY: easyCount++; break;
+        }
+
+        // 4. Advance to next card
+        currentCardIndex++;
+        displayCurrentCard();
+    }
+
+    private void showFrontView() {
+        layoutSummaryView.setVisibility(View.GONE);
+        layoutBackView.setVisibility(View.GONE);
+        layoutFrontView.setVisibility(View.VISIBLE);
+    }
+
     private void showBackView() {
+        layoutSummaryView.setVisibility(View.GONE);
         layoutFrontView.setVisibility(View.GONE);
         layoutBackView.setVisibility(View.VISIBLE);
     }
 
-    private void showFrontView() {
+    private void showCompletedSummaryView() {
+        layoutFrontView.setVisibility(View.GONE);
         layoutBackView.setVisibility(View.GONE);
-        layoutFrontView.setVisibility(View.VISIBLE);
+        layoutSummaryView.setVisibility(View.VISIBLE);
+
+        tvSummaryTitle.setText("Phiên học hoàn tất!");
+        tvSummarySubtitle.setText("Chúc mừng bạn đã hoàn thành phiên học bộ " + selectedDeckName + "!");
+        tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
+
+        tvAgainSummary.setText("Again (<1m): " + againCount + " thẻ");
+        tvHardSummary.setText("Hard (<10m): " + hardCount + " thẻ");
+        tvGoodSummary.setText("Good (1d): " + goodCount + " thẻ");
+        tvEasySummary.setText("Easy (4d): " + easyCount + " thẻ");
+        btnRestartSession.setText("Học lại bộ này");
+    }
+
+    private void showEmptySummaryView() {
+        layoutFrontView.setVisibility(View.GONE);
+        layoutBackView.setVisibility(View.GONE);
+        layoutSummaryView.setVisibility(View.VISIBLE);
+
+        tvSummaryTitle.setText("Chưa có thẻ từ vựng!");
+        tvSummarySubtitle.setText("Bộ từ vựng \"" + selectedDeckName + "\" chưa được thêm thẻ nào hoặc đã hoàn thành ôn tập.");
+        tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
+
+        tvAgainSummary.setText("Again (<1m): " + againCount + " thẻ");
+        tvHardSummary.setText("Hard (<10m): " + hardCount + " thẻ");
+        tvGoodSummary.setText("Good (1d): " + goodCount + " thẻ");
+        tvEasySummary.setText("Easy (4d): " + easyCount + " thẻ");
+
+        btnRestartSession.setText("Thêm thẻ vào bộ " + selectedDeckName);
+    }
+
+    private void resetSessionStats() {
+        totalReviewedInSession = 0;
+        againCount = 0;
+        hardCount = 0;
+        goodCount = 0;
+        easyCount = 0;
+    }
+
+    private static class DeckDialogAdapter extends RecyclerView.Adapter<DeckDialogAdapter.ViewHolder> {
+        private final List<Deck> decks;
+        private final OnDeckClickListener listener;
+
+        interface OnDeckClickListener {
+            void onDeckClick(Deck deck);
+        }
+
+        DeckDialogAdapter(List<Deck> decks, OnDeckClickListener listener) {
+            this.decks = decks;
+            this.listener = listener;
+        }
+
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_deck_dialog, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            Deck deck = decks.get(position);
+            holder.tvDeckName.setText(deck.getName());
+            View.OnClickListener clickListener = v -> listener.onDeckClick(deck);
+            holder.itemView.setOnClickListener(clickListener);
+            holder.tvDeckName.setOnClickListener(clickListener);
+        }
+
+        @Override
+        public int getItemCount() {
+            return decks.size();
+        }
+
+        static class ViewHolder extends RecyclerView.ViewHolder {
+            TextView tvDeckName;
+
+            ViewHolder(@NonNull View itemView) {
+                super(itemView);
+                tvDeckName = itemView.findViewById(R.id.tvDeckName);
+            }
+        }
     }
 }

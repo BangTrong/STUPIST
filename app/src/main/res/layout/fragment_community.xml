@@ -23,8 +23,9 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
+        <!-- Friends Card -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/open_decks"
+            android:id="@+id/open_friends"
             android:layout_width="match_parent"
             android:layout_height="72dp"
             android:layout_marginBottom="16dp"
@@ -85,6 +86,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Clubs Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/open_clubs"
             android:layout_width="match_parent"
@@ -147,8 +149,9 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Decks Card -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/open_friends"
+            android:id="@+id/open_decks"
             android:layout_width="match_parent"
             android:layout_height="72dp"
             android:layout_marginBottom="16dp"

@@ -1,6 +1,6 @@
 package com.studypulse.app.domain.spacedrepetition;
 
-import com.studypulse.app.data.local.entity.CardEntity;
+import com.studypulse.app.data.local.entity.ReviewStateEntity;
 
 public class SM2Algorithm {
     public static final int AGAIN = 1;
@@ -11,32 +11,32 @@ public class SM2Algorithm {
     private static final long ONE_DAY_MS = 24 * 60 * 60 * 1000L;
 
     /**
-     * Calculates updated card state and next review interval according to SM-2 algorithm.
-     * @param card the card to review
+     * Calculates updated card review state and next review interval according to SM-2 algorithm.
+     * @param reviewState the review state entity for the card
      * @param rating rating given by user (1=Again, 2=Hard, 3=Good, 4=Easy)
      * @param nowTimestamp current timestamp in millis
-     * @return updated CardEntity
+     * @return updated ReviewStateEntity
      */
-    public static CardEntity calculateNextReview(CardEntity card, int rating, long nowTimestamp) {
-        if (card == null) return null;
+    public static ReviewStateEntity calculateNextReview(ReviewStateEntity reviewState, int rating, long nowTimestamp) {
+        if (reviewState == null) return null;
 
-        int repetitions = card.repetitions;
-        int interval = card.interval;
-        double easeFactor = card.easeFactor;
+        int repetitions = reviewState.repetitions;
+        int interval = reviewState.interval;
+        double easeFactor = reviewState.easeFactor;
 
         switch (rating) {
             case AGAIN:
                 repetitions = 0;
                 interval = 1;
                 easeFactor = Math.max(1.3, easeFactor - 0.2);
-                card.state = "LEARNING";
+                reviewState.state = "LEARNING";
                 break;
 
             case HARD:
                 repetitions = repetitions + 1;
                 interval = Math.max(1, (int) Math.round(interval * 1.2));
                 easeFactor = Math.max(1.3, easeFactor - 0.15);
-                card.state = "REVIEW";
+                reviewState.state = "REVIEW";
                 break;
 
             case GOOD:
@@ -49,7 +49,7 @@ public class SM2Algorithm {
                 }
                 repetitions = repetitions + 1;
                 easeFactor = Math.max(1.3, easeFactor + 0.1);
-                card.state = "REVIEW";
+                reviewState.state = "REVIEW";
                 break;
 
             case EASY:
@@ -62,16 +62,16 @@ public class SM2Algorithm {
                 }
                 repetitions = repetitions + 1;
                 easeFactor = Math.max(1.3, easeFactor + 0.15);
-                card.state = "REVIEW";
+                reviewState.state = "REVIEW";
                 break;
         }
 
-        card.repetitions = repetitions;
-        card.interval = interval;
-        card.easeFactor = easeFactor;
-        card.lastReviewedDate = nowTimestamp;
-        card.nextReviewDate = nowTimestamp + (interval * ONE_DAY_MS);
+        reviewState.repetitions = repetitions;
+        reviewState.interval = interval;
+        reviewState.easeFactor = easeFactor;
+        reviewState.lastReviewedDate = nowTimestamp;
+        reviewState.nextReviewDate = nowTimestamp + (interval * ONE_DAY_MS);
 
-        return card;
+        return reviewState;
     }
 }

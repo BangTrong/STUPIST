@@ -1,16 +1,18 @@
 package com.studypulse.app.data.repository;
 
-import com.studypulse.app.data.local.entity.CardEntity;
-import com.studypulse.app.data.local.entity.DeckEntity;
+import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.data.local.entity.ReviewLogEntity;
+import com.studypulse.app.data.local.entity.ReviewStateEntity;
+import com.studypulse.app.data.model.CardItem;
 
 import java.util.List;
 
 public interface CardRepository {
-    List<DeckEntity> getAllDecks();
-    DeckEntity getDeckById(int deckId);
-    List<CardEntity> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay);
-    void updateCard(CardEntity card);
+    List<Deck> getAllDecks();
+    Deck getDeckById(int deckId);
+    List<CardItem> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay);
+    List<CardItem> getAllCardsForDeckSession(int deckId);
+    void saveReviewState(ReviewStateEntity reviewState);
     void logReview(ReviewLogEntity log);
     int getNewCardsReviewedToday(int deckId, long startOfDayTimestamp);
 }

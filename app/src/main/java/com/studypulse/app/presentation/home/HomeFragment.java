@@ -1,4 +1,3 @@
-
 package com.studypulse.app.presentation.home;
 
 import android.content.Intent;
@@ -22,6 +21,7 @@ import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.R;
 import com.studypulse.app.presentation.deck.AddCardActivity;
 import com.studypulse.app.presentation.deck.ManageCardsActivity;
+import com.studypulse.app.presentation.review.LearnFragment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -110,6 +110,9 @@ public class HomeFragment extends Fragment {
         TextView txtMenuDeckName =
                 menuView.findViewById(R.id.txtMenuDeckName);
 
+        View btnReviewDeck =
+                menuView.findViewById(R.id.btnMenuReviewDeck);
+
         View btnAddCard =
                 menuView.findViewById(R.id.btnMenuAddCard);
 
@@ -127,6 +130,18 @@ public class HomeFragment extends Fragment {
         AlertDialog menuDialog = new AlertDialog.Builder(requireContext())
                 .setView(menuView)
                 .create();
+
+        // Nút Ôn tập bộ từ vựng
+        if (btnReviewDeck != null) {
+            btnReviewDeck.setOnClickListener(v -> {
+                menuDialog.dismiss();
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, LearnFragment.newInstance(deck.getId()))
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
 
         // Nút Add Card
         btnAddCard.setOnClickListener(v -> {
