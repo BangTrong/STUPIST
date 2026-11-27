@@ -104,6 +104,7 @@ public class singupFragment extends AppCompatActivity {
                                     .build();
                             user.updateProfile(profileUpdates)
                                     .addOnCompleteListener(profileTask -> {
+                                        streakManager.resetNewUser(singupFragment.this, fullname);
                                         Toast.makeText(singupFragment.this, "Đăng ký thành công!", Toast.LENGTH_LONG).show();
                                         startActivity(new Intent(singupFragment.this, MainActivity.class));
                                         finish();

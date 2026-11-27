@@ -53,7 +53,6 @@ public class loginFragment extends AppCompatActivity {
             openCreateAccount.setOnClickListener(v -> signUpUser());
         }
 
-        // Kiểm tra xem trước đó đã ghi nhớ người dùng chưa
         boolean isRemembered = sharedPreferences.getBoolean(KEY_REMEMBER, false);
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
@@ -64,7 +63,6 @@ public class loginFragment extends AppCompatActivity {
             apassword.setText(savedPassword);
             cbRemember.setChecked(true);
 
-            // Nếu phiên làm việc Firebase vẫn còn và đã chọn "Ghi nhớ", tự động chuyển vào MainActivity
             if (currentUser != null) {
                 navigateToMain();
                 return;
@@ -88,7 +86,6 @@ public class loginFragment extends AppCompatActivity {
             apassword.requestFocus();
             return;
         }
-
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
                     if (task.isSuccessful()) {
