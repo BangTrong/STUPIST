@@ -11,6 +11,15 @@ public class SM2Algorithm {
     private static final long ONE_DAY_MS = 24 * 60 * 60 * 1000L;
 
     /**
+     * Determines whether a card with the given rating should be re-queued in the current session.
+     * @param rating user rating (1=Again, 2=Hard, 3=Good, 4=Easy)
+     * @return true if rating is AGAIN or HARD, false otherwise.
+     */
+    public static boolean isRepeatInSession(int rating) {
+        return rating == AGAIN || rating == HARD;
+    }
+
+    /**
      * Calculates updated card review state and next review interval according to SM-2 algorithm.
      * @param reviewState the review state entity for the card
      * @param rating rating given by user (1=Again, 2=Hard, 3=Good, 4=Easy)

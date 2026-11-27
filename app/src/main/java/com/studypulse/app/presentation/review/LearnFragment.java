@@ -312,7 +312,12 @@ public class LearnFragment extends Fragment {
             case SM2Algorithm.EASY: easyCount++; break;
         }
 
-        // 4. Advance to next card
+        // 4. Re-queue card at end of session if rating is AGAIN (<1m) or HARD (<10m)
+        if (SM2Algorithm.isRepeatInSession(rating)) {
+            sessionCards.add(new CardItem(currentItem.card, updatedState));
+        }
+
+        // 5. Advance to next card
         currentCardIndex++;
         displayCurrentCard();
     }
@@ -354,10 +359,10 @@ public class LearnFragment extends Fragment {
         tvSummarySubtitle.setText("Bộ từ vựng \"" + selectedDeckName + "\" chưa được thêm thẻ nào hoặc đã hoàn thành ôn tập.");
         tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
 
-        tvAgainSummary.setText("Again (<1m): " + againCount + " thẻ");
-        tvHardSummary.setText("Hard (<10m): " + hardCount + " thẻ");
-        tvGoodSummary.setText("Good (1d): " + goodCount + " thẻ");
-        tvEasySummary.setText("Easy (4d): " + easyCount + " thẻ");
+        tvAgainSummary.setText("Again (<1m): 0 thẻ");
+        tvHardSummary.setText("Hard (<10m): 0 thẻ");
+        tvGoodSummary.setText("Good (1d): 0 thẻ");
+        tvEasySummary.setText("Easy (4d): 0 thẻ");
 
         btnRestartSession.setText("Thêm thẻ vào bộ " + selectedDeckName);
     }
