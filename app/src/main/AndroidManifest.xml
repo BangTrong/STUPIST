@@ -21,6 +21,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".presentation.deck.ShareDeckActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:exported="false" />
 
