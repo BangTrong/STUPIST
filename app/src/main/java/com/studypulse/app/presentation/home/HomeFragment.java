@@ -22,12 +22,14 @@ import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.R;
 import com.studypulse.app.presentation.deck.AddCardActivity;
 import com.studypulse.app.presentation.deck.ManageCardsActivity;
+import com.studypulse.app.presentation.review.LearnFragment;
+import com.studypulse.app.presentation.deck.ShareDeckActivity;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import com.studypulse.app.presentation.review.LearnFragment;
+
 
 public class HomeFragment extends Fragment {
 
@@ -74,6 +76,34 @@ public class HomeFragment extends Fragment {
             showCreateDeckDialog();
         });
 
+        // Import Deck
+        View importDeck = view.findViewById(R.id.import_deck);
+
+        importDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            intent.putExtra("open_import", true);
+
+            startActivity(intent);
+        });
+
+        // Share Deck
+        View shareDeck = view.findViewById(R.id.share_deck);
+
+        shareDeck.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    requireContext(),
+                    ShareDeckActivity.class
+            );
+
+            startActivity(intent);
+        });
+
         // Tải danh sách Deck
         loadDecks();
     }
@@ -111,6 +141,9 @@ public class HomeFragment extends Fragment {
         TextView txtMenuDeckName =
                 menuView.findViewById(R.id.txtMenuDeckName);
 
+        View btnReviewDeck =
+                menuView.findViewById(R.id.btnMenuReviewDeck);
+
         View btnAddCard =
                 menuView.findViewById(R.id.btnMenuAddCard);
 
@@ -128,6 +161,18 @@ public class HomeFragment extends Fragment {
         AlertDialog menuDialog = new AlertDialog.Builder(requireContext())
                 .setView(menuView)
                 .create();
+
+        // Nút Ôn tập bộ từ vựng (từ Thành Tài)
+        if (btnReviewDeck != null) {
+            btnReviewDeck.setOnClickListener(v -> {
+                menuDialog.dismiss();
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_container, LearnFragment.newInstance(deck.getId()))
+                        .addToBackStack(null)
+                        .commit();
+            });
+        }
 
         // Nút Add Card
         btnAddCard.setOnClickListener(v -> {
