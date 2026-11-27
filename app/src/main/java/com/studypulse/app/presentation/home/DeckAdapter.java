@@ -21,6 +21,7 @@ public class DeckAdapter extends RecyclerView.Adapter<DeckAdapter.DeckViewHolder
 
     public interface OnDeckClickListener {
         void onDeckClick(Deck deck);
+        void onDeckLongClick(Deck deck);
     }
 
     public DeckAdapter(List<Deck> deckList, OnDeckClickListener listener) {
@@ -43,10 +44,19 @@ public class DeckAdapter extends RecyclerView.Adapter<DeckAdapter.DeckViewHolder
 
         holder.deckName.setText(deck.getName());
 
+        // Bấm bình thường: mở Card
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onDeckClick(deck);
             }
+        });
+
+        // Nhấn giữ: mở menu
+        holder.itemView.setOnLongClickListener(v -> {
+            if (listener != null) {
+                listener.onDeckLongClick(deck);
+            }
+            return true;
         });
     }
 

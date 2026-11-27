@@ -1,3 +1,4 @@
+
 package com.studypulse.app.data.local;
 
 import android.content.Context;
@@ -25,7 +26,7 @@ import com.studypulse.app.data.local.entity.ReviewStateEntity;
                 ReviewLogEntity.class,
                 ReviewStateEntity.class
         },
-        version = 2,
+        version = 3,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -40,9 +41,11 @@ public abstract class AppDatabase extends RoomDatabase {
 
     public abstract ReviewStateDao reviewStateDao();
 
+    // Migration 1 -> 2
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {
+
             db.execSQL(
                     "CREATE TABLE IF NOT EXISTS `review_logs` (" +
                             "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
@@ -69,21 +72,38 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    // Migration 2 -> 3
+    // Them userId vao Deck
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL(
+                    "ALTER TABLE `decks` " +
+                            "ADD COLUMN `userId` TEXT"
+            );
+        }
+    };
+
     public static AppDatabase getInstance(Context context) {
+
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
                 if (INSTANCE == null) {
+
                     INSTANCE = Room.databaseBuilder(
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "studypulse_database"
                             )
-                            .addMigrations(MIGRATION_1_2)
-                            .fallbackToDestructiveMigration()
+                            .addMigrations(
+                                    MIGRATION_1_2,
+                                    MIGRATION_2_3
+                            )
                             .build();
                 }
             }
         }
+
         return INSTANCE;
     }
 }

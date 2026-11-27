@@ -1,4 +1,3 @@
-
 package com.studypulse.app.presentation.home;
 
 import android.content.Intent;
@@ -16,6 +15,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import com.studypulse.app.data.local.AppDatabase;
 import com.studypulse.app.data.local.entity.Deck;
@@ -50,16 +52,35 @@ public class HomeFragment extends Fragment {
 
         super.onViewCreated(view, savedInstanceState);
 
-        // Khởi tạo Room Database
+        // Khoi tao Room Database
         database = AppDatabase.getInstance(requireContext());
 
-        // Ánh xạ RecyclerView và thông báo rỗng
+        // Anh xa RecyclerView va thong bao rong
         deckRecyclerView = view.findViewById(R.id.deck_list);
         emptyDecks = view.findViewById(R.id.empty_decks);
 
-        // Khởi tạo Adapter
-        deckAdapter = new DeckAdapter(deckList, deck -> {
-            showDeckMenu(deck);
+        // Khoi tao Adapter
+        deckAdapter = new DeckAdapter(deckList, new DeckAdapter.OnDeckClickListener() {
+
+            // Bam binh thuong: mo giao dien Card
+            @Override
+            public void onDeckClick(Deck deck) {
+                Intent intent = new Intent(
+                        requireContext(),
+                        ManageCardsActivity.class
+                );
+
+                intent.putExtra("deck_id", deck.getId());
+                intent.putExtra("deck_name", deck.getName());
+
+                startActivity(intent);
+            }
+
+            // Nhan giu: mo popup menu
+            @Override
+            public void onDeckLongClick(Deck deck) {
+                showDeckMenu(deck);
+            }
         });
 
         deckRecyclerView.setLayoutManager(
@@ -67,7 +88,7 @@ public class HomeFragment extends Fragment {
         );
         deckRecyclerView.setAdapter(deckAdapter);
 
-        // Nút Create Deck trên Home
+        // Nut Create Deck tren Home
         View createDeck = view.findViewById(R.id.create_deck);
 
         createDeck.setOnClickListener(v -> {
@@ -102,16 +123,39 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         });
 
-        // Tải danh sách Deck
+        // Tai danh sach Deck
         loadDecks();
     }
 
-    // Lấy danh sách Deck từ Room
+    // Lay UID tai khoan Firebase hien tai
+    private String getCurrentUserId() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user == null) {
+            return null;
+        }
+
+        return user.getUid();
+    }
+
+    // Tai danh sach Deck theo UID
     private void loadDecks() {
+
+        String userId = getCurrentUserId();
+
+        if (userId == null) {
+            deckAdapter.updateData(new ArrayList<>());
+
+            emptyDecks.setVisibility(View.VISIBLE);
+            deckRecyclerView.setVisibility(View.GONE);
+
+            return;
+        }
 
         executor.execute(() -> {
 
-            List<Deck> decks = database.deckDao().getAllDecks();
+            List<Deck> decks =
+                    database.deckDao().getAllDecksByUserId(userId);
 
             if (isAdded()) {
                 requireActivity().runOnUiThread(() -> {
@@ -134,7 +178,7 @@ public class HomeFragment extends Fragment {
         });
     }
 
-    // Hiển thị menu của Deck được chọn
+    // Hien thi menu cua Deck duoc chon
     private void showDeckMenu(Deck deck) {
 
         View menuView = LayoutInflater.from(requireContext())
@@ -161,7 +205,7 @@ public class HomeFragment extends Fragment {
                 .setView(menuView)
                 .create();
 
-        // Nút Add Card
+        // Nut Add Card
         btnAddCard.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -177,7 +221,7 @@ public class HomeFragment extends Fragment {
             menuDialog.dismiss();
         });
 
-        // Nút Manage Cards
+        // Nut Manage Cards
         btnManageCards.setOnClickListener(v -> {
 
             Intent intent = new Intent(
@@ -193,12 +237,12 @@ public class HomeFragment extends Fragment {
             menuDialog.dismiss();
         });
 
-        // Nút Edit Deck
+        // Nut Edit Deck
         btnEditDeck.setOnClickListener(v -> {
             showEditDeckDialog(deck, menuDialog);
         });
 
-        // Nút Delete Deck
+        // Nut Delete Deck
         btnDeleteDeck.setOnClickListener(v -> {
 
             executor.execute(() -> {
@@ -226,7 +270,7 @@ public class HomeFragment extends Fragment {
         menuDialog.show();
     }
 
-    // Hiển thị giao diện Edit Deck
+    // Hien thi giao dien Edit Deck
     private void showEditDeckDialog(Deck deck, AlertDialog menuDialog) {
 
         View dialogView = LayoutInflater.from(requireContext())
@@ -248,7 +292,7 @@ public class HomeFragment extends Fragment {
         View btnSave =
                 dialogView.findViewById(R.id.btnSave);
 
-        // Điền thông tin hiện tại của Deck
+        // Dien thong tin hien tai cua Deck
         edtDeckName.setText(deck.getName());
 
         if ("Public".equals(deck.getVisibility())) {
@@ -257,12 +301,12 @@ public class HomeFragment extends Fragment {
             rgVisibility.check(R.id.rbPrivate);
         }
 
-        // Nút Cancel
+        // Nut Cancel
         btnCancel.setOnClickListener(v -> {
             editDialog.dismiss();
         });
 
-        // Nút Save
+        // Nut Save
         btnSave.setOnClickListener(v -> {
 
             String name = edtDeckName.getText().toString().trim();
@@ -308,8 +352,21 @@ public class HomeFragment extends Fragment {
         editDialog.show();
     }
 
-    // Hiển thị giao diện Create Deck
+    // Hien thi giao dien Create Deck
     private void showCreateDeckDialog() {
+
+        // Kiem tra tai khoan Firebase
+        String userId = getCurrentUserId();
+
+        if (userId == null) {
+            Toast.makeText(
+                    requireContext(),
+                    "Please login first!",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
 
         View dialogView = LayoutInflater.from(requireContext())
                 .inflate(R.layout.dialog_create_deck, null);
@@ -330,10 +387,10 @@ public class HomeFragment extends Fragment {
         View btnCreate =
                 dialogView.findViewById(R.id.btnCreate);
 
-        // Nút Cancel
+        // Nut Cancel
         btnCancel.setOnClickListener(v -> dialog.dismiss());
 
-        // Nút Create
+        // Nut Create
         btnCreate.setOnClickListener(v -> {
 
             String name = edtDeckName.getText().toString().trim();
@@ -351,7 +408,8 @@ public class HomeFragment extends Fragment {
                 visibility = "Private";
             }
 
-            Deck deck = new Deck(name, visibility);
+            // Tao Deck kem UID cua tai khoan
+            Deck deck = new Deck(name, visibility, userId);
 
             executor.execute(() -> {
 
