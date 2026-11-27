@@ -47,7 +47,7 @@ public class MoreFragment extends Fragment {
             itemEditProfile.setOnClickListener(v ->
                     getParentFragmentManager()
                             .beginTransaction()
-                            .replace(R.id.fragment_container, new editProfile())
+                            .replace(R.id.fragment_container, new EditProfile())
                             .addToBackStack(null)
                             .commit()
             );
@@ -71,7 +71,7 @@ public class MoreFragment extends Fragment {
                 requireContext().getSharedPreferences("LoginPrefs", Context.MODE_PRIVATE)
                         .edit().clear().apply();
 
-                Intent intent = new Intent(requireActivity(), welcome.class);
+                Intent intent = new Intent(requireActivity(), WelcomeActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 requireActivity().finish();
@@ -92,8 +92,8 @@ public class MoreFragment extends Fragment {
             AppDatabase db = AppDatabase.getInstance(requireContext());
             int deckCount = db.deckDao().getAllDecks().size();
             int cardCount = db.cardDao().getAllCards().size();
-            int streak = streakManager.updateAndGetStreak(requireContext());
-            String userName = streakManager.getUserName(requireContext());
+            int streak = StreakManager.updateAndGetStreak(requireContext());
+            String userName = StreakManager.getUserName(requireContext());
 
             if (isAdded()) {
                 requireActivity().runOnUiThread(() -> {

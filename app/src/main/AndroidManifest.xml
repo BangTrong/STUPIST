@@ -25,17 +25,17 @@
             android:exported="false" />
 
         <activity
-            android:name=".presentation.auth.loginFragment"
+            android:name=".presentation.auth.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".presentation.auth.singupFragment"
+            android:name=".presentation.auth.SignupActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".presentation.auth.welcome"
+            android:name=".presentation.auth.WelcomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

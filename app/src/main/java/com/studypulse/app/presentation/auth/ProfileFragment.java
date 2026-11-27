@@ -40,7 +40,7 @@ public class ProfileFragment extends Fragment {
             btnEditProfile.setOnClickListener(v ->
                     getParentFragmentManager()
                             .beginTransaction()
-                            .replace(R.id.fragment_container, new editProfile())
+                            .replace(R.id.fragment_container, new EditProfile())
                             .addToBackStack(null)
                             .commit()
             );
@@ -60,9 +60,9 @@ public class ProfileFragment extends Fragment {
             AppDatabase db = AppDatabase.getInstance(requireContext());
             int deckCount = db.deckDao().getAllDecks().size();
             int cardCount = db.cardDao().getAllCards().size();
-            int streak = streakManager.getStreak(requireContext());
-            String userName = streakManager.getUserName(requireContext());
-            String userBio = streakManager.getUserBio(requireContext());
+            int streak = StreakManager.getStreak(requireContext());
+            String userName = StreakManager.getUserName(requireContext());
+            String userBio = StreakManager.getUserBio(requireContext());
 
             if (isAdded()) {
                 requireActivity().runOnUiThread(() -> {
