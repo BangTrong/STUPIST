@@ -200,7 +200,7 @@
         android:background="@drawable/rounded_background"
         android:text="@string/vt_signup_submit"
         android:textAllCaps="false"
-        android:textColor="@color/on_primary"
+        android:textColor="@color/primary_button"
         android:textSize="16sp"
         android:textStyle="bold"
         app:backgroundTint="@null"

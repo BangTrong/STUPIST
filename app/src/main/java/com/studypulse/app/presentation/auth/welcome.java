@@ -34,11 +34,11 @@ public class welcome extends AppCompatActivity {
             return;
         }
 
-        setContentView(R.layout.welcome_fragment);
+        setContentView(R.layout.welcome_frame);
 
-        Button btnLogin = findViewById(R.id.btnLogin);
-        Button btnCreateAccount = findViewById(R.id.btnCreateAccount);
-        Button btnContinueGuest = findViewById(R.id.btnContinueGuest);
+        Button btnLogin = findViewById(R.id.button);
+        Button btnCreateAccount = findViewById(R.id.button2);
+        Button btnContinueGuest = findViewById(R.id.buntton_guest);
 
         if (btnLogin != null) {
             btnLogin.setOnClickListener(v -> {

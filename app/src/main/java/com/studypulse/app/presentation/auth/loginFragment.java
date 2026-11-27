@@ -12,6 +12,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
@@ -93,7 +95,17 @@ public class loginFragment extends AppCompatActivity {
                         Toast.makeText(loginFragment.this, "Đăng nhập thành công!", Toast.LENGTH_LONG).show();
                         navigateToMain();
                     } else {
-                        String errMsg = task.getException() != null ? task.getException().getMessage() : "Kiểm tra lại tài khoản và mật khẩu";
+                        Exception exception = task.getException();
+                        String errMsg = "Kiểm tra lại tài khoản và mật khẩu";
+                        if (exception instanceof FirebaseAuthInvalidUserException) {
+                            errMsg = "Tài khoản không tồn tại trên hệ thống.";
+                        } else if (exception instanceof FirebaseAuthInvalidCredentialsException) {
+                            errMsg = "Email hoặc mật khẩu không chính xác.";
+                        } else if (exception != null && exception.getMessage() != null && (exception.getMessage().contains("blocked") || exception.getMessage().contains("unusual activity"))) {
+                            errMsg = "Đã thử đăng nhập thất bại quá nhiều lần. Thiết bị tạm thời bị khóa, vui lòng thử lại sau!";
+                        } else if (exception != null && exception.getMessage() != null) {
+                            errMsg = exception.getMessage();
+                        }
                         Toast.makeText(loginFragment.this, "Đăng nhập thất bại: " + errMsg, Toast.LENGTH_LONG).show();
                     }
                 });
