@@ -12,12 +12,12 @@ import androidx.fragment.app.Fragment;
 
 import com.studypulse.app.R;
 
-public class editProfile extends Fragment {
+public class EditProfile extends Fragment {
 
     private EditText etDisplayName;
     private EditText etBio;
 
-    public editProfile() {
+    public EditProfile() {
         super(R.layout.edit_profiel_fragment);
     }
 
@@ -31,11 +31,11 @@ public class editProfile extends Fragment {
         View btnBack = view.findViewById(R.id.button_back);
 
         if (etDisplayName != null) {
-            etDisplayName.setText(streakManager.getUserName(requireContext()));
+            etDisplayName.setText(StreakManager.getUserName(requireContext()));
         }
 
         if (etBio != null) {
-            etBio.setText(streakManager.getUserBio(requireContext()));
+            etBio.setText(StreakManager.getUserBio(requireContext()));
         }
 
         if (btnSaveChanges != null) {
@@ -43,8 +43,8 @@ public class editProfile extends Fragment {
                 String newName = etDisplayName.getText().toString().trim();
                 String newBio = etBio != null ? etBio.getText().toString().trim() : "";
                 if (!newName.isEmpty()) {
-                    streakManager.setUserName(requireContext(), newName);
-                    streakManager.setUserBio(requireContext(), newBio);
+                    StreakManager.setUserName(requireContext(), newName);
+                    StreakManager.setUserBio(requireContext(), newBio);
                     Toast.makeText(requireContext(), "Đã lưu thay đổi!", Toast.LENGTH_SHORT).show();
                     getParentFragmentManager().popBackStack();
                 } else {

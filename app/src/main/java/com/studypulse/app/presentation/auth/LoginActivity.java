@@ -46,6 +46,7 @@ public class LoginActivity extends AppCompatActivity {
 
         Button btnBack = findViewById(R.id.button3);
         View openCreateAccount = findViewById(R.id.openCreateAccount);
+        View tvForgot = findViewById(R.id.textViewForgot);
 
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> finish());
@@ -53,6 +54,13 @@ public class LoginActivity extends AppCompatActivity {
 
         if (openCreateAccount != null) {
             openCreateAccount.setOnClickListener(v -> signUpUser());
+        }
+
+        if (tvForgot != null) {
+            tvForgot.setOnClickListener(v -> {
+                Intent intent = new Intent(LoginActivity.this, ForgotActivity.class);
+                startActivity(intent);
+            });
         }
 
         boolean isRemembered = sharedPreferences.getBoolean(KEY_REMEMBER, false);

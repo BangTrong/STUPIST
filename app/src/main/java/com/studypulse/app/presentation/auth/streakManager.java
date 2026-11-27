@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
 
-public class streakManager {
+public class StreakManager {
     private static final String PREF_NAME = "StreakPrefs";
     private static final String KEY_STREAK = "streak_count";
     private static final String KEY_LAST_LOGIN = "last_login_timestamp";

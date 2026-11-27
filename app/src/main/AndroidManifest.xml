@@ -30,6 +30,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".presentation.auth.ForgotActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".presentation.auth.SignupActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

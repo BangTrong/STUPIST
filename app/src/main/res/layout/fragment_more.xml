@@ -266,7 +266,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:contentDescription="Achievements"
-                        android:src="@drawable/ic_achievements"
+                        android:src="@drawable/ic_achive"
                         app:tint="#111827" />
 
                     <TextView
@@ -403,7 +403,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:contentDescription="Privacy &amp; Security"
-                        android:src="@drawable/ic_privacy_security"
+                        android:src="@drawable/ic_privacy"
                         app:tint="#111827" />
 
                     <TextView
