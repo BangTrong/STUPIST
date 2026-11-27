@@ -16,6 +16,16 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/btnMenuReviewDeck"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:gravity="center_vertical"
+        android:text="Ôn tập bộ từ vựng này"
+        android:textColor="@color/primary_button"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/btnMenuAddCard"
         android:layout_width="match_parent"
         android:layout_height="40dp"

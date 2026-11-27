@@ -35,6 +35,9 @@
         android:textColor="@color/text_primary"
         android:textSize="18sp"
         android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground"
         app:layout_constraintTop_toTopOf="@id/btnBack"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintStart_toEndOf="@id/btnBack"
@@ -78,6 +81,7 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardFront"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginTop="40dp"
@@ -87,6 +91,9 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/border"
             app:strokeWidth="1dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/btnShowAnswer"
             app:layout_constraintStart_toStartOf="parent"
@@ -97,7 +104,9 @@
                 android:layout_height="match_parent"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="24dp"
+                android:clickable="false"
+                android:focusable="false">
 
                 <TextView
                     android:id="@+id/tvFrontWord"
@@ -106,7 +115,9 @@
                     android:text="@string/tt_battery"
                     android:textColor="@color/text_primary"
                     android:textSize="32sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="false"
+                    android:focusable="false" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -114,7 +125,9 @@
                     android:layout_marginTop="16dp"
                     android:text="@string/tt_think_of_this_answer"
                     android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:clickable="false"
+                    android:focusable="false" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -158,6 +171,9 @@
             app:cardElevation="0dp"
             app:strokeColor="@color/border"
             app:strokeWidth="1dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/tvRatePrompt"
             app:layout_constraintStart_toStartOf="parent"
@@ -167,7 +183,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="24dp"
+                android:clickable="false"
+                android:focusable="false">
 
                 <TextView
                     android:id="@+id/tvWord"
@@ -179,7 +197,9 @@
                     android:text="@string/tt_battery"
                     android:textColor="@color/primary_button"
                     android:textSize="32sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="false"
+                    android:focusable="false" />
 
                 <View
                     android:layout_width="match_parent"
@@ -193,7 +213,9 @@
                     android:text="@string/tt_meaning"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="false"
+                    android:focusable="false" />
 
                 <TextView
                     android:id="@+id/tvMeaningContent"
@@ -202,7 +224,9 @@
                     android:layout_marginTop="6dp"
                     android:text="@string/tt_meaning_sample"
                     android:textColor="@color/text_primary"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"
+                    android:clickable="false"
+                    android:focusable="false" />
 
                 <View
                     android:layout_width="match_parent"
@@ -217,7 +241,9 @@
                     android:text="@string/tt_example"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="false"
+                    android:focusable="false" />
 
                 <TextView
                     android:id="@+id/tvExampleContent"
@@ -226,7 +252,9 @@
                     android:layout_marginTop="6dp"
                     android:text="@string/tt_example_sample"
                     android:textColor="@color/text_primary"
-                    android:textSize="16sp" />
+                    android:textSize="16sp"
+                    android:clickable="false"
+                    android:focusable="false" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -270,7 +298,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="false"
+                    android:focusable="false">
 
                     <TextView
                         android:id="@+id/tvAgainInterval"
@@ -279,7 +309,9 @@
                         android:text="@string/tt_1m"
                         android:textColor="@color/danger"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -288,7 +320,9 @@
                         android:text="@string/tt_again"
                         android:textColor="@color/danger"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -310,7 +344,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="false"
+                    android:focusable="false">
 
                     <TextView
                         android:id="@+id/tvHardInterval"
@@ -319,7 +355,9 @@
                         android:text="@string/tt_10m"
                         android:textColor="@color/warning"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -328,7 +366,9 @@
                         android:text="@string/tt_hard"
                         android:textColor="@color/warning"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -350,7 +390,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="false"
+                    android:focusable="false">
 
                     <TextView
                         android:id="@+id/tvGoodInterval"
@@ -359,7 +401,9 @@
                         android:text="@string/tt_1d"
                         android:textColor="@color/primary_button"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -368,7 +412,9 @@
                         android:text="@string/tt_good"
                         android:textColor="@color/primary_button"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -389,7 +435,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:clickable="false"
+                    android:focusable="false">
 
                     <TextView
                         android:id="@+id/tvEasyInterval"
@@ -398,7 +446,9 @@
                         android:text="@string/tt_4d"
                         android:textColor="@color/success"
                         android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -407,10 +457,141 @@
                         android:text="@string/tt_easy"
                         android:textColor="@color/success"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- MẶT TỔNG KẾT: THỐNG KÊ (TT-06) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layoutSummaryView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/progressBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            app:cardBackgroundColor="@color/background"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/tvSummaryTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Phiên học hoàn tất!"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSummarySubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Kết quả ôn tập của phiên học hôm nay:"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/tvTotalReviewed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Tổng số thẻ đã học: 5"
+                    android:textColor="@color/primary_button"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvAgainSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="Again (&lt;1m): 0 thẻ"
+                        android:textColor="@color/danger"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvHardSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="Hard (&lt;10m): 0 thẻ"
+                        android:textColor="@color/warning"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvGoodSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="Good (1d): 0 thẻ"
+                        android:textColor="@color/primary_button"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvEasySummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="Easy (4d): 0 thẻ"
+                        android:textColor="@color/success"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRestartSession"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginBottom="80dp"
+            android:text="Học lại phiên này"
+            android:textAllCaps="false"
+            android:textColor="@color/on_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/primary_button"
+            app:cornerRadius="12dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
