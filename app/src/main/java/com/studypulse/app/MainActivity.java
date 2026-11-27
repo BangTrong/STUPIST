@@ -1,14 +1,19 @@
 package com.studypulse.app;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.databinding.ActivityMainBinding;
 import com.studypulse.app.presentation.home.HomeFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
+import com.studypulse.app.presentation.home.HomeFragment;
 import com.studypulse.app.presentation.review.LearnFragment;
 
 public class MainActivity extends AppCompatActivity {
@@ -21,6 +26,9 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+
+
 
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             Fragment fragment;
