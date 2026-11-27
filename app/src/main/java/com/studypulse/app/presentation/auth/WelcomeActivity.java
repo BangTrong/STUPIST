@@ -1,55 +1,65 @@
 package com.studypulse.app.presentation.auth;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
 
 public class WelcomeActivity extends AppCompatActivity {
-    private FirebaseAuth mAuth;
-    private Button btnLogin, btnCreateAccount;
-    private View btnGuest;
+
+    private static final String PREFS_NAME = "LoginPrefs";
+    private static final String KEY_REMEMBER = "remember_me";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mAuth = FirebaseAuth.getInstance();
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 
-        // Nếu đã đăng nhập Firebase thì vào thẳng MainActivity
-        if (mAuth.getCurrentUser() != null) {
-            enterMainApp();
+        FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        boolean isRemembered = sharedPreferences.getBoolean(KEY_REMEMBER, false);
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        if (isRemembered && currentUser != null) {
+            startActivity(new Intent(WelcomeActivity.this, MainActivity.class));
+            finish();
             return;
         }
 
         setContentView(R.layout.welcome_frame);
 
-        btnLogin = findViewById(R.id.button);
-        btnCreateAccount = findViewById(R.id.button2);
-        btnGuest = findViewById(R.id.buntton_guest);
+        Button btnLogin = findViewById(R.id.button);
+        Button btnCreateAccount = findViewById(R.id.button2);
+        Button btnContinueGuest = findViewById(R.id.buntton_guest);
 
         if (btnLogin != null) {
-            btnLogin.setOnClickListener(v ->
-                    startActivity(new Intent(WelcomeActivity.this, LoginActivity.class)));
+            btnLogin.setOnClickListener(v -> {
+                Intent intent = new Intent(WelcomeActivity.this, LoginActivity.class);
+                startActivity(intent);
+            });
         }
-        if (btnCreateAccount != null) {
-            btnCreateAccount.setOnClickListener(v ->
-                    startActivity(new Intent(WelcomeActivity.this, SignupActivity.class)));
-        }
-        if (btnGuest != null) {
-            btnGuest.setOnClickListener(v -> enterMainApp());
-        }
-    }
 
-    private void enterMainApp() {
-        Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        if (btnCreateAccount != null) {
+            btnCreateAccount.setOnClickListener(v -> {
+                Intent intent = new Intent(WelcomeActivity.this, SignupActivity.class);
+                startActivity(intent);
+            });
+        }
+
+        if (btnContinueGuest != null) {
+            btnContinueGuest.setOnClickListener(v -> {
+                Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish();
+            });
+        }
     }
 }
