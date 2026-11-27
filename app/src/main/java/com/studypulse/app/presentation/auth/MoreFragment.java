@@ -53,6 +53,17 @@ public class MoreFragment extends Fragment {
             );
         }
 
+        View itemSettings = view.findViewById(R.id.itemSettings);
+        if (itemSettings != null) {
+            itemSettings.setOnClickListener(v ->
+                    getParentFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragment_container, new SettingFragment())
+                            .addToBackStack(null)
+                            .commit()
+            );
+        }
+
         View btnLogout = view.findViewById(R.id.btnLogout);
         if (btnLogout != null) {
             btnLogout.setOnClickListener(v -> {

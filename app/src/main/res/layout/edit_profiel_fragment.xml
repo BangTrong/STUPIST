@@ -154,10 +154,10 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="36dp"
-            android:background="@drawable/rounded_background"
+            android:background="@drawable/rounded_background3"
             android:text="Save Changes"
             android:textAllCaps="false"
-            android:textColor="@color/on_primary"
+            android:textColor="@color/primary_button"
             android:textSize="17sp"
             android:textStyle="bold"
             app:backgroundTint="@null" />
