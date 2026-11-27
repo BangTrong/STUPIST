@@ -75,11 +75,44 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
+        <!-- Import CSV -->
+        <LinearLayout
+            android:id="@+id/optionImportCsv"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_share_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Import CSV"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:text="Import a Deck from a CSV file"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Export CSV -->
         <LinearLayout
             android:id="@+id/optionExportCsv"
             android:layout_width="match_parent"
             android:layout_height="64dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/bg_share_item"
             android:clickable="true"
             android:focusable="true"
@@ -106,6 +139,7 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+        <!-- Publish -->
         <LinearLayout
             android:id="@+id/optionPublish"
             android:layout_width="match_parent"

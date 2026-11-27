@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "740457854917",
-    "project_id": "studist-912b8",
-    "storage_bucket": "studist-912b8.firebasestorage.app"
+    "project_number": "430608869100",
+    "project_id": "stupist",
+    "storage_bucket": "stupist.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:740457854917:android:c51043c7e4937a88f4bdac",
+        "mobilesdk_app_id": "1:430608869100:android:c9ec4dd1125da598e2a7c9",
         "android_client_info": {
           "package_name": "com.studypulse.app"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDidOKvG2A_68kGsMezlmdUAc7F3BKlwQ4"
+          "current_key": "AIzaSyC_gEbbXKPnyEtScNudaFDlfJW5o5aiUc8"
         }
       ],
       "services": {
