@@ -140,4 +140,7 @@ public class StreakManager {
                 .putString(KEY_USER_AVATAR, "avt4")
                 .apply();
     }
+    public void a(){
+
+    }
 }
