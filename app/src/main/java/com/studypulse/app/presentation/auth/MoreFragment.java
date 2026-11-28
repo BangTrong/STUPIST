@@ -111,6 +111,17 @@ public class MoreFragment extends Fragment {
 
                     TextView tvUserName = view.findViewById(R.id.tvUserName);
                     if (tvUserName != null) tvUserName.setText(userName);
+
+                    TextView tvUserHandle = view.findViewById(R.id.tvUserHandle);
+                    if (tvUserHandle != null) {
+                        String handle = "@" + (userName != null ? userName.trim().replaceAll("\\s+", "_") : "user");
+                        tvUserHandle.setText(handle);
+                    }
+
+                    android.widget.ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
+                    if (ivAvatar != null) {
+                        StreakManager.loadUserAvatar(requireContext(), ivAvatar);
+                    }
                 });
             }
         });
