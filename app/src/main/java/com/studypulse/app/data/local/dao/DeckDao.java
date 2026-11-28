@@ -5,6 +5,7 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
+
 import com.studypulse.app.data.local.entity.Deck;
 
 import java.util.List;
@@ -13,7 +14,7 @@ import java.util.List;
 public interface DeckDao {
 
     @Insert
-    void insert(Deck deck);
+    long insert(Deck deck);
 
     @Query("SELECT * FROM decks")
     List<Deck> getAllDecks();

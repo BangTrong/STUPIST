@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thai: strings for all Battle screens (Figma). Prefixed names, own file. -->
+<resources>
+    <string name="battle_back">Back</string>
+    <string name="practice_back">Back</string>
+
+    <!-- Battle -->
+    <string name="battle_title">Battle Arena</string>
+    <string name="battle_subtitle">Challenge your knowledge</string>
+    <string name="battle_rank_name">Silver II</string>
+    <string name="battle_rank_points">1240 Rank Points</string>
+    <string name="battle_rank_next">60 RP to Silver I</string>
+    <string name="battle_find_ranked">Find Ranked Match</string>
+    <string name="battle_practice_title">Practice Battle</string>
+    <string name="battle_practice_desc">Train without losing rank points</string>
+    <string name="battle_leaderboard_title">Leaderboard</string>
+    <string name="battle_leaderboard_desc">See the best learners this week</string>
+    <string name="battle_season">Season 01 · Ends in 14 days</string>
+
+    <!-- Rank tiers -->
+    <string name="rank_title">Rank &amp; Leagues</string>
+    <string name="rank_subtitle">Your journey through the StudyPulse ranks</string>
+    <string name="rank_current">Current</string>
+    <string name="tier_bronze">Bronze</string>
+    <string name="tier_bronze_range">0–499 RP</string>
+    <string name="tier_silver">Silver</string>
+    <string name="tier_silver_range">500–1499 RP</string>
+    <string name="tier_gold">Gold</string>
+    <string name="tier_gold_range">1500–2999 RP</string>
+    <string name="tier_platinum">Platinum</string>
+    <string name="tier_platinum_range">3000–4999 RP</string>
+    <string name="tier_diamond">Diamond</string>
+    <string name="tier_diamond_range">5000+ RP</string>
+
+    <!-- Leaderboard -->
+    <string name="lb_title">Leaderboard</string>
+    <string name="lb_subtitle">Season 01 · Weekly ranking</string>
+    <string name="lb_tab_week">This Week</string>
+    <string name="lb_tab_season">Season</string>
+    <string name="lb_tab_friends">Friends</string>
+    <string name="lb_section">TOP LEARNERS</string>
+    <string name="lb_your_rank">Your rank   #%1$d</string>
+    <string name="lb_your_points">1,240 RP</string>
+
+    <!-- Finding opponent -->
+    <string name="finding_title">Finding Opponent</string>
+    <string name="finding_searching">Searching for a match...</string>
+    <string name="finding_desc">Matching you with similar rank players</string>
+    <string name="finding_elapsed">%1$s elapsed</string>
+    <string name="finding_status">Silver League · 1240 RP</string>
+    <string name="finding_cancel">Cancel Search</string>
+
+    <!-- Opponent found -->
+    <string name="found_title">Match Found</string>
+    <string name="found_ready">Your opponent is ready!</string>
+    <string name="found_you">YOU</string>
+    <string name="found_vs">VS</string>
+    <string name="found_you_label">You · Silver II</string>
+    <string name="found_opp_label">Mai · Silver II</string>
+    <string name="found_opp_initial">M</string>
+    <string name="found_countdown_start">3</string>
+    <string name="found_starting">Starting in a moment</string>
+    <string name="found_info">10 questions · 15 seconds each</string>
+
+    <!-- Quiz and feedback -->
+    <string name="quiz_title_ranked">Ranked Battle</string>
+    <string name="quiz_title_practice">Practice Battle</string>
+    <string name="quiz_question_number">Question %1$02d / %2$d</string>
+    <string name="quiz_your_score">Your score  %1$d</string>
+    <string name="quiz_opponent_score">Opponent  %1$d</string>
+    <string name="quiz_choose">Choose the correct meaning:</string>
+    <string name="quiz_option">%1$s. %2$s</string>
+    <string name="feedback_correct">Correct!</string>
+    <string name="feedback_wrong">Not quite</string>
+    <string name="feedback_points">+%1$d points</string>
+    <string name="feedback_next">Next Question</string>
+    <string name="feedback_auto">Automatically continues after a short pause</string>
+
+    <!-- Result -->
+    <string name="result_title">Battle Result</string>
+    <string name="result_victory">Victory!</string>
+    <string name="result_victory_desc">You outscored your opponent</string>
+    <string name="result_defeat">Good effort!</string>
+    <string name="result_defeat_desc">Every match helps you improve</string>
+    <string name="result_you">YOU</string>
+    <string name="result_opponent">OPPONENT</string>
+    <string name="result_rank_points">Rank Points</string>
+    <string name="result_rp_gain">+%1$d RP</string>
+    <string name="result_rp_loss">-%1$d RP</string>
+    <string name="result_back">Back to Battle</string>
+
+    <!-- Connection lost -->
+    <string name="conn_title">Connection Lost</string>
+    <string name="conn_heading">Connection interrupted</string>
+    <string name="conn_desc">We are trying to reconnect to the match.</string>
+    <string name="conn_reconnecting">Reconnecting...</string>
+    <string name="conn_paused">Your match is temporarily paused</string>
+    <string name="conn_try_again">Try Again</string>
+    <string name="conn_leave">Leave match</string>
+
+    <!-- Friends (TH-01) -->
+    <string name="friends_title">Friends</string>
+    <string name="friends_search_hint">Search friends</string>
+    <string name="friends_empty">No friends yet</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="65dp"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_battle_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tv_lb_rank"
+        android:layout_width="28dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="15dp"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Placeholder avatar (initial letter). Replace with the real avatar image later. -->
+    <TextView
+        android:id="@+id/tv_lb_avatar"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="15dp"
+        android:background="@drawable/bg_battle_circle_blue"
+        android:gravity="center"
+        android:textColor="@color/battle_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="17dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_lb_name"
+            style="@style/Battle.Text.Bold15"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/tv_lb_points"
+            style="@style/Battle.Text.Muted13"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" />
+    </LinearLayout>
+</LinearLayout>
