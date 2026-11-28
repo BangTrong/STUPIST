@@ -156,7 +156,5 @@ public class EditProfile extends Fragment {
                 .setNegativeButton("Hủy", null)
                 .show();
     }
-    public static void b(){
 
-    }
 }
