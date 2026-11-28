@@ -57,7 +57,7 @@ public class LearnFragment extends Fragment {
     private String selectedDeckName = "English Vocabulary";
     private int currentCardIndex = 0;
 
-    // Session stats (TT-06)
+    // Session stats
     private int totalReviewedInSession = 0;
     private int againCount = 0;
     private int hardCount = 0;
@@ -78,14 +78,14 @@ public class LearnFragment extends Fragment {
     private TextView tvMeaningContent;
     private TextView tvExampleContent;
 
+    private TextView tvAgainInterval;
+    private TextView tvHardInterval;
+    private TextView tvGoodInterval;
+    private TextView tvEasyInterval;
+
     // Summary Views
     private TextView tvSummaryTitle;
     private TextView tvSummarySubtitle;
-    private TextView tvTotalReviewed;
-    private TextView tvAgainSummary;
-    private TextView tvHardSummary;
-    private TextView tvGoodSummary;
-    private TextView tvEasySummary;
     private Button btnRestartSession;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
@@ -131,13 +131,13 @@ public class LearnFragment extends Fragment {
         tvMeaningContent = view.findViewById(R.id.tvMeaningContent);
         tvExampleContent = view.findViewById(R.id.tvExampleContent);
 
+        tvAgainInterval = view.findViewById(R.id.tvAgainInterval);
+        tvHardInterval = view.findViewById(R.id.tvHardInterval);
+        tvGoodInterval = view.findViewById(R.id.tvGoodInterval);
+        tvEasyInterval = view.findViewById(R.id.tvEasyInterval);
+
         tvSummaryTitle = view.findViewById(R.id.tvSummaryTitle);
         tvSummarySubtitle = view.findViewById(R.id.tvSummarySubtitle);
-        tvTotalReviewed = view.findViewById(R.id.tvTotalReviewed);
-        tvAgainSummary = view.findViewById(R.id.tvAgainSummary);
-        tvHardSummary = view.findViewById(R.id.tvHardSummary);
-        tvGoodSummary = view.findViewById(R.id.tvGoodSummary);
-        tvEasySummary = view.findViewById(R.id.tvEasySummary);
         btnRestartSession = view.findViewById(R.id.btnRestartSession);
     }
 
@@ -285,6 +285,12 @@ public class LearnFragment extends Fragment {
         tvMeaningContent.setText(Objects.requireNonNullElse(currentItem.card.getBack(), ""));
         tvExampleContent.setText(Objects.requireNonNullElse(currentItem.card.getExample(), ""));
 
+        // Dynamically calculate and update interval labels for the 4 buttons based on SM-2 state and word length
+        if (tvAgainInterval != null) tvAgainInterval.setText(SM2Algorithm.getIntervalText(currentItem.card, currentItem.reviewState, SM2Algorithm.AGAIN));
+        if (tvHardInterval != null) tvHardInterval.setText(SM2Algorithm.getIntervalText(currentItem.card, currentItem.reviewState, SM2Algorithm.HARD));
+        if (tvGoodInterval != null) tvGoodInterval.setText(SM2Algorithm.getIntervalText(currentItem.card, currentItem.reviewState, SM2Algorithm.GOOD));
+        if (tvEasyInterval != null) tvEasyInterval.setText(SM2Algorithm.getIntervalText(currentItem.card, currentItem.reviewState, SM2Algorithm.EASY));
+
         int total = sessionCards.size();
         int currentNumber = currentCardIndex + 1;
         tvCounter.setText(String.format(Locale.US, "%d / %d", currentNumber, total));
@@ -310,8 +316,8 @@ public class LearnFragment extends Fragment {
         CardItem currentItem = sessionCards.get(currentCardIndex);
         long now = System.currentTimeMillis();
 
-        // 1. Calculate next review using SM-2 (TT-03)
-        ReviewStateEntity updatedState = SM2Algorithm.calculateNextReview(currentItem.reviewState, rating, now);
+        // 1. Calculate next review using SM-2 with length scaling (TT-03)
+        ReviewStateEntity updatedState = SM2Algorithm.calculateNextReview(currentItem.card, currentItem.reviewState, rating, now);
 
         // 2. Log review and update Room DB (TT-04)
         ReviewLogEntity log = new ReviewLogEntity(
@@ -360,12 +366,6 @@ public class LearnFragment extends Fragment {
 
         tvSummaryTitle.setText("Phiên học hoàn tất!");
         tvSummarySubtitle.setText("Chúc mừng bạn đã hoàn thành phiên học bộ " + selectedDeckName + "!");
-        tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
-
-        tvAgainSummary.setText("Again (<10m): " + againCount + " thẻ");
-        tvHardSummary.setText("Hard (2d): " + hardCount + " thẻ");
-        tvGoodSummary.setText("Good (3d): " + goodCount + " thẻ");
-        tvEasySummary.setText("Easy (5d): " + easyCount + " thẻ");
         btnRestartSession.setText("Học lại bộ này");
     }
 
@@ -376,13 +376,6 @@ public class LearnFragment extends Fragment {
 
         tvSummaryTitle.setText("Chưa có thẻ từ vựng!");
         tvSummarySubtitle.setText("Bộ từ vựng \"" + selectedDeckName + "\" chưa được thêm thẻ nào hoặc đã hoàn thành ôn tập.");
-        tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
-
-        tvAgainSummary.setText("Again (<10m): 0 thẻ");
-        tvHardSummary.setText("Hard (2d): 0 thẻ");
-        tvGoodSummary.setText("Good (3d): 0 thẻ");
-        tvEasySummary.setText("Easy (5d): 0 thẻ");
-
         btnRestartSession.setText("Thêm thẻ vào bộ " + selectedDeckName);
     }
 
