@@ -49,16 +49,14 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvAvatarInitial"
+                    <ImageView
+                        android:id="@+id/ivAvatar"
                         android:layout_width="56dp"
                         android:layout_height="56dp"
-                        android:background="@drawable/bg_avatar_circle"
-                        android:gravity="center"
-                        android:text="A"
-                        android:textColor="#2563EB"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
+                        android:background="@drawable/circle"
+                        android:contentDescription="User Avatar"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/avt4" />
 
                     <LinearLayout
                         android:layout_width="0dp"
