@@ -2,6 +2,10 @@ package com.studypulse.app.presentation.auth;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.widget.ImageView;
+
+import com.studypulse.app.R;
 
 import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
@@ -13,6 +17,7 @@ public class StreakManager {
     private static final String KEY_USER_NAME = "user_name";
     private static final String KEY_DECK_COUNT = "deck_count";
     private static final String KEY_USER_BIO = "user_bio";
+    private static final String KEY_USER_AVATAR = "user_avatar_uri";
 
     public static int updateAndGetStreak(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
@@ -90,6 +95,40 @@ public class StreakManager {
         prefs.edit().putString(KEY_USER_BIO, bio).apply();
     }
 
+    public static String getUserAvatar(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        return prefs.getString(KEY_USER_AVATAR, "avt4");
+    }
+
+    public static void setUserAvatar(Context context, String avatarUriOrName) {
+        SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
+        prefs.edit().putString(KEY_USER_AVATAR, avatarUriOrName).apply();
+    }
+
+    public static void loadUserAvatar(Context context, ImageView imageView) {
+        if (imageView == null || context == null) return;
+        String avatarStr = getUserAvatar(context);
+        if (avatarStr == null || avatarStr.isEmpty()) {
+            imageView.setImageResource(R.drawable.avt4);
+            return;
+        }
+
+        if (avatarStr.startsWith("content://") || avatarStr.startsWith("file://")) {
+            try {
+                imageView.setImageURI(Uri.parse(avatarStr));
+            } catch (Exception e) {
+                imageView.setImageResource(R.drawable.avt4);
+            }
+        } else {
+            int resId = context.getResources().getIdentifier(avatarStr, "drawable", context.getPackageName());
+            if (resId != 0) {
+                imageView.setImageResource(resId);
+            } else {
+                imageView.setImageResource(R.drawable.avt4);
+            }
+        }
+    }
+
     public static void resetNewUser(Context context, String name) {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         prefs.edit()
@@ -98,6 +137,7 @@ public class StreakManager {
                 .putString(KEY_USER_NAME, name)
                 .putInt(KEY_DECK_COUNT, 0)
                 .putString(KEY_USER_BIO, "Learning a little every day")
+                .putString(KEY_USER_AVATAR, "avt4")
                 .apply();
     }
 }
