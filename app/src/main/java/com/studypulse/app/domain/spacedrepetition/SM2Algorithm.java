@@ -43,14 +43,14 @@ public class SM2Algorithm {
 
             case HARD:
                 repetitions = repetitions + 1;
-                interval = Math.max(1, (int) Math.round(interval * 1.2));
+                interval = 2;
                 easeFactor = Math.max(1.3, easeFactor - 0.15);
                 reviewState.state = "REVIEW";
                 break;
 
             case GOOD:
                 if (repetitions == 0) {
-                    interval = 1;
+                    interval = 3;
                 } else if (repetitions == 1) {
                     interval = 6;
                 } else {
@@ -63,9 +63,9 @@ public class SM2Algorithm {
 
             case EASY:
                 if (repetitions == 0) {
-                    interval = 4;
+                    interval = 5;
                 } else if (repetitions == 1) {
-                    interval = 6;
+                    interval = 7;
                 } else {
                     interval = (int) Math.round(interval * easeFactor * 1.3);
                 }

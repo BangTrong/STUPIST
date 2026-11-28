@@ -281,6 +281,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
+            <!-- Again -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnAgain"
                 android:layout_width="0dp"
@@ -306,7 +307,7 @@
                         android:id="@+id/tvAgainInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_1m"
+                        android:text="&lt;10m"
                         android:textColor="@color/danger"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -326,6 +327,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Hard -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnHard"
                 android:layout_width="0dp"
@@ -352,7 +354,7 @@
                         android:id="@+id/tvHardInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_10m"
+                        android:text="2d"
                         android:textColor="@color/warning"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -372,6 +374,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Good -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnGood"
                 android:layout_width="0dp"
@@ -398,7 +401,7 @@
                         android:id="@+id/tvGoodInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_1d"
+                        android:text="3d"
                         android:textColor="@color/primary_button"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -418,6 +421,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Easy -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnEasy"
                 android:layout_width="0dp"
@@ -443,7 +447,7 @@
                         android:id="@+id/tvEasyInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_4d"
+                        android:text="5d"
                         android:textColor="@color/success"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -537,7 +541,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="8dp"
-                        android:text="Again (&lt;1m): 0 thẻ"
+                        android:text="Again (&lt;10m): 0 thẻ"
                         android:textColor="@color/danger"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -547,7 +551,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="8dp"
-                        android:text="Hard (&lt;10m): 0 thẻ"
+                        android:text="Hard (2d): 0 thẻ"
                         android:textColor="@color/warning"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -557,7 +561,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="8dp"
-                        android:text="Good (1d): 0 thẻ"
+                        android:text="Good (3d): 0 thẻ"
                         android:textColor="@color/primary_button"
                         android:textSize="15sp"
                         android:textStyle="bold" />
@@ -567,7 +571,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="8dp"
-                        android:text="Easy (4d): 0 thẻ"
+                        android:text="Easy (5d): 0 thẻ"
                         android:textColor="@color/success"
                         android:textSize="15sp"
                         android:textStyle="bold" />

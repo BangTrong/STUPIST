@@ -48,7 +48,10 @@ public class LearnFragment extends Fragment {
 
     private CardRepository cardRepository;
     private final List<Deck> availableDecks = new ArrayList<>();
+
+    // Queues for Phase 1 (Initial Pass) and Phase 2 (Re-learning Repeat Pass)
     private final List<CardItem> sessionCards = new ArrayList<>();
+    private final List<CardItem> repeatCardsQueue = new ArrayList<>();
 
     private int selectedDeckId = 1;
     private String selectedDeckName = "English Vocabulary";
@@ -168,6 +171,7 @@ public class LearnFragment extends Fragment {
                 mainHandler.post(() -> {
                     if (allCards != null && !allCards.isEmpty()) {
                         resetSessionStats();
+                        repeatCardsQueue.clear();
                         sessionCards.clear();
                         sessionCards.addAll(allCards);
                         currentCardIndex = 0;
@@ -243,6 +247,7 @@ public class LearnFragment extends Fragment {
 
     private void loadReviewSession() {
         resetSessionStats();
+        repeatCardsQueue.clear();
 
         Executors.newSingleThreadExecutor().execute(() -> {
             long now = System.currentTimeMillis();
@@ -264,6 +269,11 @@ public class LearnFragment extends Fragment {
 
     private void displayCurrentCard() {
         if (sessionCards.isEmpty() || currentCardIndex >= sessionCards.size()) {
+            // If there are cards queued for re-learning (rated Again or Hard), start Phase 2!
+            if (!repeatCardsQueue.isEmpty()) {
+                startRelearningPhase();
+                return;
+            }
             showCompletedSummaryView();
             return;
         }
@@ -283,6 +293,15 @@ public class LearnFragment extends Fragment {
         progressBar.setProgress(currentNumber);
 
         showFrontView();
+    }
+
+    private void startRelearningPhase() {
+        sessionCards.clear();
+        sessionCards.addAll(repeatCardsQueue);
+        repeatCardsQueue.clear();
+        currentCardIndex = 0;
+
+        displayCurrentCard();
     }
 
     private void handleRating(int rating) {
@@ -312,12 +331,12 @@ public class LearnFragment extends Fragment {
             case SM2Algorithm.EASY: easyCount++; break;
         }
 
-        // 4. Re-queue card at end of session if rating is AGAIN (<1m) or HARD (<10m)
+        // 4. Queue card for Re-learning Phase if rating is AGAIN (<10m) or HARD (2d)
         if (SM2Algorithm.isRepeatInSession(rating)) {
-            sessionCards.add(new CardItem(currentItem.card, updatedState));
+            repeatCardsQueue.add(new CardItem(currentItem.card, updatedState));
         }
 
-        // 5. Advance to next card
+        // 5. Advance to next card in current phase
         currentCardIndex++;
         displayCurrentCard();
     }
@@ -343,10 +362,10 @@ public class LearnFragment extends Fragment {
         tvSummarySubtitle.setText("Chúc mừng bạn đã hoàn thành phiên học bộ " + selectedDeckName + "!");
         tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
 
-        tvAgainSummary.setText("Again (<1m): " + againCount + " thẻ");
-        tvHardSummary.setText("Hard (<10m): " + hardCount + " thẻ");
-        tvGoodSummary.setText("Good (1d): " + goodCount + " thẻ");
-        tvEasySummary.setText("Easy (4d): " + easyCount + " thẻ");
+        tvAgainSummary.setText("Again (<10m): " + againCount + " thẻ");
+        tvHardSummary.setText("Hard (2d): " + hardCount + " thẻ");
+        tvGoodSummary.setText("Good (3d): " + goodCount + " thẻ");
+        tvEasySummary.setText("Easy (5d): " + easyCount + " thẻ");
         btnRestartSession.setText("Học lại bộ này");
     }
 
@@ -359,10 +378,10 @@ public class LearnFragment extends Fragment {
         tvSummarySubtitle.setText("Bộ từ vựng \"" + selectedDeckName + "\" chưa được thêm thẻ nào hoặc đã hoàn thành ôn tập.");
         tvTotalReviewed.setText("Tổng số thẻ đã học: " + totalReviewedInSession);
 
-        tvAgainSummary.setText("Again (<1m): 0 thẻ");
-        tvHardSummary.setText("Hard (<10m): 0 thẻ");
-        tvGoodSummary.setText("Good (1d): 0 thẻ");
-        tvEasySummary.setText("Easy (4d): 0 thẻ");
+        tvAgainSummary.setText("Again (<10m): 0 thẻ");
+        tvHardSummary.setText("Hard (2d): 0 thẻ");
+        tvGoodSummary.setText("Good (3d): 0 thẻ");
+        tvEasySummary.setText("Easy (5d): 0 thẻ");
 
         btnRestartSession.setText("Thêm thẻ vào bộ " + selectedDeckName);
     }
