@@ -2,6 +2,8 @@
     alias(libs.plugins.android.application)
 }
 
+val backendUrl = providers.gradleProperty("backendUrl").orElse("http://127.0.0.1:8080").get()
+
 android {
     namespace = "com.studypulse.app"
     compileSdk {
@@ -10,6 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.studypulse.app"
+        buildConfigField("String", "BACKEND_URL", "\"${backendUrl}\"")
         minSdk = 24
         targetSdk = 37
         versionCode = 8
@@ -31,6 +34,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

@@ -26,7 +26,7 @@
                 style="@style/Battle.Text.Muted13"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/lb_subtitle" />
+                android:text="Server ranking (demo accounts)" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -72,7 +72,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="31dp"
-                android:text="@string/lb_section"
+                android:text="All players"
                 android:textStyle="bold" />
 
             <LinearLayout
@@ -103,7 +103,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical|end"
                     android:layout_marginEnd="26dp"
-                    android:text="@string/lb_your_points"
+                    android:visibility="gone"
                     android:textColor="@color/battle_primary"
                     android:textSize="14sp" />
             </FrameLayout>

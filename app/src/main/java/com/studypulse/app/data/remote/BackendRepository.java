@@ -17,8 +17,8 @@ import java.nio.charset.StandardCharsets;
  */
 public class BackendRepository {
 
-    /** Android emulator reaches the PC running the server at 10.0.2.2. */
-    public static final String BASE_URL = "http://127.0.0.1:8080";
+    /** Configurable with -PbackendUrl; default uses adb reverse. */
+    public static final String BASE_URL = com.studypulse.app.BuildConfig.BACKEND_URL;
 
     private static final int TIMEOUT_MS = 15000;
 
