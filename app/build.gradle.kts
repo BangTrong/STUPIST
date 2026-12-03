@@ -1,5 +1,6 @@
  plugins {
     alias(libs.plugins.android.application)
+     id("com.google.gms.google-services")
 }
 
 val backendUrl = providers.gradleProperty("backendUrl").orElse("http://127.0.0.1:8080").get()
@@ -49,4 +50,6 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("androidx.room:room-runtime:2.6.1")
     annotationProcessor("androidx.room:room-compiler:2.6.1")
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-auth")
 }

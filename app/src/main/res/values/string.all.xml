@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_deck_import">Import CSV</string>
+    <string name="share_deck_import_desc">Import a Deck from a CSV file</string>
+
+    <string name="create_account_back">&lt; Back</string>
+    <string name="create_account_title">Create your account</string>
+    <string name="create_account_subtitle">Join millions of learners worldwide</string>
+    <string name="create_account_full_name">Full Name</string>
+    <string name="create_account_full_name_hint">Your full name</string>
+    <string name="create_account_email">Email Address</string>
+    <string name="create_account_email_hint">you@example.com</string>
+    <string name="create_account_password">Password</string>
+    <string name="create_account_password_hint">Enter your password</string>
+    <string name="create_account_confirm_password">Confirm Password</string>
+    <string name="create_account_confirm_password_hint">Confirm your password</string>
+    <string name="create_account_terms">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="create_account_sign_up">Sign up</string>
+    <string name="create_account_or_continue">Or continue with</string>
+    <string name="create_account_google">G   Google</string>
+    <string name="create_account_have_account">Already have an account? </string>
+    <string name="create_account_log_in">Log in</string>
+
+    <string name="mt_menu_review_deck">Review</string>
+
+    <string name="dialog_select_deck_title">Deck</string>
+
+    <string name="edit_profile_back_symbol">‹</string>
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="edit_profile_subtitle">Update your public learning identity</string>
+    <string name="edit_profile_avatar_desc">Profile Avatar</string>
+    <string name="edit_profile_change_photo">Change photo</string>
+    <string name="edit_profile_display_name">Display name</string>
+    <string name="edit_profile_default_name">Alex Nguyen</string>
+    <string name="edit_profile_username">Username</string>
+    <string name="edit_profile_bio">Bio</string>
+    <string name="edit_profile_default_bio">Learning a little every day</string>
+    <string name="edit_profile_save_changes">Save Changes</string>
+
+    <string name="learn_summary_title">Session Complete!</string>
+    <string name="learn_summary_subtitle">Congratulations on completing your study session!</string>
+    <string name="learn_restart_session">Study this deck again</string>
+
+    <!-- fragment_more.xml -->
+    <string name="more_title">More</string>
+    <string name="more_avatar_desc">User Avatar</string>
+    <string name="more_default_name">Alex Nguyen</string>
+    <string name="more_view_profile">View profile ›</string>
+    <string name="more_default_streak">7</string>
+    <string name="more_day_streak">Day streak</string>
+    <string name="more_default_decks">12</string>
+    <string name="more_decks">Decks</string>
+    <string name="more_default_cards">580</string>
+    <string name="more_cards">Cards</string>
+    <string name="more_section_account">ACCOUNT</string>
+    <string name="more_edit_profile">Edit Profile</string>
+    <string name="more_achievements">Achievements</string>
+    <string name="more_section_preferences">PREFERENCES</string>
+    <string name="more_settings">Settings</string>
+    <string name="more_notifications">Notifications</string>
+    <string name="more_privacy_security">Privacy &amp; Security</string>
+    <string name="more_section_support">SUPPORT</string>
+    <string name="more_help_feedback">Help &amp; Feedback</string>
+    <string name="more_about_stupist">About Stupist</string>
+    <string name="more_log_out">Log Out</string>
+
+    <!-- fragment_profile.xml -->
+    <string name="profile_back_symbol">‹</string>
+    <string name="profile_title">My Profile</string>
+    <string name="profile_avatar_desc">Profile Avatar</string>
+    <string name="profile_default_name">Alex Nguyen</string>
+    <string name="profile_default_bio">Learning a little every day</string>
+    <string name="profile_default_streak">7</string>
+    <string name="profile_day_streak">Day streak</string>
+    <string name="profile_default_decks">12</string>
+    <string name="profile_my_decks">My Decks</string>
+    <string name="profile_default_cards">580</string>
+    <string name="profile_learned_cards">Learned cards</string>
+    <string name="profile_edit_profile">Edit Profile</string>
+
+    <string name="profile_nav_home">Home</string>
+    <string name="profile_nav_community">Community</string>
+    <string name="profile_nav_more">More</string>
+</resources>

@@ -13,6 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
 import com.studypulse.app.data.local.entity.Deck;
@@ -62,7 +64,10 @@ public class DeckPickerFragment extends Fragment {
             Map<Integer, List<QuizCard>> cardsByDeck = new HashMap<>();
             try {
                 AppDatabase db = BattleDatabase.get(appContext);
-                decks = db.deckDao().getAllDecks();
+                FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+                decks = user == null
+                        ? new ArrayList<>()
+                        : db.deckDao().getAllDecksByUserId(user.getUid());
                 for (Deck deck : decks) {
                     List<QuizCard> list = new RoomCardSource(db).loadCards(deck.getId());
                     cardsByDeck.put(deck.getId(), list);

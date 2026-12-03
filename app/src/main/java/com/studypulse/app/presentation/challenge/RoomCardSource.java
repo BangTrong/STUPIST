@@ -1,5 +1,8 @@
 package com.studypulse.app.presentation.challenge;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.data.local.AppDatabase;
 import com.studypulse.app.data.local.entity.Card;
 import com.studypulse.app.domain.battle.CardSource;
@@ -23,6 +26,25 @@ public class RoomCardSource implements CardSource {
     @Override
     public List<QuizCard> loadCards(long deckId) {
         List<QuizCard> result = new ArrayList<>();
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user == null) {
+            return result;
+        }
+
+        boolean ownsDeck = false;
+
+        for (Deck deck : database.deckDao().getAllDecksByUserId(user.getUid())) {
+            if (deck.getId() == deckId) {
+                ownsDeck = true;
+                break;
+            }
+        }
+
+        if (!ownsDeck) {
+            return result;
+        }
         for (Card card : database.cardDao().getCardsByDeckId((int) deckId)) {
             if (isUsable(card)) {
                 result.add(new QuizCard(card.getFront().trim(), card.getBack().trim()));

@@ -19,6 +19,9 @@ public interface DeckDao {
     @Query("SELECT * FROM decks")
     List<Deck> getAllDecks();
 
+    @Query("SELECT * FROM decks WHERE userId = :userId")
+    List<Deck> getAllDecksByUserId(String userId);
+
     @Update
     void update(Deck deck);
 

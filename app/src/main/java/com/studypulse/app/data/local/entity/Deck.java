@@ -1,3 +1,4 @@
+
 package com.studypulse.app.data.local.entity;
 
 import androidx.room.Entity;
@@ -11,10 +12,12 @@ public class Deck {
 
     private String name;
     private String visibility;
+    private String userId;
 
-    public Deck(String name, String visibility) {
+    public Deck(String name, String visibility, String userId) {
         this.name = name;
         this.visibility = visibility;
+        this.userId = userId;
     }
 
     public int getId() {
@@ -39,5 +42,13 @@ public class Deck {
 
     public void setVisibility(String visibility) {
         this.visibility = visibility;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 }
