@@ -2,6 +2,7 @@ package com.studypulse.backend;
 
 
 import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -44,7 +45,9 @@ public class RankedController {
     @PostMapping("/queue")
     public synchronized Map<String, Object> queue(@RequestBody QueueRequest req) {
         Long me = req.playerId();
+        validatePlayer(me);
         if (matchOfPlayer.containsKey(me)) return status(me);
+        if (waiting.contains(me)) return Map.of("status", "waiting");
         Long other = waiting.pollFirst();
         if (other == null || other.equals(me)) {
             if (!waiting.contains(me)) waiting.addLast(me);
@@ -59,6 +62,7 @@ public class RankedController {
 
     @GetMapping("/status")
     public synchronized Map<String, Object> status(@RequestParam Long playerId) {
+        validatePlayer(playerId);
         Long matchId = matchOfPlayer.get(playerId);
         if (matchId == null) {
             return Map.of("status", waiting.contains(playerId) ? "waiting" : "idle");
@@ -69,29 +73,68 @@ public class RankedController {
         return Map.of("status", "matched", "matchId", matchId, "opponentId", opp, "opponentName", oppName);
     }
 
+    private void validatePlayer(Long id) {
+        if (id == null || !players.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid playerId");
+        }
+    }
+
+    @PostMapping("/cancel")
+    public synchronized Map<String, Object> cancel(@RequestBody QueueRequest req) {
+        validatePlayer(req.playerId());
+        if (matchOfPlayer.containsKey(req.playerId())) return status(req.playerId());
+        waiting.remove(req.playerId());
+        return Map.of("status", "idle");
+    }
+
+    private Match requireMatch(Long matchId, Long playerId) {
+        validatePlayer(playerId);
+        Match m = matchId == null ? null : matches.get(matchId);
+        if (m == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Unknown match");
+        if (m.playerA() != playerId && m.playerB() != playerId)
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not a participant");
+        return m;
+    }
+
+    @GetMapping("/result")
+    public synchronized Map<String, Object> getResult(@RequestParam Long matchId,
+                                                     @RequestParam Long playerId) {
+        return resultView(requireMatch(matchId, playerId), playerId);
+    }
+
     @PostMapping("/result")
     @ResponseStatus(HttpStatus.OK)
     public synchronized Map<String, Object> result(@RequestBody ResultRequest req) {
-        Match m = matches.get(req.matchId());
-        if (m == null) return Map.of("status", "unknown_match");
+        Match m = requireMatch(req.matchId(), req.playerId());
+        if (req.score() < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Negative score");
         boolean isA = m.playerA() == req.playerId();
+        Integer previous = isA ? m.scoreA() : m.scoreB();
+        if (previous != null) {
+            if (previous != req.score()) throw new ResponseStatusException(HttpStatus.CONFLICT, "Score already submitted");
+            return resultView(m, req.playerId());
+        }
         Match updated = new Match(m.id(), m.playerA(), m.playerB(),
                 isA ? Integer.valueOf(req.score()) : m.scoreA(),
                 isA ? m.scoreB() : Integer.valueOf(req.score()));
-        matches.put(m.id(), updated);
-        if (updated.scoreA() == null || updated.scoreB() == null) {
+        if (updated.scoreA() != null && updated.scoreB() != null) {
+            int cmp = Integer.compare(updated.scoreA(), updated.scoreB());
+            applyRp(updated.playerA(), cmp > 0 ? 24 : cmp < 0 ? -12 : 0);
+            applyRp(updated.playerB(), cmp < 0 ? 24 : cmp > 0 ? -12 : 0);
+            matchOfPlayer.remove(updated.playerA(), updated.id());
+            matchOfPlayer.remove(updated.playerB(), updated.id());
+        }
+        matches.put(updated.id(), updated);
+        return resultView(updated, req.playerId());
+    }
+
+    private Map<String, Object> resultView(Match m, long playerId) {
+        if (m.scoreA() == null || m.scoreB() == null) {
             return Map.of("status", "waiting_for_opponent");
         }
-        int diff = updated.scoreA() - updated.scoreB();
-        int deltaA = diff > 0 ? 24 : diff < 0 ? -12 : 0;
-        int deltaB = diff > 0 ? -12 : diff < 0 ? 24 : 0;
-        applyRp(updated.playerA(), deltaA);
-        applyRp(updated.playerB(), deltaB);
-        matchOfPlayer.remove(updated.playerA());
-        matchOfPlayer.remove(updated.playerB());
-        int myDelta = isA ? deltaA : deltaB;
-        return Map.of("status", "finished", "scoreA", updated.scoreA(), "scoreB", updated.scoreB(),
-                "yourRpChange", myDelta);
+        int cmp = Integer.compare(m.scoreA(), m.scoreB());
+        int myCmp = m.playerA() == playerId ? cmp : -cmp;
+        return Map.of("status", "finished", "scoreA", m.scoreA(), "scoreB", m.scoreB(),
+                "yourRpChange", myCmp > 0 ? 24 : myCmp < 0 ? -12 : 0);
     }
 
     private void applyRp(long playerId, int delta) {

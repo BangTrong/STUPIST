@@ -39,3 +39,10 @@ curl "http://localhost:8080/api/players?query=al"
 - Hang doi ghep tran luu trong bo nho: khoi dong lai server la mat.
 - Chua co dang nhap/xac thuc (playerId do app gui len).
 - Chua tinh dieu kien thang bang phan tran/thoi gian; RP co dinh +24/-12.
+
+## Ranked stage 2
+- POST /api/ranked/cancel: body {"playerId":1}; only cancels waiting, not active matches.
+- GET /api/ranked/result?matchId=1&playerId=1: poll result.
+- Repeated identical scores return existing result; changed scores return HTTP 409.
+- Demo IDs are not authenticated. Match state is in memory; RP updates are not atomic across both players.
+- Android debug via ADB reverse: adb reverse tcp:8080 tcp:8080; use http://127.0.0.1:8080.
