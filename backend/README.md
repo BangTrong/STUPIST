@@ -53,3 +53,9 @@ curl "http://localhost:8080/api/players?query=al"
 - POST /api/ranked/answers with {"matchId":1,"playerId":1,"answers":[0,1,2,3,0]}
 - GET /api/ranked/result?matchId=1&playerId=1
 - Fixed shared demo questions; 100 points per correct answer. Legacy result POST remains for demo testing only; no authentication.
+
+
+## Stage 6
+- POST /api/ranked/leave: {"matchId":123,"playerId":1}. Cancels unfinished match without RP change.
+- Retry answers after temporary network loss; server restart loses in-memory matches.
+- No automatic timeout, Firebase authentication, or crash recovery. Demo only.

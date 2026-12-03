@@ -65,7 +65,7 @@ public class FindingOpponentFragment extends Fragment {
             elapsed.setText("Queue ended. Cancel and retry.");
         }
     }
-    private void error(Exception e) { elapsed.setText("Connection error: " + e.getMessage() + "\nCancel to retry."); }
+    private void error(Exception e) { android.util.Log.w("RankedSearch", "Request failed", e); elapsed.setText("Cannot connect to server. Cancel to retry."); }
     private void cancel() {
         if (!active || cancelling || matched) return;
         cancelling = true; elapsed.setText("Cancelling...");

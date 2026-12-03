@@ -72,6 +72,12 @@ public class BackendRepository {
         return new JSONObject(get("/api/ranked/result?matchId=" + matchId + "&playerId=" + playerId));
     }
 
+    public JSONObject leaveRanked(long matchId, long playerId) throws Exception {
+        JSONObject body = new JSONObject();
+        body.put("matchId", matchId); body.put("playerId", playerId);
+        return new JSONObject(post("/api/ranked/leave", body.toString()));
+    }
+
     private String get(String path) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
         c.setConnectTimeout(TIMEOUT_MS);

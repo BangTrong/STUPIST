@@ -33,8 +33,9 @@ public class RankedController {
     public record Match(long id, long playerA, long playerB, Integer scoreA, Integer scoreB) {}
 
     private final PlayerRepository players;
-    private final AtomicLong nextMatchId = new AtomicLong(1);
+    private final AtomicLong nextMatchId = new AtomicLong(System.currentTimeMillis());
     private final Deque<Long> waiting = new ArrayDeque<>();
+    private final java.util.Set<Long> abandoned = ConcurrentHashMap.newKeySet();
     private final Map<Long, Match> matches = new ConcurrentHashMap<>();
     private final Map<Long, Long> matchOfPlayer = new ConcurrentHashMap<>();
 
@@ -87,6 +88,17 @@ public class RankedController {
         return Map.of("status", "idle");
     }
 
+    public record LeaveRequest(Long matchId, Long playerId) {}
+    @PostMapping("/leave")
+    public synchronized Map<String, Object> leave(@RequestBody LeaveRequest req) {
+        Match m = requireMatch(req.matchId(), req.playerId());
+        if (m.scoreA() != null && m.scoreB() != null) return resultView(m, req.playerId());
+        abandoned.add(m.id());
+        matchOfPlayer.remove(m.playerA(), m.id());
+        matchOfPlayer.remove(m.playerB(), m.id());
+        return Map.of("status", "cancelled");
+    }
+
     private Match requireMatch(Long matchId, Long playerId) {
         validatePlayer(playerId);
         Match m = matchId == null ? null : matches.get(matchId);
@@ -106,6 +118,7 @@ public class RankedController {
     @ResponseStatus(HttpStatus.OK)
     public synchronized Map<String, Object> result(@RequestBody ResultRequest req) {
         Match m = requireMatch(req.matchId(), req.playerId());
+        if (abandoned.contains(m.id())) return Map.of("status", "cancelled");
         if (req.score() < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Negative score");
         boolean isA = m.playerA() == req.playerId();
         Integer previous = isA ? m.scoreA() : m.scoreB();
@@ -128,6 +141,7 @@ public class RankedController {
     }
 
     private Map<String, Object> resultView(Match m, long playerId) {
+        if (abandoned.contains(m.id())) return Map.of("status", "cancelled");
         if (m.scoreA() == null || m.scoreB() == null) {
             return Map.of("status", "waiting_for_opponent");
         }

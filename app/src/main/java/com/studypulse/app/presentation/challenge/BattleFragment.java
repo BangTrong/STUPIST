@@ -22,6 +22,10 @@ public class BattleFragment extends Fragment {
     ) {
         super.onViewCreated(view, savedInstanceState);
 
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_name)).setText("Demo Ranked");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_points)).setText("Select a demo player");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_next)).setText("See current RP in Leaderboard");
+        view.findViewById(R.id.progress_rank).setVisibility(View.GONE);
         // Practice: opens the practice quiz
         view.findViewById(R.id.btn_practice).setOnClickListener(v ->
                 BattleNav.open(this, new DeckPickerFragment(), "deck_picker"));

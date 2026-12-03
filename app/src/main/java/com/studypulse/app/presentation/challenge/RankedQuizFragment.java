@@ -40,6 +40,24 @@ public class RankedQuizFragment extends Fragment {
         int pad = (int)(24 * getResources().getDisplayMetrics().density); panel.setPadding(pad,pad,pad,pad);
         scroll.addView(panel); load(); return scroll;
     }
+    @Override public void onViewCreated(View view, Bundle state) {
+        super.onViewCreated(view, state);
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(),
+            new androidx.activity.OnBackPressedCallback(true) {
+                @Override public void handleOnBackPressed() { if (!busy) confirmLeave(); }
+            });
+    }
+    private void confirmLeave() {
+        new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setMessage("Leave this match?")
+            .setNegativeButton("Stay", null)
+            .setPositiveButton("Leave", (d,w) -> leave()).show();
+    }
+    private void leave() {
+        poll.removeCallbacks(pollResult);
+        screen("Leaving match...");
+        work(() -> api.leaveRanked(match,player), () -> BattleNav.leaveRankedFlow(this), this::leave);
+    }
     @Override public void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); out.putString("answers", answers.toString()); }
     @Override public void onDestroyView() { poll.removeCallbacksAndMessages(null); generation++; panel = null; busy = false; super.onDestroyView(); }
     private void text(String value, int size) { TextView t = new TextView(requireContext()); t.setText(value); t.setTextSize(size); t.setPadding(0,12,0,12); panel.addView(t); }
@@ -51,7 +69,7 @@ public class RankedQuizFragment extends Fragment {
         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         new Thread(() -> {
             try { job.run(); main.post(() -> { if (panel == null || token != generation) return; busy=false; success.run(); }); }
-            catch (Exception e) { main.post(() -> { if (panel == null || token != generation) return; busy=false; screen("Connection or server error"); text(e.toString(),14); button("Retry",retry); button("Back to Battle", () -> BattleNav.leaveRankedFlow(this)); }); }
+            catch (Exception e) { main.post(() -> { if (panel == null || token != generation) return; busy=false; screen("Connection or server error"); android.util.Log.w("RankedQuiz", "Request failed", e); text("Check the server and connection, then retry. If the server restarted, the old match may no longer exist.",16); button("Retry",retry); button("Leave match", this::confirmLeave); button("Return locally (server may retain match)", () -> BattleNav.leaveRankedFlow(this)); }); }
         }).start();
     }
     private void load() { screen("Loading questions..."); work(() -> questions=api.rankedQuestions(match,player), this::showQuestion, this::load); }
@@ -59,6 +77,7 @@ public class RankedQuizFragment extends Fragment {
         if (answers.length() >= questions.length()) { submit(); return; }
         int index=answers.length(); JSONObject q=questions.optJSONObject(index);
         screen("Question " + (index+1) + " / " + questions.length()); text(q.optString("prompt"),20);
+        button("Leave match", this::confirmLeave);
         JSONArray options=q.optJSONArray("options");
         for(int i=0;i<options.length();i++){ final int choice=i; button(options.optString(i), () -> { if (answers.length()!=index) return; answers.put(choice); showQuestion(); }); }
     }
@@ -66,6 +85,9 @@ public class RankedQuizFragment extends Fragment {
     private void refresh() { poll.removeCallbacks(pollResult); if (panel == null || busy) return; screen("Checking result..."); final JSONObject[] result={null}; work(() -> result[0]=api.rankedResult(match,player), () -> showResult(result[0]), this::refresh); }
     private void showResult(JSONObject result) {
         poll.removeCallbacks(pollResult);
+        if ("cancelled".equals(result.optString("status"))) {
+            screen("Match cancelled"); text("No RP change.",18); button("Back to Battle", () -> BattleNav.leaveRankedFlow(this)); return;
+        }
         if ("finished".equals(result.optString("status"))) {
             if (!result.has("yourScore") || !result.has("opponentScore")) {
                 screen("Update the backend and retry"); button("Refresh result", this::refresh); return;
@@ -84,7 +106,7 @@ public class RankedQuizFragment extends Fragment {
             button("Back to Battle", () -> BattleNav.leaveRankedFlow(this));
         } else if ("waiting_for_opponent".equals(result.optString("status"))) {
             screen("Waiting for opponent"); text("Answers submitted. Checking automatically...", 16);
-            button("Refresh result", this::refresh); poll.postDelayed(pollResult, 2000);
+            button("Leave match", this::confirmLeave); button("Refresh result", this::refresh); poll.postDelayed(pollResult, 2000);
         } else { screen("Unexpected match status"); button("Refresh result", this::refresh); }
     }
 }
