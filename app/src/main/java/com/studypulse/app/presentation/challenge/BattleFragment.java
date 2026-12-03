@@ -27,9 +27,14 @@ public class BattleFragment extends Fragment {
                 BattleNav.open(this, new DeckPickerFragment(), "deck_picker"));
 
         // Ranked: Finding Opponent -> Match Found -> Quiz -> Result.
-        // Demo flow with sample opponent until the Spring Boot server (TH-05) is ready.
+        // Demo identity selection; matchmaking uses the server.
         view.findViewById(R.id.btn_ranked).setOnClickListener(v ->
-                BattleNav.open(this, new FindingOpponentFragment(), BattleNav.RANKED_FLOW));
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle("Select demo player")
+                        .setItems(new String[]{"Alex (1)", "Minh (2)", "Linh (3)", "Sam (4)"},
+                                (dialog, which) -> BattleNav.open(this,
+                                        FindingOpponentFragment.newInstance(which + 1L), BattleNav.RANKED_FLOW))
+                        .setNegativeButton("Cancel", null).show());
 
         view.findViewById(R.id.btn_leaderboard).setOnClickListener(v ->
                 BattleNav.open(this, new LeaderboardFragment(), "leaderboard"));

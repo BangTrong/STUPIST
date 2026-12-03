@@ -78,6 +78,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tv_online_initial"
                         android:layout_width="100dp"
                         android:layout_height="100dp"
                         android:background="@drawable/bg_battle_circle_blue"
@@ -88,6 +89,7 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_online_opponent"
                         style="@style/Battle.Text.Bold15"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -114,6 +116,7 @@
             </FrameLayout>
 
             <TextView
+                        android:id="@+id/tv_online_starting"
                 style="@style/Battle.Text.Muted14"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -121,6 +124,7 @@
                 android:text="@string/found_starting" />
 
             <TextView
+                        android:id="@+id/tv_online_info"
                 style="@style/Battle.Text.Muted12"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -20,6 +20,14 @@ public class OpponentFoundFragment extends Fragment {
         super(R.layout.fragment_opponent_found);
     }
 
+    public static OpponentFoundFragment newOnline(long player, long match, long opponent, String name) {
+        OpponentFoundFragment f = new OpponentFoundFragment();
+        Bundle b = new Bundle();
+        b.putLong("playerId", player); b.putLong("matchId", match);
+        b.putLong("opponentId", opponent); b.putString("opponentName", name);
+        f.setArguments(b); return f;
+    }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -28,6 +36,16 @@ public class OpponentFoundFragment extends Fragment {
         view.findViewById(R.id.btn_back).setOnClickListener(v -> BattleNav.leaveRankedFlow(this));
 
         TextView tvCountdown = view.findViewById(R.id.tv_countdown);
+        if (getArguments() != null && getArguments().containsKey("matchId")) {
+            Bundle b = getArguments();
+            String name = b.getString("opponentName", "Opponent");
+            ((TextView)view.findViewById(R.id.tv_online_opponent)).setText(name);
+            ((TextView)view.findViewById(R.id.tv_online_initial)).setText(name.isEmpty() ? "?" : name.substring(0, 1));
+            tvCountdown.setText("#" + b.getLong("matchId"));
+            ((TextView)view.findViewById(R.id.tv_online_starting)).setText("Matched - quiz integration pending");
+            ((TextView)view.findViewById(R.id.tv_online_info)).setText("Player " + b.getLong("playerId") + " vs " + b.getLong("opponentId") + "\nFinish test via API before starting another match.");
+            return;
+        }
         timer = new CountDownTimer(3000, 1000) {
             @Override
             public void onTick(long millisUntilFinished) {

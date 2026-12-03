@@ -3,62 +3,90 @@ package com.studypulse.app.presentation.challenge;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.activity.OnBackPressedCallback;
 import androidx.fragment.app.Fragment;
-
 import com.studypulse.app.R;
+import com.studypulse.app.data.remote.BackendRepository;
+import org.json.JSONObject;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-/** Figma: finding opponent. DEMO: finds a sample opponent after a few seconds (no server yet). */
 public class FindingOpponentFragment extends Fragment {
-
-    private static final int DEMO_SECONDS_TO_FIND = 4;
-
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private TextView tvElapsed;
-    private int seconds = 0;
-
-    private final Runnable tick = new Runnable() {
-        @Override
-        public void run() {
-            if (!isAdded()) {
-                return;
-            }
-            tvElapsed.setText(getString(R.string.finding_elapsed,
-                    String.format("%02d:%02d", seconds / 60, seconds % 60)));
-            if (seconds >= DEMO_SECONDS_TO_FIND) {
-                // TODO(TH-05): replace this demo with the real matchmaking result from the server.
-                BattleNav.open(FindingOpponentFragment.this, new OpponentFoundFragment(), null);
-                return;
-            }
-            seconds++;
-            handler.postDelayed(this, 1000);
+    private final BackendRepository api = new BackendRepository();
+    private ExecutorService worker;
+    private TextView elapsed;
+    private long playerId, started;
+    private boolean active, cancelling, matched;
+    public FindingOpponentFragment() { super(R.layout.fragment_finding_opponent); }
+    public static FindingOpponentFragment newInstance(long id) {
+        FindingOpponentFragment f = new FindingOpponentFragment();
+        Bundle b = new Bundle(); b.putLong("playerId", id); f.setArguments(b); return f;
+    }
+    @Override public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
+        super.onViewCreated(view, state);
+        playerId = requireArguments().getLong("playerId");
+        worker = Executors.newSingleThreadExecutor();
+        active = true; cancelling = false; matched = false; started = SystemClock.elapsedRealtime();
+        ((TextView)view.findViewById(R.id.tv_header_title)).setText("Ranked - Player " + playerId);
+        elapsed = view.findViewById(R.id.tv_elapsed);
+        view.findViewById(R.id.btn_back).setOnClickListener(v -> cancel());
+        view.findViewById(R.id.btn_cancel_search).setOnClickListener(v -> cancel());
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { cancel(); }
+        });
+        request(true);
+    }
+    private void request(boolean queue) {
+        if (!active || cancelling || matched) return;
+        worker.execute(() -> {
+            try {
+                JSONObject result = queue ? api.queueRanked(playerId) : api.rankedStatus(playerId);
+                handler.post(() -> { if (active && !cancelling && !matched) show(result); });
+            } catch (Exception e) { handler.post(() -> { if (active && !cancelling) error(e); }); }
+        });
+    }
+    private void show(JSONObject result) {
+        String status = result.optString("status");
+        if ("matched".equals(status)) {
+            matched = true;
+            BattleNav.open(this, OpponentFoundFragment.newOnline(playerId, result.optLong("matchId"),
+                    result.optLong("opponentId"), result.optString("opponentName")), null);
+        } else if ("waiting".equals(status)) {
+            long seconds = (SystemClock.elapsedRealtime() - started) / 1000;
+            elapsed.setText(String.format(java.util.Locale.US, "%02d:%02d", seconds / 60, seconds % 60));
+            handler.postDelayed(() -> request(false), 1000);
+        } else {
+            elapsed.setText("Queue ended. Cancel and retry.");
         }
-    };
-
-    public FindingOpponentFragment() {
-        super(R.layout.fragment_finding_opponent);
     }
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-
-        ((TextView) view.findViewById(R.id.tv_header_title)).setText(R.string.finding_title);
-        tvElapsed = view.findViewById(R.id.tv_elapsed);
-
-        view.findViewById(R.id.btn_back).setOnClickListener(v -> BattleNav.leaveRankedFlow(this));
-        view.findViewById(R.id.btn_cancel_search).setOnClickListener(v -> BattleNav.leaveRankedFlow(this));
-
-        handler.post(tick);
+    private void error(Exception e) { elapsed.setText("Connection error: " + e.getMessage() + "\nCancel to retry."); }
+    private void cancel() {
+        if (!active || cancelling || matched) return;
+        cancelling = true; elapsed.setText("Cancelling...");
+        worker.execute(() -> {
+            try {
+                JSONObject result = api.cancelRanked(playerId);
+                handler.post(() -> {
+                    if (!active) return;
+                    cancelling = false;
+                    if ("idle".equals(result.optString("status"))) BattleNav.leaveRankedFlow(this);
+                    else show(result);
+                });
+            } catch (Exception e) { handler.post(() -> { if (active) { cancelling = false; error(e); } }); }
+        });
     }
-
-    @Override
-    public void onDestroyView() {
-        handler.removeCallbacksAndMessages(null);
+    @Override public void onDestroyView() {
+        active = false; handler.removeCallbacksAndMessages(null);
+        if (worker != null) {
+            if (!matched && !cancelling) worker.execute(() -> { try { api.cancelRanked(playerId); } catch (Exception ignored) {} });
+            worker.shutdown();
+        }
         super.onDestroyView();
     }
 }

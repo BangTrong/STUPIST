@@ -47,6 +47,10 @@ public class BackendRepository {
         return new JSONObject(post("/api/ranked/queue", "{\"playerId\":" + playerId + "}"));
     }
 
+    public JSONObject cancelRanked(long playerId) throws Exception {
+        return new JSONObject(post("/api/ranked/cancel", "{\"playerId\":" + playerId + "}"));
+    }
+
     public JSONObject rankedStatus(long playerId) throws Exception {
         return new JSONObject(get("/api/ranked/status?playerId=" + playerId));
     }
