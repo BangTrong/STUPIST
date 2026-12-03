@@ -31,8 +31,8 @@ curl "http://localhost:8080/api/players?query=al"
 ```
 
 ## Android goi server
-- May ao Android: dung `http://10.0.2.2:8080` (10.0.2.2 la may tinh chay may ao).
-- May that: dung IP LAN cua may chay server, ca hai cung wifi.
+- Current Android demo uses `http://127.0.0.1:8080` with `adb reverse tcp:8080 tcp:8080`. Keep Spring Boot running.
+- Physical device: use USB debugging and ADB reverse, or explicitly configure the base URL for LAN testing.
 - Can them quyen INTERNET va cho phep HTTP (xem phan Android trong huong dan).
 
 ## Han che hien tai
@@ -59,3 +59,8 @@ curl "http://localhost:8080/api/players?query=al"
 - POST /api/ranked/leave: {"matchId":123,"playerId":1}. Cancels unfinished match without RP change.
 - Retry answers after temporary network loss; server restart loses in-memory matches.
 - No automatic timeout, Firebase authentication, or crash recovery. Demo only.
+
+## TH-06 handover
+- Verify health, matchmaking, quiz, result, leave, retry, Practice and Community before PR.
+- Match IDs are server-generated; use the returned ID, not a fixed example.
+- Demo accounts and fixed questions only; no Firebase identity validation, no crash timeout, no recovery after server restart.

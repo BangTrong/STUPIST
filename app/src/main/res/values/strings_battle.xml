@@ -14,8 +14,8 @@
     <string name="battle_practice_title">Practice Battle</string>
     <string name="battle_practice_desc">Train without losing rank points</string>
     <string name="battle_leaderboard_title">Leaderboard</string>
-    <string name="battle_leaderboard_desc">See the best learners this week</string>
-    <string name="battle_season">Season 01 · Ends in 14 days</string>
+    <string name="battle_leaderboard_desc">View all-time server RP</string>
+    <string name="battle_season">Demo season · No scheduled end</string>
 
     <!-- Rank tiers -->
     <string name="rank_title">Rank &amp; Leagues</string>
@@ -46,9 +46,9 @@
     <!-- Finding opponent -->
     <string name="finding_title">Finding Opponent</string>
     <string name="finding_searching">Searching for a match...</string>
-    <string name="finding_desc">Matching you with similar rank players</string>
+    <string name="finding_desc">Waiting for another demo player</string>
     <string name="finding_elapsed">%1$s elapsed</string>
-    <string name="finding_status">Silver League · 1240 RP</string>
+    <string name="finding_status">Demo matchmaking</string>
     <string name="finding_cancel">Cancel Search</string>
 
     <!-- Opponent found -->
@@ -56,7 +56,7 @@
     <string name="found_ready">Your opponent is ready!</string>
     <string name="found_you">YOU</string>
     <string name="found_vs">VS</string>
-    <string name="found_you_label">You · Silver II</string>
+    <string name="found_you_label">You</string>
     <string name="found_opp_label">Mai · Silver II</string>
     <string name="found_opp_initial">M</string>
     <string name="found_countdown_start">3</string>
