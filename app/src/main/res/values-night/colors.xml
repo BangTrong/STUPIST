@@ -19,5 +19,6 @@
     <color name="hard_bg">#422700</color>
     <color name="good_bg">#031B38</color>
     <color name="easy_bg">#004731</color>
+    <color name="shortcut_border">#2A3546</color>
     <bool name="light_system_bars">false</bool>
 </resources>

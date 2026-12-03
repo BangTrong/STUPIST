@@ -1,15 +1,18 @@
 package com.studypulse.app;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.databinding.ActivityMainBinding;
 import com.studypulse.app.presentation.auth.StreakManager;
+import com.studypulse.app.presentation.auth.ThemeManager;
 import com.studypulse.app.presentation.home.HomeFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
@@ -25,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
+        ThemeManager.applySavedTheme(this);
         setContentView(binding.getRoot());
 
         refreshHeader();

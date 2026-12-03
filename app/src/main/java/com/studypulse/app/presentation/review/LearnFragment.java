@@ -269,7 +269,7 @@ public class LearnFragment extends Fragment {
 
     private void displayCurrentCard() {
         if (sessionCards.isEmpty() || currentCardIndex >= sessionCards.size()) {
-            // If there are cards queued for re-learning (rated Again or Hard), start Phase 2!
+            // If there are cards queued for re-learning, start Phase 2!
             if (!repeatCardsQueue.isEmpty()) {
                 startRelearningPhase();
                 return;
@@ -310,6 +310,10 @@ public class LearnFragment extends Fragment {
         displayCurrentCard();
     }
 
+    private boolean shouldRepeatInCurrentSession(int rating, ReviewStateEntity updatedState, long now) {
+        return SM2Algorithm.isRepeatInSession(updatedState, rating, now);
+    }
+
     private void handleRating(int rating) {
         if (sessionCards.isEmpty() || currentCardIndex >= sessionCards.size()) return;
 
@@ -323,11 +327,16 @@ public class LearnFragment extends Fragment {
         }
 
         // 2. Log review and update Room DB (TT-04)
+        String stateValue = (updatedState != null && updatedState.state != null)
+                ? updatedState.state
+                : "";
         ReviewLogEntity log = new ReviewLogEntity(
-                currentItem.card.getId(), currentItem.card.getDeckId(), rating, updatedState.state, now);
+                currentItem.card.getId(), currentItem.card.getDeckId(), rating, stateValue, now);
 
         Executors.newSingleThreadExecutor().execute(() -> {
-            cardRepository.saveReviewState(updatedState);
+            if (updatedState != null) {
+                cardRepository.saveReviewState(updatedState);
+            }
             cardRepository.logReview(log);
         });
 
@@ -340,8 +349,8 @@ public class LearnFragment extends Fragment {
             case SM2Algorithm.EASY: easyCount++; break;
         }
 
-        // 4. Queue card for Re-learning Phase if rating is AGAIN (<10m) or HARD (2d)
-        if (SM2Algorithm.isRepeatInSession(rating)) {
+        // 4. Queue card for Re-learning Phase if its next review falls inside the short-term session window
+        if (shouldRepeatInCurrentSession(rating, updatedState, now)) {
             repeatCardsQueue.add(new CardItem(currentItem.card, updatedState));
         }
 

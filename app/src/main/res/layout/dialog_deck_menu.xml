@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:gravity="center_vertical"
-        android:text="Ôn tập bộ từ vựng này"
+        android:text="@string/mt_menu_review_deck"
         android:textColor="@color/primary_button"
         android:textSize="14sp"
         android:textStyle="bold" />

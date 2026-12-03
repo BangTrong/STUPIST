@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="My Profile"
+                android:text="@string/profile_title"
                 android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -52,7 +52,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="24dp"
             android:background="@drawable/circle"
-            android:contentDescription="Profile Avatar"
+            android:contentDescription="@string/profile_avatar_desc"
             android:scaleType="centerCrop"
             android:src="@drawable/avt4" />
 
@@ -63,7 +63,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="12dp"
-            android:text="Alex Nguyen"
+            android:text="@string/profile_default_name"
             android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
@@ -86,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="6dp"
-            android:text="Learning a little every day"
+            android:text="@string/profile_default_bio"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -123,7 +123,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Day streak"
+                    android:text="profile_day_streak"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -153,7 +153,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="My Decks"
+                    android:text="@string/profile_my_decks"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -182,7 +182,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Learned cards"
+                    android:text="@string/profile_learned_cards"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
             </LinearLayout>
@@ -194,7 +194,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="32dp"
             android:background="@drawable/rounded_background4"
-            android:text="Edit Profile"
+            android:text="@string/profile_edit_profile"
             android:textAllCaps="false"
             android:textColor="@color/primary_button"
             android:textSize="17sp"

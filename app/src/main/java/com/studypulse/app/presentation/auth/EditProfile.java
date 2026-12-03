@@ -9,6 +9,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -32,7 +33,8 @@ public class EditProfile extends Fragment {
                     try {
                         requireContext().getContentResolver().takePersistableUriPermission(
                                 uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    } catch (Exception ignored) {}
+                    } catch (Exception ignored) {
+                    }
                     StreakManager.setUserAvatar(requireContext(), uri.toString());
                     if (ivAvatar != null) {
                         StreakManager.loadUserAvatar(requireContext(), ivAvatar);
@@ -83,14 +85,17 @@ public class EditProfile extends Fragment {
             etUsername.setFocusableInTouchMode(false);
             etUsername.setEnabled(false);
 
-            String handle = "@" + (currentName != null && !currentName.trim().isEmpty() ? currentName.trim().replaceAll("\\s+", "_") : "user");
+            String handle = "@" + (currentName != null && !currentName.trim().isEmpty()
+                    ? currentName.trim().replaceAll("\\s+", "_")
+                    : "user");
             etUsername.setText(handle);
         }
 
         if (etDisplayName != null && etUsername != null) {
             etDisplayName.addTextChangedListener(new TextWatcher() {
                 @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
 
                 @Override
                 public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -100,7 +105,8 @@ public class EditProfile extends Fragment {
                 }
 
                 @Override
-                public void afterTextChanged(Editable s) {}
+                public void afterTextChanged(Editable s) {
+                }
             });
         }
 
@@ -157,5 +163,4 @@ public class EditProfile extends Fragment {
                 .setNegativeButton("Hủy", null)
                 .show();
     }
-
 }

@@ -27,6 +27,7 @@ public class SettingFragment extends Fragment {
     private SharedPreferences prefs;
 
     public SettingFragment() {
+
         super(R.layout.setting_fragment);
     }
 
@@ -64,7 +65,7 @@ public class SettingFragment extends Fragment {
             tvNewCardsLimit.setText(String.valueOf(maxCards));
         }
 
-        int themeMode = prefs.getInt(KEY_THEME, AppCompatDelegate.MODE_NIGHT_NO);
+        int themeMode = ThemeManager.getSavedMode(requireContext());
         updateThemeText(themeMode);
     }
 
@@ -105,12 +106,12 @@ public class SettingFragment extends Fragment {
 
     private void showThemeSelectionDialog() {
         String[] themes = {"Giao diện sáng (Light)", "Giao diện tối (Dark)", "Theo hệ thống (System)"};
-        int currentMode = prefs.getInt(KEY_THEME, AppCompatDelegate.MODE_NIGHT_NO);
+        int currentMode = ThemeManager.getSavedMode(requireContext());
 
         int selectedIndex = 0;
-        if (currentMode == AppCompatDelegate.MODE_NIGHT_YES) {
+        if (currentMode == ThemeManager.MODE_DARK) {
             selectedIndex = 1;
-        } else if (currentMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM) {
+        } else if (currentMode == ThemeManager.MODE_SYSTEM) {
             selectedIndex = 2;
         }
 
@@ -119,17 +120,15 @@ public class SettingFragment extends Fragment {
                 .setSingleChoiceItems(themes, selectedIndex, (dialog, which) -> {
                     int chosenMode;
                     if (which == 1) {
-                        chosenMode = AppCompatDelegate.MODE_NIGHT_YES;
+                        chosenMode = ThemeManager.MODE_DARK;
                     } else if (which == 2) {
-                        chosenMode = AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM;
+                        chosenMode = ThemeManager.MODE_SYSTEM;
                     } else {
-                        chosenMode = AppCompatDelegate.MODE_NIGHT_NO;
+                        chosenMode = ThemeManager.MODE_LIGHT;
                     }
 
-                    prefs.edit().putInt(KEY_THEME, chosenMode).apply();
-                    AppCompatDelegate.setDefaultNightMode(chosenMode);
-                    updateThemeText(chosenMode);
                     dialog.dismiss();
+                    ThemeManager.setThemeMode(requireContext(), chosenMode);
                 })
                 .setNegativeButton("Đóng", null)
                 .show();

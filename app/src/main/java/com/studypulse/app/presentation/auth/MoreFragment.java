@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,10 +12,13 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
+import com.studypulse.app.data.local.entity.Deck;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -91,12 +95,29 @@ public class MoreFragment extends Fragment {
 
         executor.execute(() -> {
             AppDatabase db = AppDatabase.getInstance(requireContext());
-            int deckCount = db.deckDao().getAllDecks().size();
-            int cardCount = db.cardDao().getAllCards().size();
+            FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+
+            int deckCount;
+            int cardCount = 0;
+
+            if (currentUser != null) {
+                List<Deck> userDecks = db.deckDao().getAllDecksByUserId(currentUser.getUid());
+                deckCount = userDecks != null ? userDecks.size() : 0;
+                if (userDecks != null) {
+                    for (Deck deck : userDecks) {
+                        cardCount += db.cardDao().getCardsByDeckId(deck.getId()).size();
+                    }
+                }
+            } else {
+                deckCount = db.deckDao().getAllDecks().size();
+                cardCount = db.cardDao().getAllCards().size();
+            }
+
             int streak = StreakManager.updateAndGetStreak(requireContext());
             String userName = StreakManager.getUserName(requireContext());
 
             if (isAdded()) {
+                int finalCardCount = cardCount;
                 requireActivity().runOnUiThread(() -> {
                     View view = getView();
                     if (view == null) return;
@@ -108,7 +129,7 @@ public class MoreFragment extends Fragment {
                     if (tvDecksCount != null) tvDecksCount.setText(String.valueOf(deckCount));
 
                     TextView tvCardsCount = view.findViewById(R.id.tvCardsCount);
-                    if (tvCardsCount != null) tvCardsCount.setText(String.valueOf(cardCount));
+                    if (tvCardsCount != null) tvCardsCount.setText(String.valueOf(finalCardCount));
 
                     TextView tvUserName = view.findViewById(R.id.tvUserName);
                     if (tvUserName != null) tvUserName.setText(userName);
@@ -119,7 +140,7 @@ public class MoreFragment extends Fragment {
                         tvUserHandle.setText(handle);
                     }
 
-                    android.widget.ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
+                    ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
                     if (ivAvatar != null) {
                         StreakManager.loadUserAvatar(requireContext(), ivAvatar);
                     }

@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="Edit Profile"
+                android:text="@string/edit_profile_title"
                 android:textColor="@color/text_primary"
                 android:textSize="22sp"
                 android:textStyle="bold" />
@@ -49,7 +49,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Update your public learning identity"
+            android:text="@string/edit_profile_subtitle"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
@@ -61,7 +61,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="20dp"
             android:background="@drawable/circle"
-            android:contentDescription="Profile Avatar"
+            android:contentDescription="@string/edit_profile_avatar_desc"
             android:scaleType="centerCrop"
             android:src="@drawable/avt4" />
 
@@ -74,7 +74,7 @@
             android:layout_marginTop="8dp"
             android:clickable="true"
             android:focusable="true"
-            android:text="Change photo"
+            android:text="@string/edit_profile_change_photo"
             android:textColor="@color/accent_link"
             android:textSize="14sp"
             android:textStyle="bold" />
@@ -83,7 +83,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Display name"
+            android:text="@string/edit_profile_display_name"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -97,7 +97,7 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:singleLine="true"
-            android:text="Alex Nguyen"
+            android:text="@string/edit_profile_default_name"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
             app:backgroundTint="@null" />
@@ -106,7 +106,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Username"
+            android:text="@string/edit_profile_username"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -133,7 +133,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Bio"
+            android:text="@string/edit_profile_bio"
             android:textColor="@color/text_secondary"
             android:textSize="13sp"
             android:textStyle="bold" />
@@ -147,7 +147,7 @@
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:singleLine="true"
-            android:text="Learning a little every day"
+            android:text="@string/edit_profile_default_bio"
             android:textColor="@color/text_primary"
             android:textSize="15sp"
             app:backgroundTint="@null" />
@@ -159,7 +159,7 @@
             android:layout_height="52dp"
             android:layout_marginTop="36dp"
             android:background="@drawable/rounded_background3"
-            android:text="Save Changes"
+            android:text="@string/edit_profile_save_changes"
             android:textAllCaps="false"
             android:textColor="@color/primary_button"
             android:textSize="17sp"

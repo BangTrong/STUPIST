@@ -11,6 +11,7 @@ public class SM2Algorithm {
 
     private static final long ONE_MINUTE_MS = 60 * 1000L;
     private static final long ONE_DAY_MS = 24 * 60 * 60 * 1000L;
+    public static final long SESSION_REQUEUE_WINDOW_MS = 15 * ONE_MINUTE_MS;
 
     // Các bước học ngắn tính bằng phút (giống <1m -> <10m)
     private static final int AGAIN_STEP_MIN = 1;
@@ -38,6 +39,13 @@ public class SM2Algorithm {
 
     public static boolean isRepeatInSession(int rating) {
         return rating == AGAIN || rating == HARD;
+    }
+
+    public static boolean isRepeatInSession(ReviewStateEntity updatedState, int rating, long nowTimestamp) {
+        if (updatedState != null && updatedState.nextReviewDate > 0) {
+            return updatedState.nextReviewDate <= nowTimestamp + SESSION_REQUEUE_WINDOW_MS;
+        }
+        return isRepeatInSession(rating);
     }
 
     public static double getLengthFactor(Card card) {
