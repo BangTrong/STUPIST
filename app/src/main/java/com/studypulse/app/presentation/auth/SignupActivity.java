@@ -13,6 +13,9 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
+import com.studypulse.app.data.local.AppDatabase;
+
+import java.util.concurrent.Executors;
 
 public class SignupActivity extends AppCompatActivity {
     private EditText aemail, apassword,userName;
@@ -80,6 +83,11 @@ public class SignupActivity extends AppCompatActivity {
                                 .build();
                         user.updateProfile(profileUpdates)
                                 .addOnCompleteListener(profileTask -> {
+                                    // Clear old local database decks when creating a new account
+                                    Executors.newSingleThreadExecutor().execute(() -> {
+                                        AppDatabase.getInstance(getApplicationContext()).clearAllTables();
+                                    });
+
                                     singup.setEnabled(true);
                                     Toast.makeText(SignupActivity.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
                                     Intent intent = new Intent(SignupActivity.this, MainActivity.class);

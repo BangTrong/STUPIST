@@ -12,6 +12,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
+import com.studypulse.app.data.local.AppDatabase;
+
+import java.util.concurrent.Executors;
 
 public class LoginActivity extends AppCompatActivity {
     private EditText aemail, apassword;
@@ -53,6 +56,11 @@ public class LoginActivity extends AppCompatActivity {
                 .addOnCompleteListener(this, task -> {
                     login.setEnabled(true);
                     if (task.isSuccessful()) {
+                        // Clear old local database decks when signing into a account
+                        Executors.newSingleThreadExecutor().execute(() -> {
+                            AppDatabase.getInstance(getApplicationContext()).clearAllTables();
+                        });
+
                         Toast.makeText(LoginActivity.this, "Đăng nhập thành công!", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(LoginActivity.this, MainActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
