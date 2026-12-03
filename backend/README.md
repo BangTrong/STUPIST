@@ -1,3 +1,29 @@
+# StudyPulse Backend — TH-05 / TH-06
+
+Spring Boot 3.3.5, Java 17+, Maven 3.9+; H2 file database. Chạy từ thư mục backend để giữ đúng đường dẫn dữ liệu.
+
+```powershell
+cd C:\Users\STUPIST\backend
+mvn -v
+mvn spring-boot:run
+```
+
+Terminal khác:
+```powershell
+Invoke-RestMethod http://localhost:8080/api/health
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb devices
+& $adb reverse tcp:8080 tcp:8080
+cd C:\Users\STUPIST
+.\gradlew.bat installDebug
+```
+
+Android mặc định dùng http://127.0.0.1:8080 qua ADB reverse. Với nhiều thiết bị, dùng `adb -s SERIAL reverse tcp:8080 tcp:8080` cho từng thiết bị. Với LAN tin cậy, có thể build ` .\gradlew.bat installDebug -PbackendUrl=http://192.168.1.10:8080` (thay IP ví dụ bằng IP máy server; kiểm tra firewall và HTTP debug). Không commit IP cá nhân. Không mở server demo ra Internet.
+
+H2: `backend/data/studypulse.mv.db` khi chạy từ backend. RP được ghi qua JPA; hàng đợi và trận đấu chỉ nằm trong RAM. Không xóa database để xử lý lỗi kết nối. API chi tiết: [API_REFERENCE](../docs/API_REFERENCE.md). Kiểm thử: [TH06_TEST_REPORT](../docs/TH06_TEST_REPORT.md).
+
+## Ghi chú lịch sử triển khai
+
 # StudyPulse backend (Spring Boot) - TH-05
 
 Server rieng cho Battle Ranked va Community online. KHONG nam trong `app/`.
@@ -35,7 +61,7 @@ curl "http://localhost:8080/api/players?query=al"
 - Physical device: use USB debugging and ADB reverse, or explicitly configure the base URL for LAN testing.
 - Can them quyen INTERNET va cho phep HTTP (xem phan Android trong huong dan).
 
-## Han che hien tai
+## Han che hien tai (ghi chu lich su)
 - Hang doi ghep tran luu trong bo nho: khoi dong lai server la mat.
 - Chua co dang nhap/xac thuc (playerId do app gui len).
 - Chua tinh dieu kien thang bang phan tran/thoi gian; RP co dinh +24/-12.
