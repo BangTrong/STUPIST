@@ -134,7 +134,9 @@ public class RankedController {
         int cmp = Integer.compare(m.scoreA(), m.scoreB());
         int myCmp = m.playerA() == playerId ? cmp : -cmp;
         return Map.of("status", "finished", "scoreA", m.scoreA(), "scoreB", m.scoreB(),
-                "yourRpChange", myCmp > 0 ? 24 : myCmp < 0 ? -12 : 0);
+                "yourRpChange", myCmp > 0 ? 24 : myCmp < 0 ? -12 : 0,
+                "yourScore", m.playerA() == playerId ? m.scoreA() : m.scoreB(),
+                "opponentScore", m.playerA() == playerId ? m.scoreB() : m.scoreA());
     }
 
     private record Question(String prompt, java.util.List<String> options, int correct) {}

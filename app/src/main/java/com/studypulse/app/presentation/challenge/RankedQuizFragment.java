@@ -14,6 +14,21 @@ public class RankedQuizFragment extends Fragment {
     private long match, player;
     private boolean busy;
     private int generation;
+    private final android.os.Handler poll = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable pollResult = this::refresh;
+    private int dp(int n) { return (int)(n * getResources().getDisplayMetrics().density + 0.5f); }
+    private String playerName() {
+        String[] names = {"Alex", "Minh", "Linh", "Sam"};
+        return player >= 1 && player <= names.length ? names[(int)player-1] : "Player " + player;
+    }
+    private void resultCard(String label, int score) {
+        TextView t = new TextView(requireContext());
+        t.setText(label + "\n" + score + " pts\n" + (score / 100) + " / " + questions.length() + " correct");
+        t.setTextSize(20); t.setGravity(Gravity.CENTER); t.setPadding(dp(16),dp(20),dp(16),dp(20));
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setColor(0xffeaf0ff); bg.setCornerRadius(dp(16)); t.setBackground(bg); t.setTextColor(0xff172554);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(12); panel.addView(t,lp);
+    }
     public static RankedQuizFragment create(Bundle args) {
         RankedQuizFragment f = new RankedQuizFragment(); f.setArguments(new Bundle(args)); return f;
     }
@@ -26,7 +41,7 @@ public class RankedQuizFragment extends Fragment {
         scroll.addView(panel); load(); return scroll;
     }
     @Override public void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); out.putString("answers", answers.toString()); }
-    @Override public void onDestroyView() { generation++; panel = null; busy = false; super.onDestroyView(); }
+    @Override public void onDestroyView() { poll.removeCallbacksAndMessages(null); generation++; panel = null; busy = false; super.onDestroyView(); }
     private void text(String value, int size) { TextView t = new TextView(requireContext()); t.setText(value); t.setTextSize(size); t.setPadding(0,12,0,12); panel.addView(t); }
     private void button(String label, Runnable action) { Button b = new Button(requireContext()); b.setText(label); b.setOnClickListener(v -> action.run()); panel.addView(b); }
     private void screen(String title) { panel.removeAllViews(); text("Ranked · Match #" + match, 18); text(title, 22); }
@@ -48,10 +63,28 @@ public class RankedQuizFragment extends Fragment {
         for(int i=0;i<options.length();i++){ final int choice=i; button(options.optString(i), () -> { if (answers.length()!=index) return; answers.put(choice); showQuestion(); }); }
     }
     private void submit() { screen("Submitting answers..."); final JSONObject[] result={null}; work(() -> result[0]=api.rankedAnswers(match,player,answers), () -> showResult(result[0]), this::submit); }
-    private void refresh() { screen("Checking result..."); final JSONObject[] result={null}; work(() -> result[0]=api.rankedResult(match,player), () -> showResult(result[0]), this::refresh); }
+    private void refresh() { poll.removeCallbacks(pollResult); if (panel == null || busy) return; screen("Checking result..."); final JSONObject[] result={null}; work(() -> result[0]=api.rankedResult(match,player), () -> showResult(result[0]), this::refresh); }
     private void showResult(JSONObject result) {
+        poll.removeCallbacks(pollResult);
         if ("finished".equals(result.optString("status"))) {
-            screen("Match finished"); text("Score A: " + result.optInt("scoreA") + " / Score B: " + result.optInt("scoreB"),20); text("RP change: " + result.optInt("yourRpChange"),20); button("Back to Battle", () -> BattleNav.leaveRankedFlow(this));
-        } else { screen("Waiting for opponent"); button("Refresh result",this::refresh); }
+            if (!result.has("yourScore") || !result.has("opponentScore")) {
+                screen("Update the backend and retry"); button("Refresh result", this::refresh); return;
+            }
+            int mine = result.optInt("yourScore"), other = result.optInt("opponentScore"), rp = result.optInt("yourRpChange");
+            screen(mine > other ? "Victory!" : mine < other ? "Defeat" : "Draw");
+            resultCard(playerName() + " (You)", mine);
+            resultCard(requireArguments().getString("opponentName", "Opponent"), other);
+            text("RP change: " + (rp > 0 ? "+" : "") + rp, 24);
+            button("Play Again", () -> {
+                androidx.fragment.app.FragmentManager fm = getParentFragmentManager();
+                if (fm.isStateSaved()) return;
+                fm.popBackStackImmediate(BattleNav.RANKED_FLOW, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
+                fm.beginTransaction().replace(com.studypulse.app.R.id.fragment_container, FindingOpponentFragment.newInstance(player)).addToBackStack(BattleNav.RANKED_FLOW).commit();
+            });
+            button("Back to Battle", () -> BattleNav.leaveRankedFlow(this));
+        } else if ("waiting_for_opponent".equals(result.optString("status"))) {
+            screen("Waiting for opponent"); text("Answers submitted. Checking automatically...", 16);
+            button("Refresh result", this::refresh); poll.postDelayed(pollResult, 2000);
+        } else { screen("Unexpected match status"); button("Refresh result", this::refresh); }
     }
 }
