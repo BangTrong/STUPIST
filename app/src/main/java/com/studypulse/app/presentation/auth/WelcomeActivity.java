@@ -39,6 +39,7 @@ public class WelcomeActivity extends AppCompatActivity {
         Button btnLogin = findViewById(R.id.button);
         Button btnCreateAccount = findViewById(R.id.button2);
 
+
         if (btnLogin != null) {
             btnLogin.setOnClickListener(v -> {
                 Intent intent = new Intent(WelcomeActivity.this, LoginActivity.class);
@@ -52,5 +53,5 @@ public class WelcomeActivity extends AppCompatActivity {
                 startActivity(intent);
             });
         }
-    }
-}
+
+    }}

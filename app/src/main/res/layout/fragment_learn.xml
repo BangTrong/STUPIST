@@ -281,6 +281,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
+            <!-- Again -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnAgain"
                 android:layout_width="0dp"
@@ -306,7 +307,7 @@
                         android:id="@+id/tvAgainInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_1m"
+                        android:text="&lt;10m"
                         android:textColor="@color/danger"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -326,6 +327,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Hard -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnHard"
                 android:layout_width="0dp"
@@ -352,7 +354,7 @@
                         android:id="@+id/tvHardInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_10m"
+                        android:text="2d"
                         android:textColor="@color/warning"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -372,6 +374,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Good -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnGood"
                 android:layout_width="0dp"
@@ -398,7 +401,7 @@
                         android:id="@+id/tvGoodInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_1d"
+                        android:text="3d"
                         android:textColor="@color/primary_button"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -418,6 +421,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Easy -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnEasy"
                 android:layout_width="0dp"
@@ -443,7 +447,7 @@
                         android:id="@+id/tvEasyInterval"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/tt_4d"
+                        android:text="5d"
                         android:textColor="@color/success"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -466,7 +470,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- MẶT TỔNG KẾT: THỐNG KÊ (TT-06) -->
+    <!-- MẶT TỔNG KẾT: CHỈ HIỂN THỊ TIÊU ĐỀ HOÀN THÀNH -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutSummaryView"
         android:layout_width="0dp"
@@ -480,7 +484,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="40dp"
             app:cardBackgroundColor="@color/background"
             app:cardCornerRadius="20dp"
             app:cardElevation="0dp"
@@ -494,7 +498,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp"
+                android:padding="32dp"
                 android:gravity="center">
 
                 <TextView
@@ -503,76 +507,19 @@
                     android:layout_height="wrap_content"
                     android:text="Phiên học hoàn tất!"
                     android:textColor="@color/text_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
 
                 <TextView
                     android:id="@+id/tvSummarySubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Kết quả ôn tập của phiên học hôm nay:"
+                    android:layout_marginTop="12dp"
+                    android:text="Chúc mừng bạn đã hoàn thành phiên học!"
                     android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
+                    android:textSize="15sp"
                     android:gravity="center" />
-
-                <TextView
-                    android:id="@+id/tvTotalReviewed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:text="Tổng số thẻ đã học: 5"
-                    android:textColor="@color/primary_button"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvAgainSummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Again (&lt;1m): 0 thẻ"
-                        android:textColor="@color/danger"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvHardSummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Hard (&lt;10m): 0 thẻ"
-                        android:textColor="@color/warning"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvGoodSummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Good (1d): 0 thẻ"
-                        android:textColor="@color/primary_button"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvEasySummary"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="8dp"
-                        android:text="Easy (4d): 0 thẻ"
-                        android:textColor="@color/success"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -582,7 +529,7 @@
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_marginBottom="80dp"
-            android:text="Học lại phiên này"
+            android:text="Học lại bộ này"
             android:textAllCaps="false"
             android:textColor="@color/on_primary"
             android:textSize="16sp"

@@ -111,6 +111,10 @@ public class EditProfile extends Fragment {
                 if (!newName.isEmpty()) {
                     StreakManager.setUserName(requireContext(), newName);
                     StreakManager.setUserBio(requireContext(), newBio);
+
+                    if (getActivity() instanceof com.studypulse.app.MainActivity) {
+                        ((com.studypulse.app.MainActivity) getActivity()).refreshHeader();
+                    }
                     Toast.makeText(requireContext(), "Đã lưu thay đổi!", Toast.LENGTH_SHORT).show();
                     getParentFragmentManager().popBackStack();
                 } else if (etDisplayName != null) {
