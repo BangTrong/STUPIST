@@ -1,4 +1,3 @@
-
 package com.studypulse.app.presentation.deck;
 
 import android.os.Bundle;
@@ -20,8 +19,7 @@ public class AddCardActivity extends AppCompatActivity {
 
     private AppDatabase database;
 
-    private ExecutorService executor =
-            Executors.newSingleThreadExecutor();
+    private ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private EditText edtFront;
     private EditText edtBack;
@@ -35,25 +33,17 @@ public class AddCardActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_card);
 
-        // Nhận thông tin Deck từ màn hình trước
         deckId = getIntent().getIntExtra("deck_id", -1);
         deckName = getIntent().getStringExtra("deck_name");
 
         if (deckId == -1) {
-            Toast.makeText(
-                    this,
-                    "Deck not found!",
-                    Toast.LENGTH_SHORT
-            ).show();
-
+            Toast.makeText(this, "Deck not found!", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        // Khởi tạo Database
         database = AppDatabase.getInstance(this);
 
-        // Ánh xạ giao diện
         TextView txtDeckName = findViewById(R.id.txtDeckName);
         TextView btnBack = findViewById(R.id.btnBack);
 
@@ -61,81 +51,47 @@ public class AddCardActivity extends AppCompatActivity {
         edtBack = findViewById(R.id.edtBack);
         edtExample = findViewById(R.id.edtExample);
 
-        Button btnSaveAddAnother =
-                findViewById(R.id.btnSaveAddAnother);
+        Button btnSaveAddAnother = findViewById(R.id.btnSaveAddAnother);
+        Button btnSaveFinish = findViewById(R.id.btnSaveFinish);
 
-        Button btnSaveFinish =
-                findViewById(R.id.btnSaveFinish);
-
-        // Hiển thị tên Deck
         txtDeckName.setText(deckName);
 
-        // Quay lại
         btnBack.setOnClickListener(v -> finish());
-
-        // Lưu và thêm thẻ tiếp theo
-        btnSaveAddAnother.setOnClickListener(v -> {
-            saveCard(false);
-        });
-
-        // Lưu và kết thúc
-        btnSaveFinish.setOnClickListener(v -> {
-            saveCard(true);
-        });
+        btnSaveAddAnother.setOnClickListener(v -> saveCard(false));
+        btnSaveFinish.setOnClickListener(v -> saveCard(true));
     }
 
-    // Hàm lưu Card
     private void saveCard(boolean finishAfterSave) {
-
         String front = edtFront.getText().toString().trim();
         String back = edtBack.getText().toString().trim();
         String example = edtExample.getText().toString().trim();
 
-        // Kiểm tra Front
         if (front.isEmpty()) {
             edtFront.setError("Please enter the front of the card");
             edtFront.requestFocus();
             return;
         }
 
-        // Kiểm tra Back
         if (back.isEmpty()) {
             edtBack.setError("Please enter the back of the card");
             edtBack.requestFocus();
             return;
         }
 
-        // Tạo Card mới
-        Card card = new Card(
-                deckId,
-                front,
-                back,
-                example
-        );
+        Card card = new Card(deckId, front, back, example);
 
-        // Lưu vào Room
         executor.execute(() -> {
-
             database.cardDao().insert(card);
 
             runOnUiThread(() -> {
-
-                Toast.makeText(
-                        AddCardActivity.this,
-                        "Card saved successfully!",
-                        Toast.LENGTH_SHORT
-                ).show();
+                Toast.makeText(AddCardActivity.this, "Card saved successfully!", Toast.LENGTH_SHORT).show();
 
                 if (finishAfterSave) {
-
                     finish();
-
                 } else {
-
                     edtFront.setText("");
                     edtBack.setText("");
                     edtExample.setText("");
-
                     edtFront.requestFocus();
                 }
             });

@@ -318,6 +318,9 @@ public class LearnFragment extends Fragment {
 
         // 1. Calculate next review using SM-2 with length scaling (TT-03)
         ReviewStateEntity updatedState = SM2Algorithm.calculateNextReview(currentItem.card, currentItem.reviewState, rating, now);
+        if (updatedState != null) {
+            currentItem.reviewState = updatedState;
+        }
 
         // 2. Log review and update Room DB (TT-04)
         ReviewLogEntity log = new ReviewLogEntity(

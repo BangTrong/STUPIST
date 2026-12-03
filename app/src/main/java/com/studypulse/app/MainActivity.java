@@ -1,15 +1,20 @@
 package com.studypulse.app;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.databinding.ActivityMainBinding;
+import com.studypulse.app.presentation.auth.StreakManager;
 import com.studypulse.app.presentation.home.HomeFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
-import com.studypulse.app.presentation.review.LearnFragment;
+import com.studypulse.app.presentation.home.HomeFragment;
+
 
 public class MainActivity extends AppCompatActivity {
 
@@ -21,6 +26,9 @@ public class MainActivity extends AppCompatActivity {
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        refreshHeader();
+
 
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             Fragment fragment;
@@ -47,6 +55,34 @@ public class MainActivity extends AppCompatActivity {
             binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
 
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshHeader();
+    }
+
+    public void refreshHeader() {
+        if (binding == null || binding.sharedHeader == null) {
+            return;
+        }
+
+        if (binding.sharedHeader.userName != null) {
+            binding.sharedHeader.userName.setText(resolveDisplayName());
+        }
+
+        if (binding.sharedHeader.avatar != null) {
+            StreakManager.loadUserAvatar(this, binding.sharedHeader.avatar);
+        }
+    }
+
+    private String resolveDisplayName() {
+        String savedName = StreakManager.getUserName(this);
+        if (!TextUtils.isEmpty(savedName)) {
+            return savedName.trim();
+        }
+        return getString(R.string.header_sign_in);
     }
 
     // Thay Fragment trong vùng nội dung chính
