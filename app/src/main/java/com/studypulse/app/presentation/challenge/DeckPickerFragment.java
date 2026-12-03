@@ -15,7 +15,6 @@ import androidx.fragment.app.Fragment;
 
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
-import com.studypulse.app.data.local.entity.Card;
 import com.studypulse.app.data.local.entity.Deck;
 import com.studypulse.app.domain.battle.QuizCard;
 import com.studypulse.app.domain.battle.QuizGenerator;
@@ -56,30 +55,29 @@ public class DeckPickerFragment extends Fragment {
 
     private void loadDecks() {
         final Context appContext = requireContext().getApplicationContext();
+        final View currentView = getView();
         executor.execute(() -> {
+            boolean failed = false;
             List<Deck> decks;
             Map<Integer, List<QuizCard>> cardsByDeck = new HashMap<>();
             try {
                 AppDatabase db = BattleDatabase.get(appContext);
                 decks = db.deckDao().getAllDecks();
                 for (Deck deck : decks) {
-                    List<QuizCard> list = new ArrayList<>();
-                    for (Card card : db.cardDao().getCardsByDeckId(deck.getId())) {
-                        if (card.getFront() != null && card.getBack() != null
-                                && !card.getFront().trim().isEmpty()
-                                && !card.getBack().trim().isEmpty()) {
-                            list.add(new QuizCard(card.getFront().trim(), card.getBack().trim()));
-                        }
-                    }
+                    List<QuizCard> list = new RoomCardSource(db).loadCards(deck.getId());
                     cardsByDeck.put(deck.getId(), list);
                 }
             } catch (Exception e) {
+                android.util.Log.e("DeckPicker", "Cannot load decks", e);
+                failed = true;
                 decks = new ArrayList<>();
             }
             final List<Deck> result = decks;
+            final boolean loadFailed = failed;
             mainHandler.post(() -> {
-                if (isAdded()) {
+                if (isAdded() && getView() == currentView && currentView != null) {
                     render(result, cardsByDeck);
+                    if (loadFailed) tvEmpty.setText(R.string.battle_load_error);
                 }
             });
         });

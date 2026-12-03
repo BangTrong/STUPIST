@@ -24,7 +24,7 @@ public class BattleFragment extends Fragment {
 
         // Practice: opens the practice quiz
         view.findViewById(R.id.btn_practice).setOnClickListener(v ->
-                BattleNav.open(this, new PracticeFragment(), "practice"));
+                BattleNav.open(this, new DeckPickerFragment(), "deck_picker"));
 
         // Ranked: Finding Opponent -> Match Found -> Quiz -> Result.
         // Demo flow with sample opponent until the Spring Boot server (TH-05) is ready.

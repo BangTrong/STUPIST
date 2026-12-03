@@ -1,5 +1,6 @@
 package com.studypulse.app.presentation.challenge;
 
+import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -30,6 +31,9 @@ import java.util.concurrent.Executors;
 /**
  * Quiz screen used by Practice (TH-02) and by the Ranked demo flow.
  * Shows question -> answer feedback -> next question, then the result.
+ *
+ * Practice (has a deckId): cards are read from the team's Room database (RoomCardSource).
+ * Ranked demo (no deckId): sample cards, because there is no server yet.
  */
 public class PracticeFragment extends Fragment {
 
@@ -62,9 +66,6 @@ public class PracticeFragment extends Fragment {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final QuizGenerator generator = new QuizGenerator();
 
-    // TODO(TH-02): replace with new RepositoryCardSource(...) that uses DeckRepository.
-    private final CardSource cardSource = new SampleCardSource();
-
     private PracticeSession session;
     private CountDownTimer timer;
     private int secondsLeft = PracticeSession.SECONDS_PER_QUESTION;
@@ -72,7 +73,7 @@ public class PracticeFragment extends Fragment {
     private int opponentScore = 0; // SAMPLE opponent in the ranked demo
     private final Runnable autoNext = this::showQuestion;
 
-    /** Practice for one deck. Plain "new PracticeFragment()" also works. */
+    /** Practice for one deck. Plain "new PracticeFragment()" also works (uses sample cards). */
     public static PracticeFragment newInstance(long deckId) {
         PracticeFragment fragment = new PracticeFragment();
         Bundle args = new Bundle();
@@ -98,6 +99,9 @@ public class PracticeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        session = null;
+        opponentScore = 0;
+        answered = false;
         ranked = getArguments() != null && getArguments().getBoolean(ARG_RANKED, false);
 
         ((TextView) view.findViewById(R.id.tv_header_title)).setText(
@@ -151,31 +155,49 @@ public class PracticeFragment extends Fragment {
     }
 
     private void loadQuiz() {
-        long deckId = getArguments() != null ? getArguments().getLong(ARG_DECK_ID, -1) : -1;
+        final long deckId = getArguments() != null ? getArguments().getLong(ARG_DECK_ID, -1) : -1;
+        final Context appContext = requireContext().getApplicationContext();
+        final View currentView = getView();
+        final boolean rankedMode = ranked;
         executor.execute(() -> {
-            List<QuizCard> cards = cardSource.loadCards(deckId);
-            boolean enough = generator.hasEnoughCards(cards);
-            List<QuizQuestion> questions = enough ? generator.generate(cards) : null;
+            boolean failed = false;
+            List<QuizQuestion> questions = null;
+            try {
+                // Real deck: read cards from Room. No deckId (Ranked demo): sample cards.
+                if (!rankedMode && deckId < 0) throw new IllegalArgumentException("Missing deck ID");
+                CardSource source = deckId >= 0
+                        ? new RoomCardSource(BattleDatabase.get(appContext))
+                        : new SampleCardSource();
+                List<QuizCard> cards = source.loadCards(deckId);
+                if (generator.hasEnoughCards(cards)) {
+                    questions = generator.generate(cards);
+                }
+            } catch (Exception e) {
+                android.util.Log.e("Practice", "Cannot load quiz", e);
+                failed = true;
+            }
+            final List<QuizQuestion> result = questions;
+            final boolean loadFailed = failed;
             mainHandler.post(() -> {
-                if (!isAdded()) {
+                if (!isAdded() || getView() != currentView || currentView == null) {
                     return;
                 }
-                if (questions == null) {
+                if (result == null) {
                     groupQuiz.setVisibility(View.VISIBLE);
-                    tvQuestion.setText(R.string.practice_not_enough_cards);
+                    tvQuestion.setText(loadFailed ? R.string.battle_load_error : R.string.practice_not_enough_cards);
                     for (TextView option : options) {
                         option.setVisibility(View.GONE);
                     }
                     return;
                 }
-                session = new PracticeSession(questions);
+                session = new PracticeSession(result);
                 showQuestion();
             });
         });
     }
 
     private void showQuestion() {
-        if (!isAdded()) {
+        if (!isAdded() || getView() == null || session == null) {
             return;
         }
         if (session.isFinished()) {

@@ -79,6 +79,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     "studypulse_database"
                             )
                             .addMigrations(MIGRATION_1_2)
+                            .fallbackToDestructiveMigration()
                             .build();
                 }
             }
