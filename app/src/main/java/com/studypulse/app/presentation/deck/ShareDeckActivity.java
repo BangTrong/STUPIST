@@ -1,3 +1,4 @@
+
 package com.studypulse.app.presentation.deck;
 
 import android.content.Intent;
@@ -9,11 +10,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.activity.OnBackPressedCallback;
-import androidx.room.Room;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
@@ -55,12 +58,15 @@ public class ShareDeckActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_share_deck);
 
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                finish();
-            }
-        });
+        getOnBackPressedDispatcher().addCallback(
+                this,
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+                        finish();
+                    }
+                }
+        );
 
         // Launcher Export
         createFileLauncher = registerForActivityResult(
@@ -102,13 +108,21 @@ public class ShareDeckActivity extends AppCompatActivity {
         deckListContainer = findViewById(R.id.deckListContainer);
         txtNoDeck = findViewById(R.id.txtNoDeck);
 
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        TextView btnBack = findViewById(R.id.btnBack);
+
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
 
         // Nút Import CSV
         findViewById(R.id.optionImportCsv).setOnClickListener(v -> {
 
             importFileLauncher.launch(
-                    new String[]{"text/csv", "text/*", "application/vnd.ms-excel"}
+                    new String[]{
+                            "text/csv",
+                            "text/*",
+                            "application/vnd.ms-excel"
+                    }
             );
         });
 
@@ -142,12 +156,31 @@ public class ShareDeckActivity extends AppCompatActivity {
         loadDecks();
     }
 
-    // Lấy danh sách Deck từ Room
+    // Lấy danh sách Deck từ Room theo Firebase UID
     private void loadDecks() {
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        // Kiểm tra người dùng đã đăng nhập chưa
+        if (user == null) {
+
+            deckListContainer.removeAllViews();
+            deckListContainer.addView(txtNoDeck);
+
+            txtNoDeck.setVisibility(View.VISIBLE);
+            selectedDeck = null;
+
+            return;
+        }
+
+        // Lấy UID tài khoản hiện tại
+        String userId = user.getUid();
 
         executor.execute(() -> {
 
-            List<Deck> decks = database.deckDao().getAllDecks();
+            // Chỉ lấy Deck thuộc tài khoản hiện tại
+            List<Deck> decks =
+                    database.deckDao().getAllDecksByUserId(userId);
 
             runOnUiThread(() -> {
 
@@ -157,6 +190,8 @@ public class ShareDeckActivity extends AppCompatActivity {
 
                 deckListContainer.removeAllViews();
                 deckListContainer.addView(txtNoDeck);
+
+                selectedDeck = null;
 
                 if (decks.isEmpty()) {
                     txtNoDeck.setVisibility(View.VISIBLE);
@@ -485,8 +520,23 @@ public class ShareDeckActivity extends AppCompatActivity {
                     throw new IOException("Cannot find Deck name in CSV");
                 }
 
-                // Tạo Deck mới
-                Deck importedDeck = new Deck(deckName, visibility);
+                // Kiểm tra tài khoản Firebase
+                FirebaseUser user =
+                        FirebaseAuth.getInstance().getCurrentUser();
+
+                if (user == null) {
+                    throw new IOException("Please login first!");
+                }
+
+                // Lấy UID tài khoản hiện tại
+                String userId = user.getUid();
+
+                // Tạo Deck mới gắn với UID tài khoản
+                Deck importedDeck = new Deck(
+                        deckName,
+                        visibility,
+                        userId
+                );
 
                 long deckId = database.deckDao().insert(importedDeck);
 
@@ -542,7 +592,7 @@ public class ShareDeckActivity extends AppCompatActivity {
                     selectedDeck = null;
                     loadDecks();
 
-// Nếu được mở từ nút Import ngoài Home
+                    // Nếu được mở từ nút Import ngoài Home
                     if (getIntent().getBooleanExtra("open_import", false)) {
 
                         getIntent().removeExtra("open_import");
