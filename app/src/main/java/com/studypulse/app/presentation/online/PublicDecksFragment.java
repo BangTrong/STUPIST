@@ -16,9 +16,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.studypulse.app.R;
-import com.studypulse.app.data.local.AppDatabase;
-import com.studypulse.app.data.local.entity.Card;
-import com.studypulse.app.data.local.entity.Deck;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,23 +55,24 @@ public class PublicDecksFragment extends Fragment {
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         TextView empty = view.findViewById(R.id.tv_public_empty);
 
+        ((TextView) view.findViewById(R.id.tv_decks_note)).setText("Server catalog (demo)");
         executor.execute(() -> {
             List<Row> rows = new ArrayList<>();
             try {
-                AppDatabase db = AppDatabase.getInstance(requireContext().getApplicationContext());
-                List<Card> cards = db.cardDao().getAllCards();
-                for (Deck d : db.deckDao().getAllDecks()) {
-                    if (!"public".equalsIgnoreCase(d.getVisibility())) continue;
-                    int count = 0;
-                    for (Card c : cards) {
-                        if (c.getDeckId() == d.getId()) count++;
-                    }
-                    rows.add(new Row(d.getName(), count));
+                org.json.JSONArray data = new com.studypulse.app.data.remote.BackendRepository().getPublicDecks();
+                for (int i = 0; i < data.length(); i++) {
+                    org.json.JSONObject item = data.getJSONObject(i);
+                    rows.add(new Row(item.getString("name") + " - " + item.getString("ownerName"), item.getInt("cardCount")));
                 }
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                android.util.Log.e("StudyPulseAPI", "Public decks request failed", e);
+                main.post(() -> {
+                    if (getView() == view) empty.setText("API error: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+                });
+                return;
             }
             main.post(() -> {
-                if (!isAdded()) return;
+                if (getView() != view) return;
                 if (rows.isEmpty()) {
                     empty.setText(R.string.th04_decks_empty);
                 } else {

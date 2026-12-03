@@ -18,9 +18,9 @@ import java.nio.charset.StandardCharsets;
 public class BackendRepository {
 
     /** Android emulator reaches the PC running the server at 10.0.2.2. */
-    public static final String BASE_URL = "http://10.0.2.2:8080";
+    public static final String BASE_URL = "http://127.0.0.1:8080";
 
-    private static final int TIMEOUT_MS = 5000;
+    private static final int TIMEOUT_MS = 15000;
 
     public boolean isServerUp() {
         try {
@@ -57,7 +57,7 @@ public class BackendRepository {
     }
 
     private String get(String path) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection();
+        HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
         c.setConnectTimeout(TIMEOUT_MS);
         c.setReadTimeout(TIMEOUT_MS);
         c.setRequestMethod("GET");
@@ -65,7 +65,7 @@ public class BackendRepository {
     }
 
     private String post(String path, String json) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection();
+        HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
         c.setConnectTimeout(TIMEOUT_MS);
         c.setReadTimeout(TIMEOUT_MS);
         c.setRequestMethod("POST");

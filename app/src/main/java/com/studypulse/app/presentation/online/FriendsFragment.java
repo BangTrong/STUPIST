@@ -22,8 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TH-04: Friends screen. Search box filters a SAMPLE friend list
- * (no server yet - online data comes with TH-05).
+ * TH-04: Search the server player directory (demo accounts).
  */
 public class FriendsFragment extends Fragment {
 
@@ -39,43 +38,47 @@ public class FriendsFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        List<FriendItem> sample = new ArrayList<>();
-        sample.add(new FriendItem("Alex", 12, 2480));
-        sample.add(new FriendItem("Minh", 11, 2310));
-        sample.add(new FriendItem("Linh", 10, 2105));
-        sample.add(new FriendItem("Sam", 9, 1960));
-        sample.add(new FriendItem("Hana", 8, 1840));
-        sample.add(new FriendItem("Bao", 7, 1722));
-        sample.add(new FriendItem("Kai", 6, 1650));
-        sample.add(new FriendItem("Mai", 5, 1590));
-
-        FriendsAdapter adapter = new FriendsAdapter(sample);
         RecyclerView rv = view.findViewById(R.id.rv_friends);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        rv.setAdapter(adapter);
-
-        TextView tvEmpty = view.findViewById(R.id.tv_friends_empty);
-        tvEmpty.setText(R.string.th04_friends_no_result);
-        tvEmpty.setVisibility(View.GONE);
-
-        EditText search = findFirstEditText(view);
-        if (search != null) {
-            search.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+        TextView status = view.findViewById(R.id.tv_friends_empty);
+        EditText search = view.findViewById(R.id.et_friend_search);
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        Runnable load = () -> {
+            if (getView() != view) return;
+            String query = search.getText().toString().trim();
+            status.setText("Loading server players (demo)...");
+            status.setVisibility(View.VISIBLE);
+            new Thread(() -> {
+                List<FriendItem> rows = new ArrayList<>();
+                String error = null;
+                try {
+                    org.json.JSONArray data = new com.studypulse.app.data.remote.BackendRepository().searchPlayers(query);
+                    for (int i = 0; i < data.length(); i++) {
+                        org.json.JSONObject item = data.getJSONObject(i);
+                        rows.add(new FriendItem(item.getString("name"), item.getInt("level"), item.getInt("rp")));
+                    }
+                } catch (Exception e) {
+                    android.util.Log.e("StudyPulseAPI", "Players request failed", e);
+                    error = "API error: " + e.getClass().getSimpleName() + ": " + e.getMessage();
                 }
-
-                @Override
-                public void onTextChanged(CharSequence s, int a, int b, int c) {
-                    int n = adapter.filter(s.toString());
-                    tvEmpty.setVisibility(n == 0 ? View.VISIBLE : View.GONE);
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) {
-                }
-            });
-        }
+                final String message = error;
+                main.post(() -> {
+                    if (getView() != view || !query.equals(search.getText().toString().trim())) return;
+                    rv.setAdapter(new FriendsAdapter(rows));
+                    status.setText(message != null ? message : rows.isEmpty() ? "No players found" : "Server players (demo, not confirmed friends)");
+                    status.setVisibility(View.VISIBLE);
+                });
+            }).start();
+        };
+        search.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int c, int d) {}
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+                main.removeCallbacks(load);
+                main.postDelayed(load, 400);
+            }
+            public void afterTextChanged(Editable s) {}
+        });
+        load.run();
 
         view.findViewById(R.id.btn_friends_back).setOnClickListener(v ->
                 requireActivity().getSupportFragmentManager().popBackStack());
