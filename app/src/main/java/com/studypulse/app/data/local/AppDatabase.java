@@ -25,7 +25,7 @@ import com.studypulse.app.data.local.entity.ReviewStateEntity;
                 ReviewLogEntity.class,
                 ReviewStateEntity.class
         },
-        version = 2,
+        version = 3,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -34,6 +34,7 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract CardDao cardDao();
     public abstract ReviewLogDao reviewLogDao();
     public abstract ReviewStateDao reviewStateDao();
+
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {

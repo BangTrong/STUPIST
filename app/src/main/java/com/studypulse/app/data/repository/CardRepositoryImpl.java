@@ -1,5 +1,7 @@
 package com.studypulse.app.data.repository;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.data.local.dao.CardDao;
 import com.studypulse.app.data.local.dao.DeckDao;
 import com.studypulse.app.data.local.dao.ReviewLogDao;
@@ -29,20 +31,19 @@ public class CardRepositoryImpl implements CardRepository {
         this.reviewStateDao = reviewStateDao;
     }
 
+    private String getCurrentUserId() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        return user != null ? user.getUid() : "";
+    }
+
     @Override
     public List<Deck> getAllDecks() {
-        if (deckDao.getAllDecks().isEmpty()) {
-            Deck d1 = new Deck("English Vocabulary", "public");
-            Deck d2 = new Deck("IT & Programming Terms", "public");
-            deckDao.insert(d1);
-            deckDao.insert(d2);
-        }
-        return deckDao.getAllDecks();
+        return deckDao.getDecksByUserId(getCurrentUserId());
     }
 
     @Override
     public Deck getDeckById(int deckId) {
-        List<Deck> decks = deckDao.getAllDecks();
+        List<Deck> decks = getAllDecks();
         for (Deck d : decks) {
             if (d.getId() == deckId) {
                 return d;
@@ -55,17 +56,6 @@ public class CardRepositoryImpl implements CardRepository {
     public List<CardItem> getCardsForReviewSession(int deckId, long nowTimestamp, int maxNewCardsPerDay) {
         // Fetch existing cards for this deck from Room DB
         List<Card> deckCards = cardDao.getCardsByDeckId(deckId);
-
-        // Seed initial cards into Room DB if database has no cards at all
-        if ((deckCards == null || deckCards.isEmpty()) && cardDao.getAllCards().isEmpty()) {
-            int targetDeckId = Math.max(1, deckId);
-            cardDao.insert(new Card(targetDeckId, "battery", "A device that supplies electrical energy.", "My brother needs a battery for his clock."));
-            cardDao.insert(new Card(targetDeckId, "apple", "A round fruit with red or green skin and a firm, white interior.", "She ate a red apple for snack."));
-            cardDao.insert(new Card(targetDeckId, "mountain", "A large natural elevation rising abruptly from the surrounding level.", "They climbed up the steep mountain."));
-            cardDao.insert(new Card(targetDeckId, "ocean", "A very large expanse of sea divided geographically.", "Ships sail across the blue ocean."));
-            cardDao.insert(new Card(targetDeckId, "knowledge", "Facts, information, and skills acquired through experience or education.", "Reading books expands your knowledge."));
-            deckCards = cardDao.getCardsByDeckId(targetDeckId);
-        }
 
         if (deckCards == null || deckCards.isEmpty()) {
             return new ArrayList<>();

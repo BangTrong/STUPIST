@@ -9,10 +9,19 @@ public class Deck {
     @PrimaryKey(autoGenerate = true)
     private int id;
 
+    private String userId; // Firebase UID of creator
     private String name;
     private String visibility;
 
+    public Deck() {}
+
     public Deck(String name, String visibility) {
+        this.name = name;
+        this.visibility = visibility;
+    }
+
+    public Deck(String userId, String name, String visibility) {
+        this.userId = userId;
         this.name = name;
         this.visibility = visibility;
     }
@@ -23,6 +32,14 @@ public class Deck {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 
     public String getName() {
