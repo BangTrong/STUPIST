@@ -46,3 +46,10 @@ curl "http://localhost:8080/api/players?query=al"
 - Repeated identical scores return existing result; changed scores return HTTP 409.
 - Demo IDs are not authenticated. Match state is in memory; RP updates are not atomic across both players.
 - Android debug via ADB reverse: adb reverse tcp:8080 tcp:8080; use http://127.0.0.1:8080.
+
+
+## Stage 4 demo quiz
+- GET /api/ranked/questions?matchId=1&playerId=1
+- POST /api/ranked/answers with {"matchId":1,"playerId":1,"answers":[0,1,2,3,0]}
+- GET /api/ranked/result?matchId=1&playerId=1
+- Fixed shared demo questions; 100 points per correct answer. Legacy result POST remains for demo testing only; no authentication.

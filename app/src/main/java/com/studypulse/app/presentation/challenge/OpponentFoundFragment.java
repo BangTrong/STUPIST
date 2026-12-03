@@ -42,8 +42,15 @@ public class OpponentFoundFragment extends Fragment {
             ((TextView)view.findViewById(R.id.tv_online_opponent)).setText(name);
             ((TextView)view.findViewById(R.id.tv_online_initial)).setText(name.isEmpty() ? "?" : name.substring(0, 1));
             tvCountdown.setText("#" + b.getLong("matchId"));
-            ((TextView)view.findViewById(R.id.tv_online_starting)).setText("Matched - quiz integration pending");
-            ((TextView)view.findViewById(R.id.tv_online_info)).setText("Player " + b.getLong("playerId") + " vs " + b.getLong("opponentId") + "\nFinish test via API before starting another match.");
+            ((TextView)view.findViewById(R.id.tv_online_starting)).setText("Matched - starting quiz");
+            ((TextView)view.findViewById(R.id.tv_online_info)).setText("Player " + b.getLong("playerId") + " vs " + b.getLong("opponentId") + "");
+            timer = new CountDownTimer(3000, 1000) {
+                public void onTick(long ms) { tvCountdown.setText("#" + b.getLong("matchId") + " · " + ((ms + 999) / 1000)); }
+                public void onFinish() {
+                    if (isAdded() && getView() != null && !getParentFragmentManager().isStateSaved())
+                        BattleNav.open(OpponentFoundFragment.this, RankedQuizFragment.create(b), null);
+                }
+            }.start();
             return;
         }
         timer = new CountDownTimer(3000, 1000) {

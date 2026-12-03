@@ -60,6 +60,18 @@ public class BackendRepository {
         return new JSONObject(post("/api/ranked/result", body));
     }
 
+    public JSONArray rankedQuestions(long matchId, long playerId) throws Exception {
+        return new JSONObject(get("/api/ranked/questions?matchId=" + matchId + "&playerId=" + playerId)).getJSONArray("questions");
+    }
+    public JSONObject rankedAnswers(long matchId, long playerId, JSONArray answers) throws Exception {
+        JSONObject body = new JSONObject();
+        body.put("matchId", matchId); body.put("playerId", playerId); body.put("answers", answers);
+        return new JSONObject(post("/api/ranked/answers", body.toString()));
+    }
+    public JSONObject rankedResult(long matchId, long playerId) throws Exception {
+        return new JSONObject(get("/api/ranked/result?matchId=" + matchId + "&playerId=" + playerId));
+    }
+
     private String get(String path) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
         c.setConnectTimeout(TIMEOUT_MS);

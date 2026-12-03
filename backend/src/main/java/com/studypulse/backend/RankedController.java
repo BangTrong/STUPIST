@@ -137,6 +137,37 @@ public class RankedController {
                 "yourRpChange", myCmp > 0 ? 24 : myCmp < 0 ? -12 : 0);
     }
 
+    private record Question(String prompt, java.util.List<String> options, int correct) {}
+    private static final java.util.List<Question> QUESTIONS = java.util.List.of(
+        new Question("What does CPU stand for?", java.util.List.of("Central Processing Unit", "Computer Power Unit", "Control Program Utility", "Central Print Unit"), 0),
+        new Question("Which protocol resolves domain names?", java.util.List.of("FTP", "DNS", "SMTP", "SSH"), 1),
+        new Question("What is the opposite of hot?", java.util.List.of("Warm", "Fast", "Cold", "Tall"), 2),
+        new Question("Which is a relational database language?", java.util.List.of("HTML", "CSS", "XML", "SQL"), 3),
+        new Question("Which memory is volatile?", java.util.List.of("RAM", "SSD", "ROM", "HDD"), 0)
+    );
+    public record AnswersRequest(Long matchId, Long playerId, java.util.List<Integer> answers) {}
+
+    @GetMapping("/questions")
+    public synchronized Map<String, Object> questions(@RequestParam Long matchId, @RequestParam Long playerId) {
+        requireMatch(matchId, playerId);
+        return Map.of("questions", QUESTIONS.stream().map(q -> Map.of("prompt", q.prompt(), "options", q.options())).toList());
+    }
+
+    @PostMapping("/answers")
+    public synchronized Map<String, Object> answers(@RequestBody AnswersRequest req) {
+        requireMatch(req.matchId(), req.playerId());
+        if (req.answers() == null || req.answers().size() != QUESTIONS.size())
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid answer count");
+        int score = 0;
+        for (int i = 0; i < QUESTIONS.size(); i++) {
+            Integer answer = req.answers().get(i);
+            if (answer == null || answer < 0 || answer >= QUESTIONS.get(i).options().size())
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid answer index");
+            if (answer == QUESTIONS.get(i).correct()) score += 100;
+        }
+        return result(new ResultRequest(req.matchId(), req.playerId(), score));
+    }
+
     private void applyRp(long playerId, int delta) {
         players.findById(playerId).ifPresent(p -> {
             p.setRp(Math.max(0, p.getRp() + delta));
