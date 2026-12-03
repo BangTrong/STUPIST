@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.studypulse.app.MainActivity;
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
 
@@ -121,6 +122,9 @@ public class MoreFragment extends Fragment {
                     android.widget.ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
                     if (ivAvatar != null) {
                         StreakManager.loadUserAvatar(requireContext(), ivAvatar);
+                    }
+                    if (getActivity() instanceof MainActivity) {
+                        ((MainActivity) getActivity()).refreshHeader();
                     }
                 });
             }

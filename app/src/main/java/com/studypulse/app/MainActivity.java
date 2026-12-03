@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        updateHeaderUserName();
+        refreshHeader();
 
 
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
@@ -60,36 +60,28 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        updateHeaderUserName();
+        refreshHeader();
     }
 
-    private void updateHeaderUserName() {
-        if (binding == null || binding.sharedHeader == null || binding.sharedHeader.userName == null) {
+    public void refreshHeader() {
+        if (binding == null || binding.sharedHeader == null) {
             return;
         }
 
-        String displayName = resolveDisplayName();
-        binding.sharedHeader.userName.setText(displayName);
+        if (binding.sharedHeader.userName != null) {
+            binding.sharedHeader.userName.setText(resolveDisplayName());
+        }
+
+        if (binding.sharedHeader.avatar != null) {
+            StreakManager.loadUserAvatar(this, binding.sharedHeader.avatar);
+        }
     }
 
     private String resolveDisplayName() {
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser != null) {
-            if (!TextUtils.isEmpty(currentUser.getDisplayName())) {
-                return currentUser.getDisplayName().trim();
-            }
-            String email = currentUser.getEmail();
-            if (!TextUtils.isEmpty(email) && email.contains("@")) {
-                return email.substring(0, email.indexOf('@')).trim();
-            }
-        }
-
-        StreakManager streakManager = new StreakManager();
-        String savedName = streakManager.getUserName(this);
+        String savedName = StreakManager.getUserName(this);
         if (!TextUtils.isEmpty(savedName)) {
             return savedName.trim();
         }
-
         return getString(R.string.header_sign_in);
     }
 
