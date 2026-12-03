@@ -1,4 +1,3 @@
-
 package com.studypulse.app.presentation.deck;
 
 import android.content.Intent;
@@ -13,9 +12,8 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import androidx.activity.OnBackPressedCallback;
+import androidx.room.Room;
 
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
@@ -57,6 +55,13 @@ public class ShareDeckActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_share_deck);
 
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
+
         // Launcher Export
         createFileLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -92,7 +97,6 @@ public class ShareDeckActivity extends AppCompatActivity {
                 }
         );
 
-        // Khoi tao Room Database
         database = AppDatabase.getInstance(this);
 
         deckListContainer = findViewById(R.id.deckListContainer);
@@ -100,7 +104,7 @@ public class ShareDeckActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
-        // Nut Import CSV
+        // Nút Import CSV
         findViewById(R.id.optionImportCsv).setOnClickListener(v -> {
 
             importFileLauncher.launch(
@@ -108,7 +112,7 @@ public class ShareDeckActivity extends AppCompatActivity {
             );
         });
 
-        // Nut Export CSV
+        // Nút Export CSV
         findViewById(R.id.optionExportCsv).setOnClickListener(v -> {
 
             if (selectedDeck == null) {
@@ -125,7 +129,7 @@ public class ShareDeckActivity extends AppCompatActivity {
             exportDeck();
         });
 
-        // Nut Publish
+        // Nút Publish
         findViewById(R.id.optionPublish).setOnClickListener(v -> {
 
             Toast.makeText(
@@ -138,28 +142,12 @@ public class ShareDeckActivity extends AppCompatActivity {
         loadDecks();
     }
 
-    // Lay danh sach Deck tu Room theo Firebase UID
+    // Lấy danh sách Deck từ Room
     private void loadDecks() {
-
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-
-        if (user == null) {
-
-            deckListContainer.removeAllViews();
-            deckListContainer.addView(txtNoDeck);
-
-            txtNoDeck.setVisibility(View.VISIBLE);
-            selectedDeck = null;
-
-            return;
-        }
-
-        String userId = user.getUid();
 
         executor.execute(() -> {
 
-            List<Deck> decks =
-                    database.deckDao().getAllDecksByUserId(userId);
+            List<Deck> decks = database.deckDao().getAllDecks();
 
             runOnUiThread(() -> {
 
@@ -169,8 +157,6 @@ public class ShareDeckActivity extends AppCompatActivity {
 
                 deckListContainer.removeAllViews();
                 deckListContainer.addView(txtNoDeck);
-
-                selectedDeck = null;
 
                 if (decks.isEmpty()) {
                     txtNoDeck.setVisibility(View.VISIBLE);
@@ -186,7 +172,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         });
     }
 
-    // Tao giao dien tung Deck
+    // Tạo giao diện từng Deck
     private void addDeckItem(Deck deck) {
 
         LinearLayout item = new LinearLayout(this);
@@ -246,7 +232,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         deckListContainer.addView(item);
     }
 
-    // Cap nhat trang thai Deck duoc chon
+    // Cập nhật trạng thái Deck được chọn
     private void updateSelectedItem() {
 
         for (int i = 1; i < deckListContainer.getChildCount(); i++) {
@@ -279,7 +265,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         }
     }
 
-    // Bat dau Export Deck
+    // Bắt đầu Export Deck
     private void exportDeck() {
 
         Deck deckToExport = selectedDeck;
@@ -325,7 +311,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         });
     }
 
-    // Xu ly dau phay va dau ngoac kep trong CSV
+    // Xử lý dấu phẩy và dấu ngoặc kép trong CSV
     private String csvEscape(String value) {
 
         if (value == null) {
@@ -335,7 +321,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 
-    // Mo hop thoai chon noi luu file
+    // Mở hộp thoại chọn nơi lưu file
     private void openSaveFileDialog(Deck deck) {
 
         String fileName = deck.getName()
@@ -359,7 +345,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         createFileLauncher.launch(intent);
     }
 
-    // Ghi noi dung CSV vao file
+    // Ghi nội dung CSV vào file
     private void saveCsvFile(Uri uri, String content) {
 
         executor.execute(() -> {
@@ -413,7 +399,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         });
     }
 
-    // Bat dau Import CSV
+    // Bắt đầu Import CSV
     private void importCsvFile(Uri uri) {
 
         executor.execute(() -> {
@@ -449,7 +435,7 @@ public class ShareDeckActivity extends AppCompatActivity {
                     throw new IOException("CSV file is empty");
                 }
 
-                // Xac dinh vi tri cac cot
+                // Xác định vị trí các cột
                 List<String> header = rows.get(0);
 
                 int deckNameIndex = findColumn(header, "DeckName");
@@ -460,11 +446,11 @@ public class ShareDeckActivity extends AppCompatActivity {
 
                 int startRow = 0;
 
-                // File Export cua StudyPulse co dong tieu de
+                // File Export của StudyPulse có dòng tiêu đề
                 if (deckNameIndex != -1) {
                     startRow = 1;
                 } else {
-                    // Neu khong co header, dung thu tu cot mac dinh
+                    // Nếu không có header, dùng thứ tự cột mặc định
                     deckNameIndex = 0;
                     visibilityIndex = 1;
                     frontIndex = 2;
@@ -475,7 +461,7 @@ public class ShareDeckActivity extends AppCompatActivity {
                 String deckName = "";
                 String visibility = "Private";
 
-                // Lay thong tin Deck
+                // Lấy thông tin Deck
                 for (int i = startRow; i < rows.size(); i++) {
 
                     List<String> row = rows.get(i);
@@ -499,27 +485,14 @@ public class ShareDeckActivity extends AppCompatActivity {
                     throw new IOException("Cannot find Deck name in CSV");
                 }
 
-                // Kiem tra tai khoan Firebase
-                FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-
-                if (user == null) {
-                    throw new IOException("Please login first!");
-                }
-
-                String userId = user.getUid();
-
-                // Tao Deck moi gan voi UID tai khoan
-                Deck importedDeck = new Deck(
-                        deckName,
-                        visibility,
-                        userId
-                );
+                // Tạo Deck mới
+                Deck importedDeck = new Deck(deckName, visibility);
 
                 long deckId = database.deckDao().insert(importedDeck);
 
                 int importedCardCount = 0;
 
-                // Import cac Card
+                // Import các Card
                 for (int i = startRow; i < rows.size(); i++) {
 
                     List<String> row = rows.get(i);
@@ -528,11 +501,10 @@ public class ShareDeckActivity extends AppCompatActivity {
                     String back = getCell(row, backIndex);
                     String example = getCell(row, exampleIndex);
 
-                    // Bo qua dong khong co noi dung Card
+                    // Bỏ qua dòng không có nội dung Card
                     if (front.trim().isEmpty()
                             && back.trim().isEmpty()
                             && example.trim().isEmpty()) {
-
                         continue;
                     }
 
@@ -570,7 +542,7 @@ public class ShareDeckActivity extends AppCompatActivity {
                     selectedDeck = null;
                     loadDecks();
 
-                    // Neu duoc mo tu nut Import ngoai Home
+// Nếu được mở từ nút Import ngoài Home
                     if (getIntent().getBooleanExtra("open_import", false)) {
 
                         getIntent().removeExtra("open_import");
@@ -604,7 +576,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         });
     }
 
-    // Tim vi tri cot trong Header
+    // Tìm vị trí cột trong Header
     private int findColumn(List<String> header, String columnName) {
 
         for (int i = 0; i < header.size(); i++) {
@@ -621,7 +593,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         return -1;
     }
 
-    // Lay du lieu mot o CSV
+    // Lấy dữ liệu một ô CSV
     private String getCell(List<String> row, int index) {
 
         if (index < 0 || index >= row.size()) {
@@ -631,7 +603,7 @@ public class ShareDeckActivity extends AppCompatActivity {
         return row.get(index);
     }
 
-    // Doc CSV, ho tro dau phay va dau ngoac kep
+    // Đọc CSV, hỗ trợ dấu phẩy và dấu ngoặc kép
     private List<List<String>> parseCsv(String csv) {
 
         List<List<String>> rows = new ArrayList<>();
@@ -669,7 +641,6 @@ public class ShareDeckActivity extends AppCompatActivity {
                 if (c == '\r'
                         && i + 1 < csv.length()
                         && csv.charAt(i + 1) == '\n') {
-
                     i++;
                 }
 
@@ -685,7 +656,7 @@ public class ShareDeckActivity extends AppCompatActivity {
             }
         }
 
-        // Lay du lieu cuoi cung
+        // Lấy dữ liệu cuối cùng
         if (currentCell.length() > 0
                 || !currentRow.isEmpty()) {
 
