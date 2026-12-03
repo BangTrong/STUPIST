@@ -14,9 +14,10 @@ import com.studypulse.app.databinding.ActivityMainBinding;
 import com.studypulse.app.presentation.auth.StreakManager;
 import com.studypulse.app.presentation.auth.ThemeManager;
 import com.studypulse.app.presentation.home.HomeFragment;
+import com.studypulse.app.presentation.challenge.BattleFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
-import com.studypulse.app.presentation.home.HomeFragment;
+
 
 
 public class MainActivity extends AppCompatActivity {
@@ -40,6 +41,9 @@ public class MainActivity extends AppCompatActivity {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 fragment = new HomeFragment();
+
+            } else if (id == R.id.nav_battle) {
+                fragment = new BattleFragment();
 
             } else if (id == R.id.nav_community) {
                 fragment = new CommunityFragment();
@@ -91,6 +95,8 @@ public class MainActivity extends AppCompatActivity {
 
     // Thay Fragment trong vùng nội dung chính
     private void openFragment(Fragment fragment) {
+        getSupportFragmentManager().popBackStackImmediate(null,
+                androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.fragment_container, fragment)
