@@ -12,7 +12,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-
+import androidx.activity.OnBackPressedCallback;
 import androidx.room.Room;
 
 import com.studypulse.app.R;
@@ -55,6 +55,13 @@ public class ShareDeckActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_share_deck);
 
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
+
         // Launcher Export
         createFileLauncher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
@@ -90,11 +97,7 @@ public class ShareDeckActivity extends AppCompatActivity {
                 }
         );
 
-        database = Room.databaseBuilder(
-                getApplicationContext(),
-                AppDatabase.class,
-                "studypulse_database"
-        ).build();
+        database = AppDatabase.getInstance(this);
 
         deckListContainer = findViewById(R.id.deckListContainer);
         txtNoDeck = findViewById(R.id.txtNoDeck);
