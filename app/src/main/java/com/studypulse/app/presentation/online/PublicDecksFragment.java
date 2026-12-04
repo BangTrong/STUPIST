@@ -55,7 +55,7 @@ public class PublicDecksFragment extends Fragment {
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         TextView empty = view.findViewById(R.id.tv_public_empty);
 
-        ((TextView) view.findViewById(R.id.tv_decks_note)).setText("Server catalog (demo)");
+        ((TextView) view.findViewById(R.id.tv_decks_note)).setText("Local sample catalog (demo)");
         executor.execute(() -> {
             List<Row> rows = new ArrayList<>();
             try {

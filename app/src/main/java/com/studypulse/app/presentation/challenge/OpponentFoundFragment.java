@@ -43,7 +43,7 @@ public class OpponentFoundFragment extends Fragment {
             ((TextView)view.findViewById(R.id.tv_online_initial)).setText(name.isEmpty() ? "?" : name.substring(0, 1));
             tvCountdown.setText("#" + b.getLong("matchId"));
             ((TextView)view.findViewById(R.id.tv_online_starting)).setText("Matched - starting quiz");
-            ((TextView)view.findViewById(R.id.tv_online_info)).setText("Player " + b.getLong("playerId") + " vs " + b.getLong("opponentId") + "");
+            ((TextView)view.findViewById(R.id.tv_online_info)).setText("You vs Study Bot (Demo)");
             timer = new CountDownTimer(3000, 1000) {
                 public void onTick(long ms) { tvCountdown.setText("#" + b.getLong("matchId") + " · " + ((ms + 999) / 1000)); }
                 public void onFinish() {
