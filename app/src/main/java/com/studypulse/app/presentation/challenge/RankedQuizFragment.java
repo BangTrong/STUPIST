@@ -20,7 +20,7 @@ public class RankedQuizFragment extends Fragment {
     private int dp(int n) { return (int)(n * getResources().getDisplayMetrics().density + 0.5f); }
     private String playerName() {
         String[] names = {"Alex", "Minh", "Linh", "Sam"};
-        return player >= 1 && player <= names.length ? names[(int)player-1] : "Player " + player;
+        return "Player";
     }
     private void resultCard(LinearLayout row, String label, int score) {
         TextView t = new TextView(requireContext());
@@ -82,7 +82,7 @@ public class RankedQuizFragment extends Fragment {
     }
     private void screen(String title) {
         panel.removeAllViews();
-        text("Ranked Battle · Match #" + match, 14);
+        text("Ranked Demo · Match #" + match, 14);
         TextView heading = new TextView(requireContext());
         heading.setText(title); heading.setTextSize(28); heading.setTypeface(null, android.graphics.Typeface.BOLD);
         heading.setTextColor(title.equals("Victory!") ? 0xff15803d : title.equals("Defeat") ? 0xffb91c1c : 0xff172554);
@@ -94,7 +94,7 @@ public class RankedQuizFragment extends Fragment {
         android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         new Thread(() -> {
             try { job.run(); main.post(() -> { if (panel == null || token != generation) return; busy=false; success.run(); }); }
-            catch (Exception e) { main.post(() -> { if (panel == null || token != generation) return; busy=false; screen("Connection interrupted"); ImageView alert = new ImageView(requireContext()); alert.setImageResource(R.drawable.ic_battle_alert); alert.setColorFilter(0xff64748b); LinearLayout.LayoutParams alertLp = new LinearLayout.LayoutParams(dp(72),dp(72)); alertLp.gravity=Gravity.CENTER; panel.addView(alert,alertLp); android.util.Log.w("RankedQuiz", "Request failed", e); text("Check the server and connection, then retry. If the server restarted, the old match may no longer exist.",16); button("Retry",retry); button("Leave match", this::confirmLeave); button("Return locally (server may retain match)", () -> BattleNav.leaveRankedFlow(this)); }); }
+            catch (Exception e) { main.post(() -> { if (panel == null || token != generation) return; busy=false; screen("Connection interrupted"); ImageView alert = new ImageView(requireContext()); alert.setImageResource(R.drawable.ic_battle_alert); alert.setColorFilter(0xff64748b); LinearLayout.LayoutParams alertLp = new LinearLayout.LayoutParams(dp(72),dp(72)); alertLp.gravity=Gravity.CENTER; panel.addView(alert,alertLp); android.util.Log.w("RankedQuiz", "Request failed", e); text("Demo match may have expired. Return to Battle and start a new match.",16); button("Retry",retry); button("Leave match", this::confirmLeave); button("Return locally", () -> BattleNav.leaveRankedFlow(this)); }); }
         }).start();
     }
     private void load() { screen("Loading questions..."); work(() -> questions=api.rankedQuestions(match,player), this::showQuestion, this::load); }
@@ -123,7 +123,7 @@ public class RankedQuizFragment extends Fragment {
         }
         if ("finished".equals(result.optString("status"))) {
             if (!result.has("yourScore") || !result.has("opponentScore")) {
-                screen("Update the backend and retry"); button("Refresh result", this::refresh); return;
+                screen("Demo result unavailable"); button("Refresh result", this::refresh); return;
             }
             int mine = result.optInt("yourScore"), other = result.optInt("opponentScore"), rp = result.optInt("yourRpChange");
             screen(mine > other ? "Victory!" : mine < other ? "Defeat" : "Draw");

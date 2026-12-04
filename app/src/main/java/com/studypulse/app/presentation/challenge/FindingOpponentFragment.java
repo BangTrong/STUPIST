@@ -33,7 +33,7 @@ public class FindingOpponentFragment extends Fragment {
         playerId = requireArguments().getLong("playerId");
         worker = Executors.newSingleThreadExecutor();
         active = true; cancelling = false; matched = false; started = SystemClock.elapsedRealtime();
-        ((TextView)view.findViewById(R.id.tv_header_title)).setText("Ranked - Player " + playerId);
+        ((TextView)view.findViewById(R.id.tv_header_title)).setText("Ranked Demo - Finding Bot");
         elapsed = view.findViewById(R.id.tv_elapsed);
         view.findViewById(R.id.btn_back).setOnClickListener(v -> cancel());
         view.findViewById(R.id.btn_cancel_search).setOnClickListener(v -> cancel());
@@ -65,7 +65,7 @@ public class FindingOpponentFragment extends Fragment {
             elapsed.setText("Queue ended. Cancel and retry.");
         }
     }
-    private void error(Exception e) { android.util.Log.w("RankedSearch", "Request failed", e); elapsed.setText("Cannot connect to server. Cancel to retry."); }
+    private void error(Exception e) { android.util.Log.w("RankedSearch", "Request failed", e); elapsed.setText("Cannot start demo. Cancel to retry."); }
     private void cancel() {
         if (!active || cancelling || matched) return;
         cancelling = true; elapsed.setText("Cancelling...");
