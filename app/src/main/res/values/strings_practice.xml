@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TH-02 (Thai): strings for the Practice quiz logic. -->
+<resources>
+    <string name="practice_loading">Loading...</string>
+    <string name="practice_not_enough_cards">This deck needs at least 4 cards with different answers to start Practice.</string>
+    <string name="practice_timer">00:%1$02d</string>
+    <string name="practice_result_text">Correct: %1$d / %2$d\nScore: %3$d</string>
+</resources>

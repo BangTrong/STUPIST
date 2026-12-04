@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="82dp"
+    android:layout_marginBottom="17dp"
+    android:background="@drawable/bg_battle_card">
+
+    <FrameLayout
+        android:id="@+id/tier_emblem"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_battle_emblem">
+
+        <ImageView
+            android:id="@+id/iv_tier_icon"
+            android:layout_width="27dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_battle_diamond" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tv_tier_name"
+        style="@style/Battle.Text.Bold17"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="76dp"
+        android:layout_marginTop="17dp" />
+
+    <TextView
+        android:id="@+id/tv_tier_range"
+        style="@style/Battle.Text.Muted13"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="76dp"
+        android:layout_marginTop="46dp" />
+
+    <TextView
+        android:id="@+id/tv_tier_current"
+        android:layout_width="82dp"
+        android:layout_height="34dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="22dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_battle_pill"
+        android:gravity="center"
+        android:text="@string/rank_current"
+        android:textColor="@color/battle_primary"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</FrameLayout>

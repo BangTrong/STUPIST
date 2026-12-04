@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="th04_friends_sample_note">Sample data (no server yet)</string>
+    <string name="th04_friends_no_result">No friends found</string>
+    <string name="th04_decks_title">Public decks</string>
+    <string name="th04_decks_note">Public decks stored on this device</string>
+    <string name="th04_decks_empty">No public decks yet</string>
+    <string name="th04_decks_loading">Loading...</string>
+    <string name="th04_cards_count">%1$d cards</string>
+    <string name="th04_friend_info">Level %1$d - %2$d RP</string>
+</resources>

@@ -1,4 +1,3 @@
-
 package com.studypulse.app.data.repository;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -67,26 +66,7 @@ public class CardRepositoryImpl implements CardRepository {
         List<Deck> decks =
                 deckDao.getAllDecksByUserId(userId);
 
-        // Tạo Deck mẫu nếu tài khoản chưa có Deck nào
-        if (decks == null || decks.isEmpty()) {
-
-            Deck d1 = new Deck(
-                    "English Vocabulary",
-                    "public",
-                    userId
-            );
-
-            Deck d2 = new Deck(
-                    "IT & Programming Terms",
-                    "public",
-                    userId
-            );
-
-            deckDao.insert(d1);
-            deckDao.insert(d2);
-        }
-
-        return deckDao.getAllDecksByUserId(userId);
+        return decks != null ? decks : new ArrayList<>();
     }
 
     // Lấy Deck theo ID, chỉ tìm trong Deck của tài khoản hiện tại
@@ -101,6 +81,10 @@ public class CardRepositoryImpl implements CardRepository {
 
         List<Deck> decks =
                 deckDao.getAllDecksByUserId(userId);
+
+        if (decks == null) {
+            return null;
+        }
 
         for (Deck deck : decks) {
 
@@ -123,51 +107,6 @@ public class CardRepositoryImpl implements CardRepository {
         // Lấy Card thuộc Deck
         List<Card> deckCards =
                 cardDao.getCardsByDeckId(deckId);
-
-        // Tạo dữ liệu Card mẫu nếu database chưa có Card nào
-        if ((deckCards == null || deckCards.isEmpty())
-                && cardDao.getAllCards().isEmpty()) {
-
-            int targetDeckId = Math.max(1, deckId);
-
-            cardDao.insert(new Card(
-                    targetDeckId,
-                    "battery",
-                    "A device that supplies electrical energy.",
-                    "My brother needs a battery for his clock."
-            ));
-
-            cardDao.insert(new Card(
-                    targetDeckId,
-                    "apple",
-                    "A round fruit with red or green skin and a firm, white interior.",
-                    "She ate a red apple for snack."
-            ));
-
-            cardDao.insert(new Card(
-                    targetDeckId,
-                    "mountain",
-                    "A large natural elevation rising abruptly from the surrounding level.",
-                    "They climbed up the steep mountain."
-            ));
-
-            cardDao.insert(new Card(
-                    targetDeckId,
-                    "ocean",
-                    "A very large expanse of sea divided geographically.",
-                    "Ships sail across the blue ocean."
-            ));
-
-            cardDao.insert(new Card(
-                    targetDeckId,
-                    "knowledge",
-                    "Facts, information, and skills acquired through experience or education.",
-                    "Reading books expands your knowledge."
-            ));
-
-            deckCards =
-                    cardDao.getCardsByDeckId(targetDeckId);
-        }
 
         if (deckCards == null || deckCards.isEmpty()) {
             return new ArrayList<>();

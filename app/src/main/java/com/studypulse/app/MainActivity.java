@@ -13,6 +13,7 @@ import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.databinding.ActivityMainBinding;
 import com.studypulse.app.presentation.auth.StreakManager;
 import com.studypulse.app.presentation.auth.ThemeManager;
+import com.studypulse.app.presentation.challenge.BattleFragment;
 import com.studypulse.app.presentation.home.HomeFragment;
 import com.studypulse.app.presentation.challenge.CommunityFragment;
 import com.studypulse.app.presentation.auth.MoreFragment;
@@ -41,7 +42,10 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_home) {
                 fragment = new HomeFragment();
 
-            } else if (id == R.id.nav_community) {
+            } else if (id == R.id.nav_battle) {
+            fragment = new BattleFragment();
+        }
+            else if (id == R.id.nav_community) {
                 fragment = new CommunityFragment();
 
             } else if (id == R.id.nav_more) {

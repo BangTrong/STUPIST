@@ -1,6 +1,8 @@
 package com.studypulse.app.presentation.deck;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -19,7 +21,7 @@ public class AddCardActivity extends AppCompatActivity {
 
     private AppDatabase database;
 
-    private ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private EditText edtFront;
     private EditText edtBack;
@@ -68,13 +70,13 @@ public class AddCardActivity extends AppCompatActivity {
 
         if (front.isEmpty()) {
             edtFront.setError("Please enter the front of the card");
-            edtFront.requestFocus();
+            focusAndShowKeyboard(edtFront);
             return;
         }
 
         if (back.isEmpty()) {
             edtBack.setError("Please enter the back of the card");
-            edtBack.requestFocus();
+            focusAndShowKeyboard(edtBack);
             return;
         }
 
@@ -84,6 +86,10 @@ public class AddCardActivity extends AppCompatActivity {
             database.cardDao().insert(card);
 
             runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
                 Toast.makeText(AddCardActivity.this, "Card saved successfully!", Toast.LENGTH_SHORT).show();
 
                 if (finishAfterSave) {
@@ -92,9 +98,23 @@ public class AddCardActivity extends AppCompatActivity {
                     edtFront.setText("");
                     edtBack.setText("");
                     edtExample.setText("");
-                    edtFront.requestFocus();
+                    focusAndShowKeyboard(edtFront);
                 }
             });
+        });
+    }
+
+    private void focusAndShowKeyboard(EditText target) {
+        target.clearFocus();
+        target.requestFocus();
+        target.post(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(target, InputMethodManager.SHOW_IMPLICIT);
+            }
         });
     }
 
