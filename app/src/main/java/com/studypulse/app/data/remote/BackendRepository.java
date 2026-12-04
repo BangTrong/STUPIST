@@ -55,11 +55,6 @@ public class BackendRepository {
         return new JSONObject(get("/api/ranked/status?playerId=" + playerId));
     }
 
-    public JSONObject submitResult(long matchId, long playerId, int score) throws Exception {
-        String body = "{\"matchId\":" + matchId + ",\"playerId\":" + playerId + ",\"score\":" + score + "}";
-        return new JSONObject(post("/api/ranked/result", body));
-    }
-
     public JSONArray rankedQuestions(long matchId, long playerId) throws Exception {
         return new JSONObject(get("/api/ranked/questions?matchId=" + matchId + "&playerId=" + playerId)).getJSONArray("questions");
     }
@@ -78,8 +73,25 @@ public class BackendRepository {
         return new JSONObject(post("/api/ranked/leave", body.toString()));
     }
 
+    public JSONObject currentPlayer() throws Exception { return new JSONObject(get("/api/me")); }
+    private void authorize(HttpURLConnection c, String path) throws Exception {
+        c.setInstanceFollowRedirects(false);
+        if (path.equals("/api/health")) return;
+        URL url = c.getURL();
+        if (!"https".equalsIgnoreCase(url.getProtocol()) &&
+                !(com.studypulse.app.BuildConfig.DEBUG && "http".equalsIgnoreCase(url.getProtocol()) &&
+                  ("127.0.0.1".equals(url.getHost()) || "10.0.2.2".equals(url.getHost())))) {
+            throw new IllegalStateException("HTTPS required for Firebase credentials");
+        }
+        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) throw new IllegalStateException("Sign in required");
+        String token = com.google.android.gms.tasks.Tasks.await(user.getIdToken(false), 15, java.util.concurrent.TimeUnit.SECONDS).getToken();
+        if (token == null) throw new IllegalStateException("Missing Firebase token");
+        c.setRequestProperty("Authorization", "Bearer " + token);
+    }
     private String get(String path) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
+        authorize(c, path);
         c.setConnectTimeout(TIMEOUT_MS);
         c.setReadTimeout(TIMEOUT_MS);
         c.setRequestMethod("GET");
@@ -88,6 +100,7 @@ public class BackendRepository {
 
     private String post(String path, String json) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(BASE_URL + path).openConnection(java.net.Proxy.NO_PROXY);
+        authorize(c, path);
         c.setConnectTimeout(TIMEOUT_MS);
         c.setReadTimeout(TIMEOUT_MS);
         c.setRequestMethod("POST");
@@ -108,7 +121,7 @@ public class BackendRepository {
         while ((line = r.readLine()) != null) sb.append(line);
         r.close();
         c.disconnect();
-        if (code >= 400) throw new Exception("HTTP " + code + ": " + sb);
+        if (code < 200 || code >= 300) throw new Exception("HTTP " + code + ": " + sb);
         return sb.toString();
     }
 }

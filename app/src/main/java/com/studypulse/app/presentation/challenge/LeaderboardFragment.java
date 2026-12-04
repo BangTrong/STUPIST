@@ -25,7 +25,7 @@ public class LeaderboardFragment extends Fragment {
         view.findViewById(R.id.tab_week).setVisibility(View.GONE);
         view.findViewById(R.id.tab_season).setVisibility(View.GONE);
         view.findViewById(R.id.tab_friends).setVisibility(View.GONE);
-        ((android.widget.TextView) view.findViewById(R.id.tv_your_rank)).setText("All-time RP (demo players)");
+        ((android.widget.TextView) view.findViewById(R.id.tv_your_rank)).setText("All-time RP");
         LinearLayout rows = view.findViewById(R.id.container_rows);
         TextView message = new TextView(requireContext());
         message.setText("Loading...");

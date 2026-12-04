@@ -15,7 +15,7 @@
     <string name="battle_practice_desc">Train without losing rank points</string>
     <string name="battle_leaderboard_title">Leaderboard</string>
     <string name="battle_leaderboard_desc">View all-time server RP</string>
-    <string name="battle_season">Demo season · No scheduled end</string>
+    <string name="battle_season">Season · No scheduled end</string>
 
     <!-- Rank tiers -->
     <string name="rank_title">Rank &amp; Leagues</string>
@@ -33,7 +33,7 @@
     <string name="tier_diamond_range">5000+ RP</string>
 
     <!-- Leaderboard -->
-    <string name="lb_title">Leaderboard (Demo)</string>
+    <string name="lb_title">Leaderboard</string>
     <string name="battle_load_error">Unable to load cards or decks. Please try again.</string>
     <string name="lb_subtitle">Season 01 · Weekly ranking</string>
     <string name="lb_tab_week">This Week</string>
@@ -46,9 +46,9 @@
     <!-- Finding opponent -->
     <string name="finding_title">Finding Opponent</string>
     <string name="finding_searching">Searching for a match...</string>
-    <string name="finding_desc">Waiting for another demo player</string>
+    <string name="finding_desc">Waiting for another player</string>
     <string name="finding_elapsed">%1$s elapsed</string>
-    <string name="finding_status">Demo matchmaking</string>
+    <string name="finding_status">Online matchmaking</string>
     <string name="finding_cancel">Cancel Search</string>
 
     <!-- Opponent found -->
@@ -64,7 +64,7 @@
     <string name="found_info">10 questions · 15 seconds each</string>
 
     <!-- Quiz and feedback -->
-    <string name="quiz_title_ranked">Ranked Battle (Demo)</string>
+    <string name="quiz_title_ranked">Ranked Battle</string>
     <string name="quiz_title_practice">Practice Battle</string>
     <string name="quiz_question_number">Question %1$02d / %2$d</string>
     <string name="quiz_your_score">Your score  %1$d</string>

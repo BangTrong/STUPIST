@@ -22,8 +22,8 @@ public class BattleFragment extends Fragment {
     ) {
         super.onViewCreated(view, savedInstanceState);
 
-        ((android.widget.TextView)view.findViewById(R.id.tv_rank_name)).setText("Demo Ranked");
-        ((android.widget.TextView)view.findViewById(R.id.tv_rank_points)).setText("Select a demo player");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_name)).setText("Ranked");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_points)).setText("Play with your account");
         ((android.widget.TextView)view.findViewById(R.id.tv_rank_next)).setText("See current RP in Leaderboard");
         view.findViewById(R.id.progress_rank).setVisibility(View.GONE);
         // Practice: opens the practice quiz
@@ -31,14 +31,20 @@ public class BattleFragment extends Fragment {
                 BattleNav.open(this, new DeckPickerFragment(), "deck_picker"));
 
         // Ranked: Finding Opponent -> Match Found -> Quiz -> Result.
-        // Demo identity selection; matchmaking uses the server.
-        view.findViewById(R.id.btn_ranked).setOnClickListener(v ->
-                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
-                        .setTitle("Select demo player")
-                        .setItems(new String[]{"Alex (1)", "Minh (2)", "Linh (3)", "Sam (4)"},
-                                (dialog, which) -> BattleNav.open(this,
-                                        FindingOpponentFragment.newInstance(which + 1L), BattleNav.RANKED_FLOW))
-                        .setNegativeButton("Cancel", null).show());
+        view.findViewById(R.id.btn_ranked).setOnClickListener(v -> {
+            v.setEnabled(false);
+            new Thread(() -> {
+                try {
+                    long id = new com.studypulse.app.data.remote.BackendRepository().currentPlayer().getLong("id");
+                    v.post(() -> {
+                        v.setEnabled(true);
+                        if (isAdded() && getView() == view) BattleNav.open(this, FindingOpponentFragment.newInstance(id), BattleNav.RANKED_FLOW);
+                    });
+                } catch (Exception e) {
+                    v.post(() -> { v.setEnabled(true); if (isAdded()) android.widget.Toast.makeText(requireContext(), "Cannot sign in to Ranked server", android.widget.Toast.LENGTH_LONG).show(); });
+                }
+            }).start();
+        });
 
         view.findViewById(R.id.btn_leaderboard).setOnClickListener(v ->
                 BattleNav.open(this, new LeaderboardFragment(), "leaderboard"));

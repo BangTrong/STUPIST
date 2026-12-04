@@ -14,10 +14,12 @@ import java.util.Map;
 public class CommunityController {
 
     private final PlayerRepository players;
+    private final FirebaseIdentity identity;
     private final PublicDeckRepository decks;
 
-    public CommunityController(PlayerRepository players, PublicDeckRepository decks) {
+    public CommunityController(PlayerRepository players, PublicDeckRepository decks, FirebaseIdentity identity) {
         this.players = players;
+        this.identity = identity;
         this.decks = decks;
     }
 
@@ -26,19 +28,25 @@ public class CommunityController {
         return Map.of("status", "ok");
     }
 
+    @GetMapping("/me")
+    public Player me() { return identity.current(); }
+
     /** Find players by name: GET /api/players?query=al */
     @GetMapping("/players")
     public List<Player> search(@RequestParam(defaultValue = "") String query) {
-        return query.isBlank() ? players.findAll() : players.findByNameContainingIgnoreCase(query);
+        identity.current();
+        return query.isBlank() ? players.findByFirebaseUidIsNotNull() : players.findByFirebaseUidIsNotNullAndNameContainingIgnoreCase(query);
     }
 
     @GetMapping("/decks/public")
     public List<PublicDeck> publicDecks() {
+        identity.current();
         return decks.findAll();
     }
 
     @GetMapping("/leaderboard")
     public List<Player> leaderboard() {
-        return players.findTop20ByOrderByRpDesc();
+        identity.current();
+        return players.findTop20ByFirebaseUidIsNotNullOrderByRpDesc();
     }
 }

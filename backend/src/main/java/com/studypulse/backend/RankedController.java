@@ -33,14 +33,16 @@ public class RankedController {
     public record Match(long id, long playerA, long playerB, Integer scoreA, Integer scoreB) {}
 
     private final PlayerRepository players;
+    private final FirebaseIdentity identity;
     private final AtomicLong nextMatchId = new AtomicLong(System.currentTimeMillis());
     private final Deque<Long> waiting = new ArrayDeque<>();
     private final java.util.Set<Long> abandoned = ConcurrentHashMap.newKeySet();
     private final Map<Long, Match> matches = new ConcurrentHashMap<>();
     private final Map<Long, Long> matchOfPlayer = new ConcurrentHashMap<>();
 
-    public RankedController(PlayerRepository players) {
+    public RankedController(PlayerRepository players, FirebaseIdentity identity) {
         this.players = players;
+        this.identity = identity;
     }
 
     @PostMapping("/queue")
@@ -75,6 +77,7 @@ public class RankedController {
     }
 
     private void validatePlayer(Long id) {
+        identity.require(id);
         if (id == null || !players.existsById(id)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid playerId");
         }
@@ -114,9 +117,7 @@ public class RankedController {
         return resultView(requireMatch(matchId, playerId), playerId);
     }
 
-    @PostMapping("/result")
-    @ResponseStatus(HttpStatus.OK)
-    public synchronized Map<String, Object> result(@RequestBody ResultRequest req) {
+    private Map<String, Object> result(ResultRequest req) {
         Match m = requireMatch(req.matchId(), req.playerId());
         if (abandoned.contains(m.id())) return Map.of("status", "cancelled");
         if (req.score() < 0) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Negative score");
