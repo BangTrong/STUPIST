@@ -20,12 +20,12 @@ public class LeaderboardFragment extends Fragment {
     public LeaderboardFragment() { super(R.layout.fragment_leaderboard); }
     @Override public void onViewCreated(@NonNull View view, @Nullable Bundle state) {
         super.onViewCreated(view, state);
-        ((TextView)view.findViewById(R.id.tv_header_title)).setText("Server leaderboard");
+        ((TextView)view.findViewById(R.id.tv_header_title)).setText("Demo leaderboard");
         view.findViewById(R.id.btn_back).setOnClickListener(v -> getParentFragmentManager().popBackStack());
         view.findViewById(R.id.tab_week).setVisibility(View.GONE);
         view.findViewById(R.id.tab_season).setVisibility(View.GONE);
         view.findViewById(R.id.tab_friends).setVisibility(View.GONE);
-        ((android.widget.TextView) view.findViewById(R.id.tv_your_rank)).setText("All-time RP");
+        ((android.widget.TextView) view.findViewById(R.id.tv_your_rank)).setText("Local RP");
         LinearLayout rows = view.findViewById(R.id.container_rows);
         TextView message = new TextView(requireContext());
         message.setText("Loading...");

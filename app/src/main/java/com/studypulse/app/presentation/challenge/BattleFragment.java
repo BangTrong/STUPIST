@@ -22,8 +22,8 @@ public class BattleFragment extends Fragment {
     ) {
         super.onViewCreated(view, savedInstanceState);
 
-        ((android.widget.TextView)view.findViewById(R.id.tv_rank_name)).setText("Ranked");
-        ((android.widget.TextView)view.findViewById(R.id.tv_rank_points)).setText("Play with your account");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_name)).setText("Ranked Demo");
+        ((android.widget.TextView)view.findViewById(R.id.tv_rank_points)).setText("Play against a Bot");
         ((android.widget.TextView)view.findViewById(R.id.tv_rank_next)).setText("See current RP in Leaderboard");
         view.findViewById(R.id.progress_rank).setVisibility(View.GONE);
         // Practice: opens the practice quiz
@@ -41,7 +41,7 @@ public class BattleFragment extends Fragment {
                         if (isAdded() && getView() == view) BattleNav.open(this, FindingOpponentFragment.newInstance(id), BattleNav.RANKED_FLOW);
                     });
                 } catch (Exception e) {
-                    v.post(() -> { v.setEnabled(true); if (isAdded()) android.widget.Toast.makeText(requireContext(), "Cannot sign in to Ranked server", android.widget.Toast.LENGTH_LONG).show(); });
+                    v.post(() -> { v.setEnabled(true); if (isAdded()) android.widget.Toast.makeText(requireContext(), "Sign in to play Demo", android.widget.Toast.LENGTH_LONG).show(); });
                 }
             }).start();
         });

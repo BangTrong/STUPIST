@@ -46,7 +46,7 @@ public class FriendsFragment extends Fragment {
         Runnable load = () -> {
             if (getView() != view) return;
             String query = search.getText().toString().trim();
-            status.setText("Loading server players (demo)...");
+            status.setText("Loading demo players...");
             status.setVisibility(View.VISIBLE);
             new Thread(() -> {
                 List<FriendItem> rows = new ArrayList<>();
@@ -65,7 +65,7 @@ public class FriendsFragment extends Fragment {
                 main.post(() -> {
                     if (getView() != view || !query.equals(search.getText().toString().trim())) return;
                     rv.setAdapter(new FriendsAdapter(rows));
-                    status.setText(message != null ? message : rows.isEmpty() ? "No players found" : "Server players (demo, not confirmed friends)");
+                    status.setText(message != null ? message : rows.isEmpty() ? "No players found" : "Demo bots (not real friends)");
                     status.setVisibility(View.VISIBLE);
                 });
             }).start();
