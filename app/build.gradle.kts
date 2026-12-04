@@ -1,6 +1,6 @@
- plugins {
+plugins {
     alias(libs.plugins.android.application)
-     id("com.google.gms.google-services")
+    id("com.google.gms.google-services")
 }
 
 val backendUrl = providers.gradleProperty("backendUrl").orElse("http://127.0.0.1:8080").get()

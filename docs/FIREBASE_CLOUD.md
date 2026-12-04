@@ -4,7 +4,7 @@ This extension replaces demo Ranked identities with Firebase ID tokens. Room rem
 
 ## Backend
 
-Use the same Firebase project as the Android app. Set FIREBASE_PROJECT_ID and GOOGLE_APPLICATION_CREDENTIALS (path to a service account credential supplied by the project owner, outside the repository). Never commit credentials. Local development: `mvn spring-boot:run` from backend. For cloud, use the backend Dockerfile with backend as build context, one instance, HTTPS at the hosting proxy, and health check `/api/health`. Set DB_URL to a JDBC PostgreSQL URL, DB_USER and DB_PASSWORD to the database credentials. Use the provider's secret-file facility for the Firebase credential and set GOOGLE_APPLICATION_CREDENTIALS to its mounted path. Do not expose database credentials to Android. PORT is supplied by the host (default 8080).
+Use the same Firebase project as the Android app. FIREBASE_PROJECT_ID defaults to stupist. The backend verifies RS256 Firebase ID tokens using Google public JWKs; no service account is needed. Outbound HTTPS to Google is required. Never commit credentials. Local development: `mvn spring-boot:run` from backend. For cloud, use the backend Dockerfile with backend as build context, one instance, HTTPS at the hosting proxy, and health check `/api/health`. Set DB_URL to a JDBC PostgreSQL URL, DB_USER and DB_PASSWORD to the database credentials. Do not expose database credentials to Android. PORT is supplied by the host (default 8080).
 
 ## Android
 

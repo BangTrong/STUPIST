@@ -1,17 +1,23 @@
 package com.studypulse.app.presentation.auth;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.studypulse.app.R;
 import com.studypulse.app.data.local.AppDatabase;
+import com.studypulse.app.data.local.entity.Deck;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -54,20 +60,38 @@ public class ProfileFragment extends Fragment {
     }
 
     private void loadProfileData() {
-        if (getView() == null || getContext() == null) return;
+        Context context = getContext();
+        if (getView() == null || context == null) return;
+        Context appContext = context.getApplicationContext();
 
         executor.execute(() -> {
-            AppDatabase db = AppDatabase.getInstance(requireContext());
-            int deckCount = db.deckDao().getAllDecks().size();
-            int cardCount = db.cardDao().getAllCards().size();
-            int streak = StreakManager.getStreak(requireContext());
-            String userName = StreakManager.getUserName(requireContext());
-            String userBio = StreakManager.getUserBio(requireContext());
+            AppDatabase db = AppDatabase.getInstance(appContext);
 
-            if (isAdded()) {
-                requireActivity().runOnUiThread(() -> {
+            int deckCount = 0;
+            int cardCount = 0;
+
+            FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+            if (currentUser != null) {
+                List<Deck> userDecks = db.deckDao().getAllDecksByUserId(currentUser.getUid());
+                if (userDecks != null) {
+                    deckCount = userDecks.size();
+                    for (Deck deck : userDecks) {
+                        cardCount += db.cardDao().getCardsByDeckId(deck.getId()).size();
+                    }
+                }
+            }
+
+            int streak = StreakManager.getStreak(appContext);
+            String userName = StreakManager.getUserName(appContext);
+            String userBio = StreakManager.getUserBio(appContext);
+
+            final int finalDeckCount = deckCount;
+            final int finalCardCount = cardCount;
+
+            if (isAdded() && getActivity() != null) {
+                getActivity().runOnUiThread(() -> {
                     View view = getView();
-                    if (view == null) return;
+                    if (view == null || !isAdded()) return;
 
                     TextView tvUserName = view.findViewById(R.id.tvUserName);
                     if (tvUserName != null) tvUserName.setText(userName);
@@ -78,9 +102,9 @@ public class ProfileFragment extends Fragment {
                         tvUserHandle.setText(handle);
                     }
 
-                    android.widget.ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
+                    ImageView ivAvatar = view.findViewById(R.id.ivAvatar);
                     if (ivAvatar != null) {
-                        StreakManager.loadUserAvatar(requireContext(), ivAvatar);
+                        StreakManager.loadUserAvatar(view.getContext(), ivAvatar);
                     }
 
                     TextView tvBio = view.findViewById(R.id.tvUserBio);
@@ -90,10 +114,10 @@ public class ProfileFragment extends Fragment {
                     if (tvDayStreak != null) tvDayStreak.setText(String.valueOf(streak));
 
                     TextView tvMyDeck = view.findViewById(R.id.my_deck);
-                    if (tvMyDeck != null) tvMyDeck.setText(String.valueOf(deckCount));
+                    if (tvMyDeck != null) tvMyDeck.setText(String.valueOf(finalDeckCount));
 
                     TextView tvLearned = view.findViewById(R.id.learned);
-                    if (tvLearned != null) tvLearned.setText(String.valueOf(cardCount));
+                    if (tvLearned != null) tvLearned.setText(String.valueOf(finalCardCount));
                 });
             }
         });
@@ -102,6 +126,6 @@ public class ProfileFragment extends Fragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        executor.shutdown();
+        executor.shutdownNow();
     }
 }
