@@ -1,0 +1,327 @@
+.gitignore
+.gradle
+.idea
+app
+build
+build.gradle.kts
+gradle
+gradle.properties
+gradlew
+gradlew.bat
+local.properties
+project_tree.txt
+settings.gradle.kts
+studypulse7_source_check.zip
+tree.txt
+--- APP SRC --- 
+Folder PATH listing for volume Windows-SSD
+Volume serial number is F6C5-30E9
+C:\USERS\LENOVO\ANDROIDSTUDIOPROJECTS\STUDYPULSE7\APP\SRC
++---androidTest
+|   \---java
+|       \---com
+|           \---studypulse
+|               \---app
+|                       ExampleInstrumentedTest.java
+|                       
++---debug
++---main
+|   |   AndroidManifest.xml
+|   |   ic_launcher-playstore.png
+|   |   
+|   +---java
+|   |   \---com
+|   |       \---studypulse
+|   |           \---app
+|   |               |   MainActivity.java
+|   |               |   StudyPulseApp.java
+|   |               |   
+|   |               +---data
+|   |               |   +---local
+|   |               |   |   |   AppDatabase.java
+|   |               |   |   |   
+|   |               |   |   +---dao
+|   |               |   |   |       CardDao.java
+|   |               |   |   |       DeckDao.java
+|   |               |   |   |       ReviewLogDao.java
+|   |               |   |   |       ReviewStateDao.java
+|   |               |   |   |       
+|   |               |   |   \---entity
+|   |               |   |           Card.java
+|   |               |   |           Deck.java
+|   |               |   |           ReviewLogEntity.java
+|   |               |   |           ReviewStateEntity.java
+|   |               |   |           
+|   |               |   +---model
+|   |               |   |       CardItem.java
+|   |               |   |       
+|   |               |   +---remote
+|   |               |   |       BackendRepository.java
+|   |               |   |       
+|   |               |   \---repository
+|   |               |           CardRepository.java
+|   |               |           CardRepositoryImpl.java
+|   |               |           
+|   |               +---domain
+|   |               |   +---battle
+|   |               |   |       CardSource.java
+|   |               |   |       PracticeSession.java
+|   |               |   |       QuizCard.java
+|   |               |   |       QuizGenerator.java
+|   |               |   |       QuizQuestion.java
+|   |               |   |       SampleCardSource.java
+|   |               |   |       
+|   |               |   \---spacedrepetition
+|   |               |           SM2Algorithm.java
+|   |               |           
+|   |               \---presentation
+|   |                   +---auth
+|   |                   |       EditProfile.java
+|   |                   |       ForgotActivity.java
+|   |                   |       LoginActivity.java
+|   |                   |       MoreFragment.java
+|   |                   |       ProfileFragment.java
+|   |                   |       SettingFragment.java
+|   |                   |       SignupActivity.java
+|   |                   |       StreakManager.java
+|   |                   |       ThemeManager.java
+|   |                   |       WelcomeActivity.java
+|   |                   |       
+|   |                   +---challenge
+|   |                   |       BattleDatabase.java
+|   |                   |       BattleFragment.java
+|   |                   |       BattleNav.java
+|   |                   |       BattleResultFragment.java
+|   |                   |       CommunityFragment.java
+|   |                   |       ConnectionLostFragment.java
+|   |                   |       DeckPickerFragment.java
+|   |                   |       FindingOpponentFragment.java
+|   |                   |       LeaderboardFragment.java
+|   |                   |       OpponentFoundFragment.java
+|   |                   |       PracticeFragment.java
+|   |                   |       RankedQuizFragment.java
+|   |                   |       RankTierFragment.java
+|   |                   |       RoomCardSource.java
+|   |                   |       
+|   |                   +---deck
+|   |                   |       AddCardActivity.java
+|   |                   |       CardAdapter.java
+|   |                   |       ManageCardsActivity.java
+|   |                   |       ShareDeckActivity.java
+|   |                   |       
+|   |                   +---home
+|   |                   |       DeckAdapter.java
+|   |                   |       HomeFragment.java
+|   |                   |       
+|   |                   +---online
+|   |                   |       FriendItem.java
+|   |                   |       FriendsAdapter.java
+|   |                   |       FriendsFragment.java
+|   |                   |       PublicDecksFragment.java
+|   |                   |       
+|   |                   \---review
+|   |                           LearnFragment.java
+|   |                           
+|   +---keepRules
+|   |       rules.keep
+|   |       
+|   \---res
+|       +---drawable
+|       |       avt1.png
+|       |       avt2.png
+|       |       avt3.png
+|       |       avt4.png
+|       |       avt5.png
+|       |       bg_avatar_circle.xml
+|       |       bg_avt.xml
+|       |       bg_battle_btn_primary.xml
+|       |       bg_battle_card.xml
+|       |       bg_battle_card_soft.xml
+|       |       bg_battle_circle_blue.xml
+|       |       bg_battle_circle_gold.xml
+|       |       bg_battle_circle_surface.xml
+|       |       bg_battle_emblem.xml
+|       |       bg_battle_emblem_blue.xml
+|       |       bg_battle_feedback_correct.xml
+|       |       bg_battle_feedback_wrong.xml
+|       |       bg_battle_option.xml
+|       |       bg_battle_pill.xml
+|       |       bg_battle_progress.xml
+|       |       bg_battle_standing.xml
+|       |       bg_battle_surface.xml
+|       |       bg_battle_tab_off.xml
+|       |       bg_battle_tab_on.xml
+|       |       bg_card_input.xml
+|       |       bg_card_item.xml
+|       |       bg_community_iconclub.xml
+|       |       bg_community_icondeck.xml
+|       |       bg_community_iconfriend.xml
+|       |       bg_deck_emblem.xml
+|       |       bg_deck_item.xml
+|       |       bg_dialog.xml
+|       |       bg_dialog_input.xml
+|       |       bg_private.xml
+|       |       bg_progress_green.xml
+|       |       bg_review_card.xml
+|       |       bg_share_item.xml
+|       |       bg_shortcut.xml
+|       |       bg_visibility_option.xml
+|       |       button_outline.xml
+|       |       circle.xml
+|       |       home_ic.xml
+|       |       ic_about_info.xml
+|       |       ic_achive.xml
+|       |       ic_ai.xml
+|       |       ic_battle_alert.xml
+|       |       ic_battle_back.xml
+|       |       ic_battle_check.xml
+|       |       ic_battle_chevron_right.xml
+|       |       ic_battle_close.xml
+|       |       ic_battle_crown.xml
+|       |       ic_battle_diamond.xml
+|       |       ic_battle_diamond_outline.xml
+|       |       ic_battle_search.xml
+|       |       ic_battle_star.xml
+|       |       ic_battle_target.xml
+|       |       ic_chevron_right.xml
+|       |       ic_community.xml
+|       |       ic_community_clubs.xml
+|       |       ic_community_decks.xml
+|       |       ic_community_friends.xml
+|       |       ic_edit.xml
+|       |       ic_edit_profile.xml
+|       |       ic_friend.xml
+|       |       ic_help.xml
+|       |       ic_help_feedback.xml
+|       |       ic_home.xml
+|       |       ic_info.xml
+|       |       ic_launcher_background.xml
+|       |       ic_lock_reset.png
+|       |       ic_more.xml
+|       |       ic_notification.xml
+|       |       ic_privacy.xml
+|       |       ic_settings.xml
+|       |       input_background.xml
+|       |       item_deck.xml
+|       |       logoapp.png
+|       |       rounded_background.xml
+|       |       rounded_background2.xml
+|       |       rounded_background3.xml
+|       |       rounded_background4.xml
+|       |       
+|       +---layout
+|       |       activity_add_card.xml
+|       |       activity_main.xml
+|       |       activity_share_deck.xml
+|       |       create_frame.xml
+|       |       dialog_create_deck.xml
+|       |       dialog_deck_menu.xml
+|       |       dialog_edit_deck.xml
+|       |       dialog_select_deck.xml
+|       |       edit_profiel_fragment.xml
+|       |       forgot_frame.xml
+|       |       fragment_battle.xml
+|       |       fragment_battle_result.xml
+|       |       fragment_community.xml
+|       |       fragment_connection_lost.xml
+|       |       fragment_deck_picker.xml
+|       |       fragment_finding_opponent.xml
+|       |       fragment_friends.xml
+|       |       fragment_home.xml
+|       |       fragment_leaderboard.xml
+|       |       fragment_learn.xml
+|       |       fragment_manage_card.xml
+|       |       fragment_more.xml
+|       |       fragment_opponent_found.xml
+|       |       fragment_practice.xml
+|       |       fragment_profile.xml
+|       |       fragment_public_decks.xml
+|       |       fragment_rank_tier.xml
+|       |       item_card.xml
+|       |       item_deck.xml
+|       |       item_deck_dialog.xml
+|       |       item_deck_picker.xml
+|       |       item_friend.xml
+|       |       item_leaderboard_row.xml
+|       |       item_public_deck.xml
+|       |       item_rank_tier.xml
+|       |       layout_battle_header.xml
+|       |       login_frame.xml
+|       |       profile_frame.xml
+|       |       setting_fragment.xml
+|       |       signup_frame.xml
+|       |       view_shared_header.xml
+|       |       welcome_frame.xml
+|       |       
+|       +---menu
+|       |       bottom_navigation.xml
+|       |       
+|       +---mipmap-anydpi-v26
+|       |       ic_launcher.xml
+|       |       ic_launcher_round.xml
+|       |       
+|       +---mipmap-hdpi
+|       |       ic_launcher.webp
+|       |       ic_launcher_foreground.webp
+|       |       ic_launcher_round.webp
+|       |       
+|       +---mipmap-mdpi
+|       |       ic_launcher.webp
+|       |       ic_launcher_foreground.webp
+|       |       ic_launcher_round.webp
+|       |       
+|       +---mipmap-xhdpi
+|       |       ic_launcher.webp
+|       |       ic_launcher_foreground.webp
+|       |       ic_launcher_round.webp
+|       |       
+|       +---mipmap-xxhdpi
+|       |       ic_launcher.webp
+|       |       ic_launcher_foreground.webp
+|       |       ic_launcher_round.webp
+|       |       
+|       +---mipmap-xxxhdpi
+|       |       ic_launcher.webp
+|       |       ic_launcher_foreground.webp
+|       |       ic_launcher_round.webp
+|       |       
+|       +---values
+|       |       colors.xml
+|       |       colors_battle.xml
+|       |       forgot_strings_vinh.xml
+|       |       information_string.xml
+|       |       login_strings_vinh.xml
+|       |       mt_createdeck_strings.xml
+|       |       mt_deck_actions_strings.xml
+|       |       reference_styles.xml
+|       |       signup_strings_vinh.xml
+|       |       string.all.xml
+|       |       strings.xml
+|       |       strings_battle.xml
+|       |       strings_community_th04.xml
+|       |       strings_deckpicker.xml
+|       |       strings_practice.xml
+|       |       styles_battle.xml
+|       |       themes.xml
+|       |       tt_ui_strings.xml
+|       |       welcome_strings_vinh.xml
+|       |       
+|       +---values-night
+|       |       colors.xml
+|       |       themes.xml
+|       |       
+|       \---xml
+|               backup_rules.xml
+|               data_extraction_rules.xml
+|               
+\---test
+    \---java
+        \---com
+            \---studypulse
+                \---app
+                    |   ExampleUnitTest.java
+                    |   
+                    \---domain
+                        \---spacedrepetition
+                                SM2AlgorithmTest.java
+                                

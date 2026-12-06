@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Battle.Text" parent="">
+        <item name="android:textColor">@color/battle_text</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Battle.Text.H1">
+        <item name="android:textSize">21sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.H1Big">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.Bold15">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.Bold16">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.Bold17">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.Bold22">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Battle.Text.Muted14">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/battle_muted</item>
+    </style>
+    <style name="Battle.Text.Muted13">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/battle_muted</item>
+    </style>
+    <style name="Battle.Text.Muted12">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/battle_muted</item>
+    </style>
+
+    <style name="Battle.Button" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">50dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+    </style>
+    <style name="Battle.Button.Primary">
+        <item name="android:background">@drawable/bg_battle_btn_primary</item>
+        <item name="android:textColor">@color/battle_white</item>
+    </style>
+    <style name="Battle.Button.Soft">
+        <item name="android:background">@drawable/bg_battle_surface</item>
+        <item name="android:textColor">@color/battle_text</item>
+    </style>
+</resources>

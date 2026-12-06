@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deck_picker_title">Chọn bộ thẻ</string>
+    <string name="deck_picker_subtitle">Chọn một bộ thẻ để luyện tập</string>
+    <string name="deck_picker_empty">Chưa có bộ thẻ nào</string>
+    <string name="deck_cards_count">%1$d thẻ</string>
+    <string name="deck_needs_more">%1$d thẻ · cần ít nhất 4 đáp án khác nhau</string>
+</resources>

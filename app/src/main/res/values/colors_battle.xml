@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma colors for Battle screens. Own file, names prefixed battle_. -->
+<resources>
+    <color name="battle_primary">#2563EB</color>
+    <color name="battle_text">#111827</color>
+    <color name="battle_muted">#77869C</color>
+    <color name="battle_border">#D8E2EF</color>
+    <color name="battle_surface">#F8FAFC</color>
+    <color name="battle_blue_soft">#EAF2FF</color>
+    <color name="battle_white">#FFFFFF</color>
+    <color name="battle_teal">#0D9488</color>
+    <color name="battle_amber">#F59E0B</color>
+    <color name="battle_bronze">#CD7F32</color>
+    <color name="battle_silver">#94A3B8</color>
+    <color name="battle_gold">#D59E20</color>
+    <color name="battle_gold_soft">#FFF4D9</color>
+    <color name="battle_red">#DC2626</color>
+    <color name="battle_success_bg">#DCFCE7</color>
+    <color name="battle_success_text">#166534</color>
+    <!-- Not in Figma: wrong-answer feedback colors (assumed). Change if the design has them. -->
+    <color name="battle_error_bg">#FEE2E2</color>
+    <color name="battle_error_text">#991B1B</color>
+</resources>
